@@ -41,15 +41,20 @@ packages/              # Shared internal packages (@okmart/*)
     src/theme/         # Validated white-label theme config & ThemeProvider
     src/styles/        # Design tokens (tokens.css) & bundled fonts (fonts.css)
     src/lib/           # cn() utility
+  config/              # Typed public & server-only env validation (@okmart/config)
+    src/public.ts      # Browser-safe NEXT_PUBLIC_* validation
+    src/server.ts      # Server-only lazy service schemas (Zod + server-only)
+    src/schema.ts      # Sanitized validation schemas
+    src/defaults.ts    # App defaults & merchant-settings boundary constants
   domain/
   db/
-  config/
   integrations/
   i18n/
   security/
   utils/
 docs/
-  design-system.md     # Shared UI & design system guide
+  design-system.md             # Shared UI & design system guide
+  environment-configuration.md # Environment variables & secret boundaries guide
   planning/
   deployment/
 scripts/
@@ -110,7 +115,13 @@ pnpm lint
 pnpm typecheck
 ```
 
+## Environment Configuration (`@okmart/config`)
+
+- **Guide:** See [docs/environment-configuration.md](./docs/environment-configuration.md)
+- **Templates:** Copy [apps/storefront/.env.example](./apps/storefront/.env.example) → `.env.local` and [apps/admin/.env.example](./apps/admin/.env.example) → `.env.local` for local overrides (apps build and run without external credentials in the current phase).
+- **Boundaries:** Use `@okmart/config/public` in browser/shared code and `@okmart/config/server` strictly in server-only modules.
+
 ## Development Status
 
-- **Current Phase:** B2.6 — Shared UI and white-label design system (`@okmart/ui`) integrated across Storefront and Admin
-- **Next:** Core domain/data packages and feature implementation in subsequent phases
+- **Current Phase:** B2.7 — Typed environment configuration and secret boundaries (`@okmart/config`) implemented
+- **Next:** Testing/accessibility verification (B2.8) and planning documentation integration in subsequent phases

@@ -6,9 +6,13 @@ import {
   ToastProvider,
   TooltipProvider,
 } from "@okmart/ui";
+import { getStorefrontPublicConfig } from "@/lib/env";
 import "./globals.css";
 
+const publicConfig = getStorefrontPublicConfig();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(publicConfig.appUrl),
   title: "OKmart Now — Customer Storefront",
   description: "Grocery commerce platform by DJP TECH",
 };
