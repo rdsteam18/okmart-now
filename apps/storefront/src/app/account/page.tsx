@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/shell/placeholder-page";
+import { AccountDashboardView } from "@/components/account/account-dashboard-view";
+import { getAuthAdapterData } from "@/lib/adapters/auth-adapter";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Account — OKmart Now",
@@ -7,11 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function AccountPage() {
+  const { authConfig, isDemoMode } = getAuthAdapterData();
+
   return (
-    <PlaceholderPage
-      title="Customer Account"
-      description="Profile, saved addresses, orders, and wishlist foundation."
-      plannedPhase="Planned in B3.6–B3.7"
-    />
+    <AccountDashboardView authConfig={authConfig} isDemoMode={isDemoMode} />
   );
 }

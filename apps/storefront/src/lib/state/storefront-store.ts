@@ -1,6 +1,16 @@
 "use client";
 
 import { create } from "zustand";
+import type {
+  AuthProviderId,
+  CustomerPreferences,
+  CustomerProfile,
+  CustomerSessionRecord,
+  CustomerSessionStatus,
+  LinkedAuthMethod,
+  PrivacyRequestStatus,
+} from "../auth/types";
+import { canUnlinkAuthMethod } from "../auth/validation";
 import type { LocalizedText, Product } from "../catalog/types";
 import type {
   CheckoutAddress,
@@ -11,6 +21,12 @@ import type {
   SubstitutionPreference,
   UpiVerificationState,
 } from "../checkout/types";
+import {
+  DEMO_SYNTHETIC_CUSTOMER_PROFILE,
+  DEMO_SYNTHETIC_LINKED_METHODS,
+  DEMO_SYNTHETIC_SAVED_ADDRESSES,
+  DEMO_SYNTHETIC_SESSIONS,
+} from "../data/demo-auth";
 import type { StorefrontLocale } from "../i18n/dictionary";
 
 export interface SelectedLocation {
@@ -248,6 +264,59 @@ export function applyRecordRecentlyViewed(
   return [cleanId, ...deduped].slice(0, MAX_RECENTLY_VIEWED);
 }
 
+export const INITIAL_CUSTOMER_PREFERENCES: CustomerPreferences = {
+  marketingEmailOptIn: false,
+  marketingWhatsAppOptIn: false,
+  transactionalOrderAlerts: true,
+  transactionalPriceDropAlerts: false,
+};
+
+export interface LogoutSessionSnapshot {
+  sessionStatus: CustomerSessionStatus;
+  isDemoAuthenticated: boolean;
+  customerProfile: CustomerProfile | null;
+  savedDemoAddresses: CheckoutAddress[];
+  defaultAddressId: string | null;
+  checkoutAddress: CheckoutAddress | null;
+  linkedMethods: LinkedAuthMethod[];
+  activeSessions: CustomerSessionRecord[];
+  selectedSlotId?: string;
+  deliveryInstructions: string;
+  contactlessDelivery: boolean;
+  selectedPaymentMethod?: PaymentMethodId;
+  codHighValueConfirmed: boolean;
+  utrReference: string;
+  upiVerificationState: UpiVerificationState;
+  razorpaySimState: RazorpaySimulationState;
+  demoCheckoutOutcome: DemoCheckoutOutcome | null;
+  exportRequest: PrivacyRequestStatus;
+  deletionRequest: PrivacyRequestStatus;
+}
+
+export function buildLogoutSessionSnapshot(): LogoutSessionSnapshot {
+  return {
+    sessionStatus: "guest",
+    isDemoAuthenticated: false,
+    customerProfile: null,
+    savedDemoAddresses: [],
+    defaultAddressId: null,
+    checkoutAddress: null,
+    linkedMethods: [],
+    activeSessions: [],
+    selectedSlotId: undefined,
+    deliveryInstructions: "",
+    contactlessDelivery: false,
+    selectedPaymentMethod: undefined,
+    codHighValueConfirmed: false,
+    utrReference: "",
+    upiVerificationState: "idle",
+    razorpaySimState: "idle",
+    demoCheckoutOutcome: null,
+    exportRequest: { kind: "data_export", status: "not_requested" },
+    deletionRequest: { kind: "account_deletion", status: "not_requested" },
+  };
+}
+
 function readStoredRecentlyViewed(): string[] {
   if (typeof window === "undefined") return [];
   try {
@@ -278,11 +347,19 @@ interface StorefrontState {
   recentlyViewedIds: string[];
   quickViewProduct: Product | null;
   dismissedAnnouncementId: string | null;
-  // B3.5 cart & strictly in-memory checkout session state (never PII persisted to localStorage)
+  // B3.5/B3.6 cart & strictly in-memory checkout/session state (never PII/tokens persisted to localStorage)
   appliedCoupons: string[];
   itemSubstitutions: Record<string, SubstitutionPreference>;
   outOfStockAcknowledged: boolean;
   isDemoAuthenticated: boolean;
+  sessionStatus: CustomerSessionStatus;
+  customerProfile: CustomerProfile | null;
+  defaultAddressId: string | null;
+  linkedMethods: LinkedAuthMethod[];
+  activeSessions: CustomerSessionRecord[];
+  customerPreferences: CustomerPreferences;
+  exportRequest: PrivacyRequestStatus;
+  deletionRequest: PrivacyRequestStatus;
   savedDemoAddresses: CheckoutAddress[];
   checkoutAddress: CheckoutAddress | null;
   fulfillmentMethod: FulfillmentMethod;
@@ -317,8 +394,26 @@ interface StorefrontState {
   setItemSubstitution: (key: string, pref: SubstitutionPreference) => void;
   setOutOfStockAcknowledged: (ack: boolean) => void;
   setDemoAuthenticated: (active: boolean) => void;
-  saveDemoAddress: (addr: CheckoutAddress) => void;
+  activateSyntheticDemoSession: (
+    provider?: AuthProviderId,
+    overrides?: { fullName?: string; preferredLanguage?: StorefrontLocale },
+  ) => void;
+  setSessionStatus: (status: CustomerSessionStatus) => void;
+  updateCustomerProfileDraft: (draft: {
+    fullName: string;
+    preferredLanguage: StorefrontLocale;
+    avatarUrl?: string;
+  }) => void;
+  saveDemoAddress: (addr: CheckoutAddress, makeDefault?: boolean) => void;
+  deleteDemoAddress: (id: string) => void;
+  setDefaultDemoAddress: (id: string) => void;
   selectCheckoutAddress: (addr: CheckoutAddress | null) => void;
+  revokeDemoSession: (sessionId: string) => void;
+  revokeOtherDemoSessions: () => void;
+  unlinkDemoMethod: (provider: AuthProviderId) => boolean;
+  updateCustomerPreferences: (partial: Partial<CustomerPreferences>) => void;
+  submitDemoPrivacyRequest: (kind: "data_export" | "account_deletion") => void;
+  logoutCustomerSession: () => void;
   setFulfillmentMethod: (method: FulfillmentMethod) => void;
   setSelectedSlotId: (slotId?: string) => void;
   setDeliveryInstructions: (note: string) => void;
@@ -354,6 +449,14 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   itemSubstitutions: {},
   outOfStockAcknowledged: false,
   isDemoAuthenticated: false,
+  sessionStatus: "guest",
+  customerProfile: null,
+  defaultAddressId: null,
+  linkedMethods: [],
+  activeSessions: [],
+  customerPreferences: INITIAL_CUSTOMER_PREFERENCES,
+  exportRequest: { kind: "data_export", status: "not_requested" },
+  deletionRequest: { kind: "account_deletion", status: "not_requested" },
   savedDemoAddresses: [],
   checkoutAddress: null,
   fulfillmentMethod: "instant",
@@ -510,21 +613,200 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   setOutOfStockAcknowledged: (outOfStockAcknowledged) =>
     set({ outOfStockAcknowledged }),
 
-  setDemoAuthenticated: (isDemoAuthenticated) => set({ isDemoAuthenticated }),
+  setDemoAuthenticated: (isDemoAuthenticated) =>
+    set((state) => {
+      if (!isDemoAuthenticated) {
+        return buildLogoutSessionSnapshot();
+      }
+      const nextAddresses =
+        state.savedDemoAddresses.length > 0
+          ? state.savedDemoAddresses
+          : DEMO_SYNTHETIC_SAVED_ADDRESSES;
+      const nextDefaultId =
+        state.defaultAddressId ?? nextAddresses[0]?.id ?? null;
+      return {
+        isDemoAuthenticated: true,
+        sessionStatus: "authenticated",
+        customerProfile: state.customerProfile ?? {
+          ...DEMO_SYNTHETIC_CUSTOMER_PROFILE,
+          preferredLanguage: state.language,
+        },
+        linkedMethods:
+          state.linkedMethods.length > 0
+            ? state.linkedMethods
+            : DEMO_SYNTHETIC_LINKED_METHODS,
+        activeSessions:
+          state.activeSessions.length > 0
+            ? state.activeSessions
+            : DEMO_SYNTHETIC_SESSIONS,
+        savedDemoAddresses: nextAddresses,
+        defaultAddressId: nextDefaultId,
+      };
+    }),
 
-  saveDemoAddress: (addr) =>
+  activateSyntheticDemoSession: (provider = "mobile_otp", overrides) =>
+    set((state) => {
+      const nextLanguage = overrides?.preferredLanguage ?? state.language;
+      const cleanName = overrides?.fullName?.trim();
+      const nextProfile: CustomerProfile = {
+        ...DEMO_SYNTHETIC_CUSTOMER_PROFILE,
+        fullName:
+          cleanName && cleanName.length >= 2
+            ? cleanName
+            : DEMO_SYNTHETIC_CUSTOMER_PROFILE.fullName,
+        preferredLanguage: nextLanguage,
+      };
+      const nextAddresses =
+        state.savedDemoAddresses.length > 0
+          ? state.savedDemoAddresses
+          : DEMO_SYNTHETIC_SAVED_ADDRESSES;
+      const nextDefaultId =
+        state.defaultAddressId ?? nextAddresses[0]?.id ?? null;
+      const nextLinked = DEMO_SYNTHETIC_LINKED_METHODS.map((m) =>
+        m.provider === provider ? { ...m, linked: true, verified: true } : m,
+      );
+      return {
+        isDemoAuthenticated: true,
+        sessionStatus: "authenticated",
+        customerProfile: nextProfile,
+        linkedMethods: nextLinked,
+        activeSessions: DEMO_SYNTHETIC_SESSIONS,
+        savedDemoAddresses: nextAddresses,
+        defaultAddressId: nextDefaultId,
+        checkoutAddress:
+          state.checkoutAddress ??
+          nextAddresses.find((a) => a.id === nextDefaultId) ??
+          null,
+      };
+    }),
+
+  setSessionStatus: (sessionStatus) =>
+    set(() => {
+      if (sessionStatus === "guest") {
+        return buildLogoutSessionSnapshot();
+      }
+      if (sessionStatus !== "authenticated") {
+        return {
+          sessionStatus,
+          isDemoAuthenticated: false,
+        };
+      }
+      return {
+        sessionStatus: "authenticated",
+        isDemoAuthenticated: true,
+      };
+    }),
+
+  updateCustomerProfileDraft: (draft) =>
+    set((state) => {
+      if (!state.customerProfile) return state;
+      return {
+        language: draft.preferredLanguage,
+        customerProfile: {
+          ...state.customerProfile,
+          fullName: draft.fullName.trim(),
+          preferredLanguage: draft.preferredLanguage,
+          avatarUrl: draft.avatarUrl?.trim() || undefined,
+        },
+      };
+    }),
+
+  saveDemoAddress: (addr, makeDefault) =>
     set((state) => {
       const exists = state.savedDemoAddresses.some((a) => a.id === addr.id);
       const nextList = exists
         ? state.savedDemoAddresses.map((a) => (a.id === addr.id ? addr : a))
         : [addr, ...state.savedDemoAddresses];
+      const nextDefaultId =
+        makeDefault || !state.defaultAddressId
+          ? addr.id
+          : state.defaultAddressId;
       return {
         savedDemoAddresses: nextList,
+        defaultAddressId: nextDefaultId,
         checkoutAddress: addr,
       };
     }),
 
+  deleteDemoAddress: (id) =>
+    set((state) => {
+      const nextList = state.savedDemoAddresses.filter((a) => a.id !== id);
+      const deletedDefault = state.defaultAddressId === id;
+      const nextDefaultId = deletedDefault
+        ? (nextList[0]?.id ?? null)
+        : state.defaultAddressId;
+      const nextCheckoutAddr =
+        state.checkoutAddress?.id === id ? null : state.checkoutAddress;
+      return {
+        savedDemoAddresses: nextList,
+        defaultAddressId: nextDefaultId,
+        checkoutAddress: nextCheckoutAddr,
+      };
+    }),
+
+  setDefaultDemoAddress: (id) =>
+    set((state) => {
+      const target = state.savedDemoAddresses.find((a) => a.id === id);
+      if (!target) return state;
+      return {
+        defaultAddressId: id,
+        checkoutAddress: target,
+      };
+    }),
+
   selectCheckoutAddress: (checkoutAddress) => set({ checkoutAddress }),
+
+  revokeDemoSession: (sessionId) =>
+    set((state) => {
+      const target = state.activeSessions.find((s) => s.id === sessionId);
+      if (!target) return state;
+      if (target.current) {
+        return buildLogoutSessionSnapshot();
+      }
+      return {
+        activeSessions: state.activeSessions.filter((s) => s.id !== sessionId),
+      };
+    }),
+
+  revokeOtherDemoSessions: () =>
+    set((state) => ({
+      activeSessions: state.activeSessions.filter((s) => s.current),
+    })),
+
+  unlinkDemoMethod: (provider) => {
+    let changed = false;
+    set((state) => {
+      if (!canUnlinkAuthMethod(state.linkedMethods, provider)) {
+        return state;
+      }
+      changed = true;
+      return {
+        linkedMethods: state.linkedMethods.map((m) =>
+          m.provider === provider ? { ...m, linked: false } : m,
+        ),
+      };
+    });
+    return changed;
+  },
+
+  updateCustomerPreferences: (partial) =>
+    set((state) => ({
+      customerPreferences: { ...state.customerPreferences, ...partial },
+    })),
+
+  submitDemoPrivacyRequest: (kind) =>
+    set(() => {
+      const nextReq: PrivacyRequestStatus = {
+        kind,
+        status: "pending_backend_b4",
+        requestedAtLabel: "Recorded in session (awaits B4 processing)",
+      };
+      return kind === "data_export"
+        ? { exportRequest: nextReq }
+        : { deletionRequest: nextReq };
+    }),
+
+  logoutCustomerSession: () => set(() => buildLogoutSessionSnapshot()),
 
   setFulfillmentMethod: (fulfillmentMethod) => set({ fulfillmentMethod }),
 

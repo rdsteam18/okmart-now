@@ -54,6 +54,23 @@ test.describe("Production preview route protection", () => {
       await expect(
         page.getByRole("button", { name: "Enable demo shopper session" }),
       ).toHaveCount(0);
+
+      // Production demo gate on /login and /account routes
+      await page.goto(`${server.baseUrl}/login`);
+      await expect(
+        page.getByText("Customer sign-in unavailable"),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /synthetic demo shopper/i }),
+      ).toHaveCount(0);
+
+      await page.goto(`${server.baseUrl}/account`);
+      await expect(
+        page.getByText("Sign in to access your account"),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /synthetic demo shopper/i }),
+      ).toHaveCount(0);
     } finally {
       await server.stop();
     }

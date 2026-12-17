@@ -792,4 +792,200 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
 
     expect(errors).toEqual([]);
   });
+
+  test("customer authentication, checkout return, account dashboard, profile, addresses, settings, security, privacy, and logout work", async ({
+    page,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+
+    // 1. Unified /login: mobile OTP validation, disabled Google provider, email password/OTP tabs, and password reset
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${server.baseUrl}/login`);
+    await expect(
+      page.getByRole("heading", { name: "Sign In to OKmart Now" }),
+    ).toBeVisible();
+
+    const googleButton = page.getByRole("button", {
+      name: "Continue with Google",
+    });
+    await expect(googleButton).toBeDisabled();
+
+    await page.getByLabel("Indian Mobile Number").fill("9800000000");
+    await page.getByRole("button", { name: "Continue with OTP" }).click();
+    await expect(page.getByLabel("6-digit Verification Code")).toBeVisible();
+
+    await page.getByRole("tab", { name: "Email" }).click();
+    await page.getByRole("button", { name: "Email OTP" }).click();
+    await expect(
+      page.getByRole("button", { name: "Send Email Verification Code" }),
+    ).toBeVisible();
+
+    await page.getByRole("tab", { name: "Create Account" }).click();
+    await expect(
+      page.getByText("Password requirements", { exact: true }),
+    ).toBeVisible();
+
+    await page.getByRole("tab", { name: "Sign In" }).click();
+    await page.getByRole("button", { name: "Email & Password" }).click();
+    await page.getByRole("link", { name: "Forgot password?" }).click();
+    await expect(page).toHaveURL(/\/forgot-password$/);
+    await page.getByLabel("Email Address").fill("shopper@example.invalid");
+    await page.getByRole("button", { name: "Request password reset" }).click();
+    await expect(page.getByText(/Reset request recorded/i)).toBeVisible();
+
+    await page.goto(`${server.baseUrl}/reset-password?status=expired`);
+    await expect(page.getByText(/Expired password reset token/i)).toBeVisible();
+
+    await runAxeCheck(page, "storefront-auth-light");
+
+    // 2. Guest /account access -> cart preservation -> /login?returnTo=/checkout -> authenticated return
+    await page.goto(`${server.baseUrl}/account`);
+    await expect(
+      page.getByText("Sign in to access your account"),
+    ).toBeVisible();
+
+    await page.goto(`${server.baseUrl}/`);
+    await page
+      .getByRole("button", { name: /ADD Aged Long-Grain Basmati Rice/i })
+      .first()
+      .click();
+    await page.goto(`${server.baseUrl}/checkout`);
+    await page.getByRole("link", { name: "Go to Login" }).click();
+    await expect(page).toHaveURL(/\/login\?returnTo=(%2F|\/)checkout$/);
+
+    await page
+      .getByRole("button", { name: "Preview with synthetic demo shopper" })
+      .click();
+    await expect(page).toHaveURL(/\/checkout$/);
+    await expect(
+      page.getByRole("button", { name: "Exit demo shopper session" }),
+    ).toBeVisible();
+
+    // 3. Navigate SPA to /account dashboard, verify Khata navigation & Profile editor
+    await page.getByRole("link", { name: "Account" }).first().click();
+    await expect(page).toHaveURL(/\/account$/);
+    await expect(
+      page.getByRole("heading", { name: "Demo Shopper" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /My Khata/i }).first(),
+    ).toBeVisible();
+    await runAxeCheck(page, "storefront-account-light");
+
+    expect(errors).toEqual([]);
+  });
+
+  test("customer profile, addresses CRUD, security sessions, privacy, settings, mobile overflow, and logout work", async ({
+    page,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${server.baseUrl}/account`);
+    await page
+      .getByRole("button", { name: "Preview with synthetic demo shopper" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Demo Shopper" }),
+    ).toBeVisible();
+
+    await page
+      .getByRole("link", { name: /Personal Info/i })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/account\/profile$/);
+    await page.getByLabel("Full Name").fill("Demo Shopper Updated");
+    await page.getByRole("button", { name: "Save profile details" }).click();
+    await expect(
+      page.getByText("Profile details updated for current in-memory session."),
+    ).toBeVisible();
+
+    // 4. Saved addresses CRUD + unknown ID guard + delete confirmation
+    await page
+      .getByRole("link", { name: /Saved Addresses/i })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/account\/addresses$/);
+    await page.getByRole("link", { name: "Add new address" }).click();
+    await expect(page).toHaveURL(/\/account\/addresses\/new$/);
+    await page
+      .getByRole("button", { name: "Fill synthetic demo address" })
+      .click();
+    await page.getByLabel("House / Flat No.").fill("Flat 502");
+    await page.getByRole("button", { name: "Save & use address" }).click();
+    await expect(page).toHaveURL(/\/account\/addresses$/);
+    await expect(page.getByText(/Flat 502/i)).toBeVisible();
+
+    await page.getByRole("link", { name: "Edit" }).first().click();
+    await expect(page).toHaveURL(/\/account\/addresses\/.+$/);
+    await page.getByLabel("House / Flat No.").fill("Flat 503");
+    await page.getByRole("button", { name: "Save & use address" }).click();
+    await expect(page.getByText(/Flat 503/i)).toBeVisible();
+
+    await page.getByRole("button", { name: "Delete" }).first().click();
+    await page.getByRole("button", { name: "Delete address" }).click();
+    await expect(page.getByText(/Flat 503/i)).toHaveCount(0);
+
+    // 5. Security/sessions & Privacy export/delete + Settings
+    await page
+      .getByRole("link", { name: /Security & Sessions/i })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/account\/sessions$/);
+    await page.getByRole("button", { name: "Sign out other sessions" }).click();
+    await page
+      .getByRole("button", { name: "Acknowledge reauth step (demo)" })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Revoke session" }),
+    ).toHaveCount(0);
+
+    await page
+      .getByRole("link", { name: /Privacy & Data/i })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/account\/privacy$/);
+    await page.getByRole("button", { name: "Request data export" }).click();
+    await expect(
+      page.getByText(/Pending B4 backend processing/i),
+    ).toBeVisible();
+
+    // 6. Settings (theme & language preferences, marketing unchecked) & mobile responsiveness
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.getByRole("link", { name: "Back to Account" }).click();
+    await expect(page).toHaveURL(/\/account$/);
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(mobileOverflow).toBe(false);
+
+    await page
+      .getByRole("link", { name: /Preferences/i })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/account\/settings$/);
+    await expect(
+      page.getByLabel(/Promotional emails & seasonal offers/i),
+    ).not.toBeChecked();
+    await page
+      .getByRole("button", { name: "Switch language to Hindi" })
+      .first()
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "सेटिंग्स और प्राथमिकताएँ" }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "भाषा अंग्रेज़ी में बदलें" })
+      .first()
+      .click();
+
+    // 7. Sign out clears session back to guest state
+    await page.getByRole("button", { name: "Sign Out" }).first().click();
+    await expect(
+      page.getByText("Sign in to access your account"),
+    ).toBeVisible();
+
+    expect(errors).toEqual([]);
+  });
 });

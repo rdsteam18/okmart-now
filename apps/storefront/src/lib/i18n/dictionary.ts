@@ -290,6 +290,7 @@ export interface StorefrontDictionary {
     addNewAddress: string;
     editAddress: string;
     saveAddress: string;
+    selectSavedAddress: string;
     recipientName: string;
     mobileNumber: string;
     houseFlat: string;
@@ -357,6 +358,198 @@ export interface StorefrontDictionary {
     continueShopping: string;
     offlineWarning: string;
     noUsablePaymentError: string;
+  };
+  auth: {
+    signInTitle: string;
+    registerTitle: string;
+    subtitle: string;
+    demoBanner: string;
+    unavailableTitle: string;
+    unavailableDesc: string;
+    offlineNotice: string;
+    sessionExpiredNotice: string;
+    tabSignIn: string;
+    tabRegister: string;
+    methodMobileOtp: string;
+    methodEmail: string;
+    mobileLabel: string;
+    mobilePlaceholder: string;
+    mobileInvalidError: string;
+    sendOtpButton: string;
+    otpInputLabel: string;
+    otpInvalidError: string;
+    otpExpiredLabel: string;
+    otpRateLimitLabel: string;
+    otpVerifyFailedLabel: string;
+    verifyOtpButton: string;
+    resendOtpButton: string;
+    resendWaitPrefix: string;
+    changeMobileButton: string;
+    demoSignInMobileButton: string;
+    emailModePassword: string;
+    emailModeOtp: string;
+    fullNameLabel: string;
+    fullNameInvalidError: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    emailInvalidError: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    confirmPasswordLabel: string;
+    passwordShowLabel: string;
+    passwordHideLabel: string;
+    passwordMismatchError: string;
+    passwordRequirementsHeading: string;
+    passwordMinLengthRule: string;
+    passwordAlphaNumRule: string;
+    forgotPasswordLink: string;
+    submitSignInButton: string;
+    submitRegisterButton: string;
+    genericAuthFailedNotice: string;
+    demoSignInEmailButton: string;
+    demoRegisterEmailButton: string;
+    sendEmailOtpButton: string;
+    emailVerificationPendingTitle: string;
+    emailVerificationPendingDesc: string;
+    resendVerificationButton: string;
+    googleContinueButton: string;
+    googleDisabledLabel: string;
+    googleUnavailableLabel: string;
+    googleCancelledLabel: string;
+    googleErrorLabel: string;
+    googlePreparingLabel: string;
+    continueAsGuest: string;
+    returnDestinationPrefix: string;
+    forgotTitle: string;
+    forgotDesc: string;
+    forgotSubmitButton: string;
+    forgotSubmittedTitle: string;
+    forgotSubmittedDesc: string;
+    resetTitle: string;
+    resetDesc: string;
+    resetInvalidTokenTitle: string;
+    resetExpiredTokenTitle: string;
+    resetMissingTokenTitle: string;
+    resetTokenInvalidDesc: string;
+    resetSubmitButton: string;
+    resetCompletedTitle: string;
+    resetCompletedDesc: string;
+    verifyPageTitle: string;
+    verifyPageDesc: string;
+    verifyFailedLabel: string;
+    backToSignIn: string;
+  };
+  account: {
+    dashboardTitle: string;
+    dashboardSubtitle: string;
+    guestTitle: string;
+    guestDescription: string;
+    signInCta: string;
+    registerCta: string;
+    expiredTitle: string;
+    expiredDescription: string;
+    verificationReqTitle: string;
+    disabledTitle: string;
+    demoSessionBadge: string;
+    profileSummaryTitle: string;
+    verifiedBadge: string;
+    unverifiedBadge: string;
+    logoutButton: string;
+    backToAccount: string;
+    navItems: {
+      overview: string;
+      orders: string;
+      wishlist: string;
+      addresses: string;
+      khata: string;
+      profile: string;
+      settings: string;
+      sessions: string;
+      privacy: string;
+    };
+    cards: {
+      ordersDesc: string;
+      wishlistDesc: string;
+      addressesDesc: string;
+      khataDesc: string;
+      profileDesc: string;
+      settingsDesc: string;
+      sessionsDesc: string;
+      privacyDesc: string;
+      helpTitle: string;
+      helpDesc: string;
+    };
+    profileTitle: string;
+    profileSubtitle: string;
+    avatarUrlLabel: string;
+    avatarUrlPlaceholder: string;
+    preferredLanguageLabel: string;
+    saveProfileButton: string;
+    profileSavedNotice: string;
+    identityVerificationNote: string;
+    changeEmailButton: string;
+    changeMobileButton: string;
+    identityChangeNotice: string;
+    addressesTitle: string;
+    addressesSubtitle: string;
+    addAddressButton: string;
+    emptyAddressesTitle: string;
+    emptyAddressesDesc: string;
+    defaultBadge: string;
+    setDefaultButton: string;
+    editAddressButton: string;
+    deleteAddressButton: string;
+    deleteConfirmTitle: string;
+    deleteConfirmDesc: string;
+    cancelButton: string;
+    confirmDeleteButton: string;
+    addressNotFoundTitle: string;
+    addressNotFoundDesc: string;
+    serviceableLabel: string;
+    notServiceableLabel: string;
+    settingsTitle: string;
+    settingsSubtitle: string;
+    appearanceLabel: string;
+    languageLabel: string;
+    notificationsHeading: string;
+    marketingEmailLabel: string;
+    marketingWhatsAppLabel: string;
+    orderAlertsLabel: string;
+    priceDropAlertsLabel: string;
+    localPreferenceNote: string;
+    sessionsTitle: string;
+    sessionsSubtitle: string;
+    currentSessionBadge: string;
+    syntheticSessionBadge: string;
+    revokeSessionButton: string;
+    revokeOthersButton: string;
+    reauthPromptTitle: string;
+    reauthPromptDesc: string;
+    reauthConfirmButton: string;
+    accountLinkingTitle: string;
+    accountLinkingSubtitle: string;
+    linkedLabel: string;
+    notLinkedLabel: string;
+    unlinkButton: string;
+    linkMethodButton: string;
+    lastMethodBlockedError: string;
+    linkOwnershipNote: string;
+    privacyTitle: string;
+    privacySubtitle: string;
+    privacyPolicyLink: string;
+    exportHeading: string;
+    exportDesc: string;
+    exportButton: string;
+    exportPendingLabel: string;
+    deleteAccountHeading: string;
+    deleteAccountDesc: string;
+    deleteAccountButton: string;
+    deleteAccountConfirmTitle: string;
+    deleteAccountConfirmDesc: string;
+    deleteConfirmPlaceholder: string;
+    deletePendingLabel: string;
+    dpdpDisclaimer: string;
+    futurePhaseB37Note: string;
   };
 }
 
@@ -684,6 +877,7 @@ const EN_DICTIONARY: StorefrontDictionary = {
     addNewAddress: "Add new address",
     editAddress: "Edit address",
     saveAddress: "Save & use address",
+    selectSavedAddress: "Use this address",
     recipientName: "Recipient name",
     mobileNumber: "10-digit mobile number",
     houseFlat: "House / Flat no.",
@@ -764,6 +958,247 @@ const EN_DICTIONARY: StorefrontDictionary = {
       "You appear offline. You can review your local cart, but checkout submission is disabled until reconnected.",
     noUsablePaymentError:
       "No usable payment methods are currently configured. Checkout cannot proceed.",
+  },
+  auth: {
+    signInTitle: "Sign In to OKmart Now",
+    registerTitle: "Create Customer Account",
+    subtitle:
+      "Configuration-driven authentication foundation preparing Better Auth and OTP flows for Phase B4.",
+    demoBanner:
+      "Development Authentication Foundation: No real OTPs, OAuth redirects, password hashing, or session tokens are created.",
+    unavailableTitle: "Customer sign-in unavailable",
+    unavailableDesc:
+      "No authentication providers are configured in this environment. You can still browse the storefront as a guest.",
+    offlineNotice:
+      "You appear offline. Sign-in and verification actions require an active connection.",
+    sessionExpiredNotice:
+      "Your session preview has expired. Sign in again to continue.",
+    tabSignIn: "Sign In",
+    tabRegister: "Create Account",
+    methodMobileOtp: "Mobile OTP",
+    methodEmail: "Email",
+    mobileLabel: "Indian Mobile Number",
+    mobilePlaceholder: "10-digit mobile number (e.g. 9800000000)",
+    mobileInvalidError:
+      "Enter a valid 10-digit Indian mobile number starting with 6–9.",
+    sendOtpButton: "Continue with OTP",
+    otpInputLabel: "6-digit Verification Code",
+    otpInvalidError: "Enter a valid 6-digit numeric verification code.",
+    otpExpiredLabel:
+      "Verification code expired. Request a new code to continue.",
+    otpRateLimitLabel:
+      "Too many verification requests in preview. Wait before trying again.",
+    otpVerifyFailedLabel:
+      "Arbitrary OTP codes cannot be accepted without B4 backend verification.",
+    verifyOtpButton: "Verify OTP (Requires B4 Backend)",
+    resendOtpButton: "Resend OTP",
+    resendWaitPrefix: "Resend in",
+    changeMobileButton: "Change mobile number",
+    demoSignInMobileButton: "Preview with synthetic demo shopper",
+    emailModePassword: "Email & Password",
+    emailModeOtp: "Email OTP",
+    fullNameLabel: "Full Name",
+    fullNameInvalidError: "Enter at least 2 characters for your full name.",
+    emailLabel: "Email Address",
+    emailPlaceholder: "you@example.com",
+    emailInvalidError: "Enter a valid email address.",
+    passwordLabel: "Password",
+    passwordPlaceholder: "Minimum 8 characters",
+    confirmPasswordLabel: "Confirm Password",
+    passwordShowLabel: "Show password",
+    passwordHideLabel: "Hide password",
+    passwordMismatchError: "Passwords do not match.",
+    passwordRequirementsHeading: "Password requirements",
+    passwordMinLengthRule: "At least 8 characters",
+    passwordAlphaNumRule: "Contains letters and numbers",
+    forgotPasswordLink: "Forgot password?",
+    submitSignInButton: "Sign In",
+    submitRegisterButton: "Create Account",
+    genericAuthFailedNotice:
+      "Sign-in cannot complete without B4 backend authentication; use the explicit demo preview below during development.",
+    demoSignInEmailButton: "Preview sign-in as synthetic demo shopper",
+    demoRegisterEmailButton: "Preview account setup as synthetic demo shopper",
+    sendEmailOtpButton: "Send Email Verification Code",
+    emailVerificationPendingTitle: "Email verification pending",
+    emailVerificationPendingDesc:
+      "When B4 connects Better Auth, a verification link or code will be sent to your email address.",
+    resendVerificationButton: "Resend verification request",
+    googleContinueButton: "Continue with Google",
+    googleDisabledLabel:
+      "Google sign-in is disabled in current merchant configuration.",
+    googleUnavailableLabel:
+      "Google OAuth credentials are not configured yet (connects in B4).",
+    googleCancelledLabel:
+      "Google authentication was cancelled before completion.",
+    googleErrorLabel: "Google sign-in encountered a provider error in preview.",
+    googlePreparingLabel: "Preparing Google OAuth redirect...",
+    continueAsGuest: "Continue browsing as guest",
+    returnDestinationPrefix: "After sign-in, returns to:",
+    forgotTitle: "Forgot Password",
+    forgotDesc:
+      "Enter your registered email address to request password recovery instructions once B4 email delivery connects.",
+    forgotSubmitButton: "Request password reset",
+    forgotSubmittedTitle: "Reset request recorded (preview)",
+    forgotSubmittedDesc:
+      "If an eligible account matches that email once B4 connects, reset instructions will be sent without revealing account status.",
+    resetTitle: "Reset Password",
+    resetDesc:
+      "Set a new account password using a valid server-issued reset token.",
+    resetInvalidTokenTitle: "Invalid password reset token",
+    resetExpiredTokenTitle: "Expired password reset token",
+    resetMissingTokenTitle: "Missing password reset token",
+    resetTokenInvalidDesc:
+      "This password reset link is missing, invalid, or expired. Request a fresh link to continue.",
+    resetSubmitButton: "Confirm password reset",
+    resetCompletedTitle: "Password reset preview complete",
+    resetCompletedDesc:
+      "In production (B4), your password update will be verified server-side and active sessions refreshed.",
+    verifyPageTitle: "Verify Email Address",
+    verifyPageDesc:
+      "Email verification confirms account ownership before enabling verified notifications or sensitive actions.",
+    verifyFailedLabel:
+      "Verification could not be confirmed automatically without a backend token.",
+    backToSignIn: "Back to Sign In",
+  },
+  account: {
+    dashboardTitle: "Customer Account",
+    dashboardSubtitle:
+      "Manage your storefront profile, delivery addresses, security sessions, and preferences.",
+    guestTitle: "Sign in to access your account",
+    guestDescription:
+      "Guest browsing and cart building remain open. Sign in with your customer session or activate the synthetic demo shopper in development.",
+    signInCta: "Sign In",
+    registerCta: "Create Account",
+    expiredTitle: "Your session expired",
+    expiredDescription:
+      "For security, sign in again before accessing customer profile or checkout identity details.",
+    verificationReqTitle: "Verification required before continuing",
+    disabledTitle: "Account access unavailable",
+    demoSessionBadge: "Synthetic Demo Session (In-Memory)",
+    profileSummaryTitle: "Profile Overview",
+    verifiedBadge: "Verified",
+    unverifiedBadge: "Unverified",
+    logoutButton: "Sign Out",
+    backToAccount: "Back to Account",
+    navItems: {
+      overview: "Overview",
+      orders: "My Orders",
+      wishlist: "Wishlist",
+      addresses: "Saved Addresses",
+      khata: "My Khata",
+      profile: "Personal Info",
+      settings: "Preferences",
+      sessions: "Security & Sessions",
+      privacy: "Privacy & Data",
+    },
+    cards: {
+      ordersDesc: "View order history, live tracking, and invoices (B3.7).",
+      wishlistDesc: "View and manage locally saved wishlist items (B3.7).",
+      addressesDesc: "Manage delivery addresses, defaults, and pincode checks.",
+      khataDesc: "Configured merchant credit ledger overview (B3.7).",
+      profileDesc:
+        "Edit display name, language, and review verification badges.",
+      settingsDesc: "Appearance theme, language, and communication opt-ins.",
+      sessionsDesc:
+        "Inspect session fixtures, revoke devices, and account links.",
+      privacyDesc: "DPDP consent controls, data export, and deletion requests.",
+      helpTitle: "Help & Support",
+      helpDesc: "Store support details, FAQs, and delivery policy.",
+    },
+    profileTitle: "Personal Information",
+    profileSubtitle:
+      "Edit non-sensitive display details. Verified email and mobile changes always require backend verification.",
+    avatarUrlLabel: "Optional profile image URL",
+    avatarUrlPlaceholder: "https://example.invalid/avatar.png",
+    preferredLanguageLabel: "Preferred storefront language",
+    saveProfileButton: "Save profile details",
+    profileSavedNotice:
+      "Profile details updated for current in-memory session.",
+    identityVerificationNote:
+      "Email and mobile verification flags are server-controlled in B4 and cannot be changed from client inputs.",
+    changeEmailButton: "Request email change",
+    changeMobileButton: "Request mobile number change",
+    identityChangeNotice:
+      "Changing verified email or mobile requires reauthentication and OTP/link verification in B4.",
+    addressesTitle: "Saved Addresses",
+    addressesSubtitle:
+      "Shared with checkout. Serviceability is evaluated dynamically and never assumed purely because an address is saved.",
+    addAddressButton: "Add new address",
+    emptyAddressesTitle: "No saved addresses in this session",
+    emptyAddressesDesc:
+      "Add a delivery address or prefill a synthetic demo address to validate pincode serviceability.",
+    defaultBadge: "Default",
+    setDefaultButton: "Set as default",
+    editAddressButton: "Edit",
+    deleteAddressButton: "Delete",
+    deleteConfirmTitle: "Delete saved address?",
+    deleteConfirmDesc:
+      "Removing this address will also clear it from checkout selection until you pick another serviceable address.",
+    cancelButton: "Cancel",
+    confirmDeleteButton: "Delete address",
+    addressNotFoundTitle: "Address not found",
+    addressNotFoundDesc:
+      "The requested address ID does not exist in the current session or could not be accessed.",
+    serviceableLabel: "Serviceable (demo zone matched)",
+    notServiceableLabel: "Needs delivery zone / verification check",
+    settingsTitle: "Settings & Preferences",
+    settingsSubtitle:
+      "Configure storefront language, light/dark theme, and communication preferences.",
+    appearanceLabel: "Theme Mode",
+    languageLabel: "Storefront Language",
+    notificationsHeading: "Communication & Consent Preferences",
+    marketingEmailLabel: "Promotional emails & seasonal offers (optional)",
+    marketingWhatsAppLabel: "Promotional WhatsApp updates (optional)",
+    orderAlertsLabel: "Transactional order & delivery alerts",
+    priceDropAlertsLabel: "Wishlist availability alerts (when enabled in B4)",
+    localPreferenceNote:
+      "Theme and language apply in this browser immediately. Account-wide communication sync activates in B4.",
+    sessionsTitle: "Security, Sessions & Account Linking",
+    sessionsSubtitle:
+      "Review synthetic demo sessions and prepare Better Auth device revocation & login method linking.",
+    currentSessionBadge: "Current session",
+    syntheticSessionBadge: "Synthetic fixture",
+    revokeSessionButton: "Revoke session",
+    revokeOthersButton: "Sign out other sessions",
+    reauthPromptTitle: "Reauthentication Required (Foundation)",
+    reauthPromptDesc:
+      "Sensitive actions (revoking sessions, unlinking login methods, changing email/mobile, or deletion) require fresh authentication in B4.",
+    reauthConfirmButton: "Acknowledge reauth step (demo)",
+    accountLinkingTitle: "Connected Sign-In Methods",
+    accountLinkingSubtitle:
+      "Accounts never merge automatically on email match; ownership verification and at least one usable method are always enforced.",
+    linkedLabel: "Linked",
+    notLinkedLabel: "Not linked",
+    unlinkButton: "Unlink",
+    linkMethodButton: "Link method (B4)",
+    lastMethodBlockedError:
+      "Cannot unlink the last remaining usable sign-in method.",
+    linkOwnershipNote:
+      "Linking or unlinking login methods executes server-side in B4 after fresh ownership verification.",
+    privacyTitle: "Privacy & Data Controls",
+    privacySubtitle:
+      "Review privacy commitments, manage consent, and submit export or deletion requests.",
+    privacyPolicyLink: "Read Privacy Policy",
+    exportHeading: "Personal Data Export",
+    exportDesc:
+      "Request a portable summary of account records once backend storage connects in B4.",
+    exportButton: "Request data export",
+    exportPendingLabel:
+      "Pending B4 backend processing — no synthetic export generated.",
+    deleteAccountHeading: "Account Deletion Request",
+    deleteAccountDesc:
+      "Request permanent account deletion subject to statutory order & GST retention rules.",
+    deleteAccountButton: "Request account deletion",
+    deleteAccountConfirmTitle: "Confirm account deletion request?",
+    deleteAccountConfirmDesc:
+      "In production (B4), this requires reauthentication and preserves mandatory tax/order audit records as required by law. Type DELETE to preview.",
+    deleteConfirmPlaceholder: "Type DELETE to confirm",
+    deletePendingLabel:
+      "Deletion request queued in preview (pending B4 verification & statutory checks).",
+    dpdpDisclaimer:
+      "Frontend DPDP workflow foundation only — real export bundles, erasure, and statutory retention enforce in B4.",
+    futurePhaseB37Note:
+      "Full interface connects in Phase B3.7 without fabricated records.",
   },
 };
 
@@ -1080,6 +1515,7 @@ const HI_DICTIONARY: StorefrontDictionary = {
     addNewAddress: "नया पता जोड़ें",
     editAddress: "पता बदलें",
     saveAddress: "पता सहेजें और उपयोग करें",
+    selectSavedAddress: "यह पता चुनें",
     recipientName: "प्राप्तकर्ता का नाम",
     mobileNumber: "10-अंकीय मोबाइल नंबर",
     houseFlat: "मकान / फ़्लैट नंबर",
@@ -1154,6 +1590,233 @@ const HI_DICTIONARY: StorefrontDictionary = {
       "आप ऑफ़लाइन दिख रहे हैं। आप स्थानीय कार्ट देख सकते हैं, लेकिन ऑफ़लाइन चेकआउट सबमिट निष्क्रिय है।",
     noUsablePaymentError:
       "कोई उपयोगी भुगतान विधि कॉन्फ़िगर नहीं है। चेकआउट आगे नहीं बढ़ सकता।",
+  },
+  auth: {
+    signInTitle: "OKmart Now में साइन इन करें",
+    registerTitle: "ग्राहक खाता बनाएँ",
+    subtitle:
+      "चरण B4 के लिए Better Auth और OTP प्रवाह तैयार करने हेतु कॉन्फ़िगरेशन-आधारित प्रमाणीकरण आधार।",
+    demoBanner:
+      "विकास प्रमाणीकरण आधार: कोई वास्तविक OTP, OAuth रीडायरेक्ट, पासवर्ड स्टोरेज या सत्र टोकन नहीं बनता।",
+    unavailableTitle: "ग्राहक साइन-इन उपलब्ध नहीं है",
+    unavailableDesc:
+      "इस वातावरण में कोई प्रमाणीकरण प्रदाता कॉन्फ़िगर नहीं है। आप अतिथि के रूप में ब्राउज़ कर सकते हैं।",
+    offlineNotice:
+      "आप ऑफ़लाइन दिख रहे हैं। साइन-इन और सत्यापन के लिए सक्रिय कनेक्शन आवश्यक है।",
+    sessionExpiredNotice:
+      "आपका सत्र पूर्वावलोकन समाप्त हो गया है। जारी रखने के लिए पुनः साइन इन करें।",
+    tabSignIn: "साइन इन",
+    tabRegister: "खाता बनाएँ",
+    methodMobileOtp: "मोबाइल OTP",
+    methodEmail: "ईमेल",
+    mobileLabel: "भारतीय मोबाइल नंबर",
+    mobilePlaceholder: "10-अंकीय मोबाइल नंबर (उदा. 9800000000)",
+    mobileInvalidError:
+      "6–9 से शुरू होने वाला मान्य 10-अंकीय भारतीय मोबाइल नंबर दर्ज करें।",
+    sendOtpButton: "OTP से जारी रखें",
+    otpInputLabel: "6-अंकीय सत्यापन कोड",
+    otpInvalidError: "मान्य 6-अंकीय संख्यात्मक सत्यापन कोड दर्ज करें।",
+    otpExpiredLabel: "सत्यापन कोड समाप्त हो गया। नया कोड प्राप्त करें।",
+    otpRateLimitLabel:
+      "पूर्वावलोकन में अत्यधिक अनुरोध। कृपया थोड़ी देर बाद पुनः प्रयास करें।",
+    otpVerifyFailedLabel:
+      "B4 बैकएंड सत्यापन के बिना मनमाना OTP कोड स्वीकार नहीं किया जा सकता।",
+    verifyOtpButton: "OTP सत्यापित करें (B4 बैकएंड आवश्यक)",
+    resendOtpButton: "OTP पुनः भेजें",
+    resendWaitPrefix: "पुनः भेजें",
+    changeMobileButton: "मोबाइल नंबर बदलें",
+    demoSignInMobileButton: "सिंथेटिक डेमो ग्राहक से पूर्वावलोकन करें",
+    emailModePassword: "ईमेल और पासवर्ड",
+    emailModeOtp: "ईमेल OTP",
+    fullNameLabel: "पूरा नाम",
+    fullNameInvalidError: "अपने पूरे नाम के लिए कम से कम 2 अक्षर दर्ज करें।",
+    emailLabel: "ईमेल पता",
+    emailPlaceholder: "you@example.com",
+    emailInvalidError: "मान्य ईमेल पता दर्ज करें।",
+    passwordLabel: "पासवर्ड",
+    passwordPlaceholder: "कम से कम 8 अक्षर",
+    confirmPasswordLabel: "पासवर्ड की पुष्टि करें",
+    passwordShowLabel: "पासवर्ड दिखाएँ",
+    passwordHideLabel: "पासवर्ड छिपाएँ",
+    passwordMismatchError: "दोनों पासवर्ड मेल नहीं खाते।",
+    passwordRequirementsHeading: "पासवर्ड आवश्यकताएँ",
+    passwordMinLengthRule: "कम से कम 8 अक्षर",
+    passwordAlphaNumRule: "अक्षर और संख्याएँ दोनों शामिल हों",
+    forgotPasswordLink: "पासवर्ड भूल गए?",
+    submitSignInButton: "साइन इन करें",
+    submitRegisterButton: "खाता बनाएँ",
+    genericAuthFailedNotice:
+      "B4 बैकएंड प्रमाणीकरण के बिना साइन-इन पूरा नहीं हो सकता; विकास के लिए नीचे डेमो पूर्वावलोकन का उपयोग करें।",
+    demoSignInEmailButton: "सिंथेटिक डेमो ग्राहक के रूप में साइन-इन देखें",
+    demoRegisterEmailButton: "सिंथेटिक डेमो ग्राहक के रूप में खाता सेटअप देखें",
+    sendEmailOtpButton: "ईमेल सत्यापन कोड भेजें",
+    emailVerificationPendingTitle: "ईमेल सत्यापन लंबित है",
+    emailVerificationPendingDesc:
+      "जब B4 में Better Auth जुड़ेगा, तो आपके ईमेल पर सत्यापन लिंक या कोड भेजा जाएगा।",
+    resendVerificationButton: "सत्यापन अनुरोध पुनः भेजें",
+    googleContinueButton: "Google से जारी रखें",
+    googleDisabledLabel: "वर्तमान मर्चेंट कॉन्फ़िगरेशन में Google साइन-इन बंद है।",
+    googleUnavailableLabel:
+      "Google OAuth क्रेडेंशियल अभी कॉन्फ़िगर नहीं हैं (B4 में जुड़ेगा)।",
+    googleCancelledLabel: "पूरा होने से पहले Google प्रमाणीकरण रद्द कर दिया गया।",
+    googleErrorLabel: "पूर्वावलोकन में Google साइन-इन प्रदाता त्रुटि।",
+    googlePreparingLabel: "Google OAuth रीडायरेक्ट तैयार हो रहा है...",
+    continueAsGuest: "अतिथि के रूप में ब्राउज़िंग जारी रखें",
+    returnDestinationPrefix: "साइन-इन के बाद वापसी स्थान:",
+    forgotTitle: "पासवर्ड भूल गए",
+    forgotDesc:
+      "B4 ईमेल डिलीवरी जुड़ने के बाद पासवर्ड रिकवरी निर्देश अनुरोध करने के लिए अपना ईमेल दर्ज करें।",
+    forgotSubmitButton: "पासवर्ड रीसेट अनुरोध भेजें",
+    forgotSubmittedTitle: "रीसेट अनुरोध दर्ज (पूर्वावलोकन)",
+    forgotSubmittedDesc:
+      "यदि कोई पात्र खाता मेल खाता है, तो खाते की स्थिति उजागर किए बिना B4 में निर्देश भेजे जाएँगे।",
+    resetTitle: "पासवर्ड रीसेट करें",
+    resetDesc: "मान्य सर्वर टोकन का उपयोग करके नया पासवर्ड सेट करें।",
+    resetInvalidTokenTitle: "अमान्य पासवर्ड रीसेट टोकन",
+    resetExpiredTokenTitle: "समाप्त पासवर्ड रीसेट टोकन",
+    resetMissingTokenTitle: "पासवर्ड रीसेट टोकन अनुपस्थित",
+    resetTokenInvalidDesc:
+      "यह रीसेट लिंक अनुपस्थित, अमान्य या समाप्त हो गया है। नया लिंक अनुरोध करें।",
+    resetSubmitButton: "पासवर्ड रीसेट की पुष्टि करें",
+    resetCompletedTitle: "पासवर्ड रीसेट पूर्वावलोकन पूर्ण",
+    resetCompletedDesc:
+      "प्रोडक्शन (B4) में आपका पासवर्ड सर्वर पर सत्यापित होगा और सक्रिय सत्र रीफ़्रेश होंगे।",
+    verifyPageTitle: "ईमेल पता सत्यापित करें",
+    verifyPageDesc:
+      "ईमेल सत्यापन संवेदनशील क्रियाओं और सूचनाओं से पहले स्वामित्व की पुष्टि करता है।",
+    verifyFailedLabel: "बैकएंड टोकन के बिना सत्यापन स्वतः पुष्ट नहीं हो सका।",
+    backToSignIn: "साइन इन पर लौटें",
+  },
+  account: {
+    dashboardTitle: "ग्राहक खाता",
+    dashboardSubtitle:
+      "अपनी प्रोफ़ाइल, डिलीवरी पते, सुरक्षा सत्र और प्राथमिकताएँ प्रबंधित करें।",
+    guestTitle: "अपने खाते के लिए साइन इन करें",
+    guestDescription:
+      "अतिथि ब्राउज़िंग और कार्ट निर्माण खुला है। ग्राहक सत्र से साइन इन करें या विकास में सिंथेटिक डेमो ग्राहक सक्रिय करें।",
+    signInCta: "साइन इन करें",
+    registerCta: "खाता बनाएँ",
+    expiredTitle: "आपका सत्र समाप्त हो गया",
+    expiredDescription:
+      "सुरक्षा के लिए, प्रोफ़ाइल या चेकआउट पहचान देखने से पहले पुनः साइन इन करें।",
+    verificationReqTitle: "आगे बढ़ने से पहले सत्यापन आवश्यक है",
+    disabledTitle: "खाता पहुँच उपलब्ध नहीं है",
+    demoSessionBadge: "सिंथेटिक डेमो सत्र (मेमोरी में)",
+    profileSummaryTitle: "प्रोफ़ाइल सारांश",
+    verifiedBadge: "सत्यापित",
+    unverifiedBadge: "असत्यापित",
+    logoutButton: "साइन आउट करें",
+    backToAccount: "खाते पर लौटें",
+    navItems: {
+      overview: "सारांश",
+      orders: "मेरे ऑर्डर",
+      wishlist: "विशलिस्ट",
+      addresses: "सहेजे गए पते",
+      khata: "मेरा खाता",
+      profile: "व्यक्तिगत जानकारी",
+      settings: "प्राथमिकताएँ",
+      sessions: "सुरक्षा और सत्र",
+      privacy: "गोपनीयता और डेटा",
+    },
+    cards: {
+      ordersDesc: "ऑर्डर इतिहास, ट्रैकिंग और चालान देखें (B3.7)।",
+      wishlistDesc: "स्थानीय विशलिस्ट आइटम देखें और प्रबंधित करें (B3.7)।",
+      addressesDesc: "डिलीवरी पते, डिफ़ॉल्ट और पिनकोड जांच प्रबंधित करें।",
+      khataDesc: "कॉन्फ़िगर किया गया मर्चेंट क्रेडिट खाता विवरण (B3.7)।",
+      profileDesc: "नाम, भाषा बदलें और सत्यापन स्थिति देखें।",
+      settingsDesc: "थीम, भाषा और संचार सहमति प्राथमिकताएँ।",
+      sessionsDesc: "सत्र फ़िक्स्चर, डिवाइस निरस्तीकरण और लॉगिन लिंक देखें।",
+      privacyDesc: "DPDP सहमति, डेटा निर्यात और खाता हटाने के अनुरोध।",
+      helpTitle: "सहायता और समर्थन",
+      helpDesc: "स्टोर सहायता विवरण, FAQ और डिलीवरी नीति।",
+    },
+    profileTitle: "व्यक्तिगत जानकारी",
+    profileSubtitle:
+      "गैर-संवेदनशील विवरण संपादित करें। सत्यापित ईमेल और मोबाइल बदलाव के लिए बैकएंड सत्यापन अनिवार्य है।",
+    avatarUrlLabel: "वैकल्पिक प्रोफ़ाइल चित्र URL",
+    avatarUrlPlaceholder: "https://example.invalid/avatar.png",
+    preferredLanguageLabel: "पसंदीदा स्टोरफ्रंट भाषा",
+    saveProfileButton: "प्रोफ़ाइल विवरण सहेजें",
+    profileSavedNotice: "वर्तमान इन-मेमोरी सत्र के लिए प्रोफ़ाइल विवरण अपडेट किए गए।",
+    identityVerificationNote:
+      "ईमेल और मोबाइल सत्यापन स्थिति B4 में सर्वर द्वारा नियंत्रित होती है।",
+    changeEmailButton: "ईमेल बदलाव अनुरोध",
+    changeMobileButton: "मोबाइल नंबर बदलाव अनुरोध",
+    identityChangeNotice:
+      "सत्यापित ईमेल या मोबाइल बदलने के लिए B4 में पुनः प्रमाणीकरण और OTP सत्यापन आवश्यक होगा।",
+    addressesTitle: "सहेजे गए पते",
+    addressesSubtitle:
+      "चेकआउट के साथ साझा। केवल पता सहेजे होने से सेवायोग्यता की गारंटी नहीं मानी जाती।",
+    addAddressButton: "नया पता जोड़ें",
+    emptyAddressesTitle: "इस सत्र में कोई पता सहेजा नहीं गया",
+    emptyAddressesDesc:
+      "पिनकोड सेवायोग्यता जांचने के लिए नया पता जोड़ें या सिंथेटिक डेमो पता भरें।",
+    defaultBadge: "डिफ़ॉल्ट",
+    setDefaultButton: "डिफ़ॉल्ट सेट करें",
+    editAddressButton: "संपादित करें",
+    deleteAddressButton: "हटाएँ",
+    deleteConfirmTitle: "सहेजा गया पता हटाएँ?",
+    deleteConfirmDesc:
+      "यह पता हटाने पर चेकआउट चयन से भी हट जाएगा और पुनः सेवायोग्यता जांच करनी होगी।",
+    cancelButton: "रद्द करें",
+    confirmDeleteButton: "पता हटाएँ",
+    addressNotFoundTitle: "पता नहीं मिला",
+    addressNotFoundDesc:
+      "अनुरोधित पता ID वर्तमान सत्र में मौजूद नहीं है या उपलब्ध नहीं है।",
+    serviceableLabel: "सेवायोग्य (डेमो ज़ोन मेल खाया)",
+    notServiceableLabel: "डिलीवरी ज़ोन / सत्यापन जांच आवश्यक",
+    settingsTitle: "सेटिंग्स और प्राथमिकताएँ",
+    settingsSubtitle: "स्टोरफ्रंट भाषा, लाइट/डार्क थीम और संचार प्राथमिकताएँ चुनें।",
+    appearanceLabel: "थीम मोड",
+    languageLabel: "स्टोरफ्रंट भाषा",
+    notificationsHeading: "संचार और सहमति प्राथमिकताएँ",
+    marketingEmailLabel: "प्रमोशनल ईमेल और ऑफ़र (वैकल्पिक)",
+    marketingWhatsAppLabel: "प्रमोशनल WhatsApp अपडेट (वैकल्पिक)",
+    orderAlertsLabel: "लेन-देन ऑर्डर और डिलीवरी अलर्ट",
+    priceDropAlertsLabel: "विशलिस्ट उपलब्धता अलर्ट (B4 में सक्रिय)",
+    localPreferenceNote:
+      "थीम और भाषा इस ब्राउज़र में तुरंत लागू होती हैं। खाता-स्तरीय सिंक B4 में जुड़ेगा।",
+    sessionsTitle: "सुरक्षा, सत्र और खाता लिंकिंग",
+    sessionsSubtitle:
+      "सिंथेटिक डेमो सत्र देखें और Better Auth डिवाइस निरस्तीकरण व लॉगिन लिंकिंग की तैयारी करें।",
+    currentSessionBadge: "वर्तमान सत्र",
+    syntheticSessionBadge: "सिंथेटिक फ़िक्स्चर",
+    revokeSessionButton: "सत्र समाप्त करें",
+    revokeOthersButton: "अन्य सत्र साइन आउट करें",
+    reauthPromptTitle: "पुनः प्रमाणीकरण आवश्यक (आधार)",
+    reauthPromptDesc: "संवेदनशील कार्यों के लिए B4 में ताज़ा प्रमाणीकरण आवश्यक होगा।",
+    reauthConfirmButton: "पुनः प्रमाणीकरण चरण की पुष्टि करें (डेमो)",
+    accountLinkingTitle: "जुड़ी हुई साइन-इन विधियाँ",
+    accountLinkingSubtitle:
+      "केवल ईमेल मेल खाने पर खाते स्वतः मर्ज नहीं होते; स्वामित्व सत्यापन और कम से कम एक सक्रिय विधि आवश्यक है।",
+    linkedLabel: "जुड़ा हुआ",
+    notLinkedLabel: "नहीं जुड़ा",
+    unlinkButton: "अनलिंक करें",
+    linkMethodButton: "विधि लिंक करें (B4)",
+    lastMethodBlockedError: "अंतिम शेष साइन-इन विधि को अनलिंक नहीं किया जा सकता।",
+    linkOwnershipNote:
+      "लॉगिन विधियों को जोड़ना या हटाना B4 में सर्वर-स्तरीय स्वामित्व जांच के बाद होता है।",
+    privacyTitle: "गोपनीयता और डेटा नियंत्रण",
+    privacySubtitle:
+      "गोपनीयता प्रतिबद्धताएँ पढ़ें, सहमति प्रबंधित करें और डेटा निर्यात या खाता हटाने का अनुरोध करें।",
+    privacyPolicyLink: "गोपनीयता नीति पढ़ें",
+    exportHeading: "व्यक्तिगत डेटा निर्यात",
+    exportDesc: "B4 में बैकएंड जुड़ने पर खाता डेटा का पोर्टेबल सारांश अनुरोध करें।",
+    exportButton: "डेटा निर्यात अनुरोध करें",
+    exportPendingLabel: "B4 बैकएंड प्रक्रिया लंबित — कोई नकली निर्यात फ़ाइल नहीं बनी।",
+    deleteAccountHeading: "खाता हटाने का अनुरोध",
+    deleteAccountDesc:
+      "कानूनी ऑर्डर और GST रिकॉर्ड नियमों के अधीन स्थायी खाता विलोपन अनुरोध करें।",
+    deleteAccountButton: "खाता हटाने का अनुरोध करें",
+    deleteAccountConfirmTitle: "खाता हटाने के अनुरोध की पुष्टि करें?",
+    deleteAccountConfirmDesc:
+      "प्रोडक्शन (B4) में पुनः प्रमाणीकरण आवश्यक होगा और वैधानिक कर/ऑर्डर रिकॉर्ड सुरक्षित रहेंगे। पूर्वावलोकन के लिए DELETE लिखें।",
+    deleteConfirmPlaceholder: "पुष्टि के लिए DELETE लिखें",
+    deletePendingLabel:
+      "पूर्वावलोकन में विलोपन अनुरोध दर्ज (B4 सत्यापन और वैधानिक जांच लंबित)।",
+    dpdpDisclaimer:
+      "केवल फ्रंटएंड DPDP कार्यप्रवाह आधार — वास्तविक डेटा निर्यात और विलोपन B4 में लागू होंगे।",
+    futurePhaseB37Note: "बिना नकली रिकॉर्ड के पूर्ण इंटरफ़ेस चरण B3.7 में जुड़ेगा।",
   },
 };
 

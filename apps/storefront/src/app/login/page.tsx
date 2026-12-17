@@ -1,17 +1,31 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/shell/placeholder-page";
+import { UnifiedAuthCard } from "@/components/auth/unified-auth-card";
+import { getAuthAdapterData } from "@/lib/adapters/auth-adapter";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Sign In — OKmart Now",
   robots: { index: false, follow: false },
 };
 
-export default function LoginPage() {
+interface LoginPageProps {
+  searchParams: Promise<{ returnTo?: string; reason?: string }>;
+}
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const { authConfig, isDemoMode } = getAuthAdapterData();
+  const params = await searchParams;
+
   return (
-    <PlaceholderPage
-      title="Sign In"
-      description="Unified customer authentication foundation (Google, mobile OTP, email)."
-      plannedPhase="Planned in B3.6"
+    <UnifiedAuthCard
+      defaultMode="login"
+      authConfig={authConfig}
+      isDemoMode={isDemoMode}
+      returnTo={
+        typeof params.returnTo === "string" ? params.returnTo : undefined
+      }
+      reason={typeof params.reason === "string" ? params.reason : undefined}
     />
   );
 }

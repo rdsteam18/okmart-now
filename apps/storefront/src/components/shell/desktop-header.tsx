@@ -64,10 +64,10 @@ export function DesktopHeader({ config }: DesktopHeaderProps) {
           <Link
             href="/account"
             aria-label={dict.nav.account}
-            aria-current={pathname === "/account" ? "page" : undefined}
+            aria-current={pathname.startsWith("/account") ? "page" : undefined}
             className={cn(
               "inline-flex min-h-11 items-center gap-1.5 rounded-[var(--okmart-radius)] border border-[var(--okmart-border)] bg-[var(--okmart-surface)] px-2.5 text-sm font-medium text-[var(--okmart-fg)] shadow-[var(--okmart-shadow-sm)] transition-colors hover:bg-[var(--okmart-muted)] lg:px-3",
-              pathname === "/account" &&
+              pathname.startsWith("/account") &&
                 "border-[var(--okmart-primary)] bg-[var(--okmart-accent)] text-[var(--okmart-accent-fg)]",
             )}
           >

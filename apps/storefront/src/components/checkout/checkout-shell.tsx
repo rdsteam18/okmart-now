@@ -49,6 +49,7 @@ export function CheckoutShell({
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const isDemoAuthenticated = useStorefrontStore((s) => s.isDemoAuthenticated);
+  const sessionStatus = useStorefrontStore((s) => s.sessionStatus);
   const setDemoAuthenticated = useStorefrontStore(
     (s) => s.setDemoAuthenticated,
   );
@@ -157,10 +158,14 @@ export function CheckoutShell({
             />
             <div className="space-y-0.5">
               <p className="text-sm font-bold text-[var(--okmart-fg)]">
-                {dict.checkout.authGateTitle}
+                {sessionStatus === "expired"
+                  ? dict.account.expiredTitle
+                  : dict.checkout.authGateTitle}
               </p>
               <p className="text-xs text-[var(--okmart-muted-fg)]">
-                {dict.checkout.authGateDescription}
+                {sessionStatus === "expired"
+                  ? dict.account.expiredDescription
+                  : dict.checkout.authGateDescription}
               </p>
             </div>
           </div>
@@ -178,7 +183,9 @@ export function CheckoutShell({
                 : dict.checkout.enableDemoSession}
             </Button>
             <Button asChild variant="ghost" size="sm" className="min-h-11">
-              <Link href="/login">{dict.checkout.signInLinkLabel}</Link>
+              <Link href="/login?returnTo=/checkout">
+                {dict.checkout.signInLinkLabel}
+              </Link>
             </Button>
           </div>
         </section>

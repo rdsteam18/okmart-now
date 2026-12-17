@@ -1,45 +1,21 @@
 "use client";
 
 import * as React from "react";
-import {
-  Alert,
-  AlertDescription,
-  Badge,
-  Button,
-  Input,
-  Label,
-  MapPin,
-  cn,
-} from "@okmart/ui";
+import Link from "next/link";
+import { Alert, AlertDescription, Badge, Button, MapPin, cn } from "@okmart/ui";
 import { formatInrFromPaise, getLocalizedText } from "@/lib/catalog/format";
-import { validateDeliveryAddress } from "@/lib/checkout/serviceability";
 import type {
-  AddressLabelType,
   CheckoutAddress,
   ServiceabilityOutcome,
 } from "@/lib/checkout/types";
-import { DEMO_SYNTHETIC_ADDRESS_PRESET } from "@/lib/data/demo-checkout";
 import { getStorefrontDictionary } from "@/lib/i18n/dictionary";
 import { useStorefrontStore } from "@/lib/state/storefront-store";
+import { AddressForm } from "./address-form";
 
 interface AddressSectionProps {
   serviceability: ServiceabilityOutcome;
   isDemoMode: boolean;
 }
-
-const EMPTY_DRAFT: Omit<CheckoutAddress, "id"> = {
-  recipientName: "",
-  mobile: "",
-  houseFlat: "",
-  buildingSociety: "",
-  streetArea: "",
-  landmark: "",
-  city: "",
-  state: "",
-  pincode: "",
-  label: "home",
-  pinConfirmed: false,
-};
 
 export function AddressSection({
   serviceability,
@@ -48,8 +24,11 @@ export function AddressSection({
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const savedDemoAddresses = useStorefrontStore((s) => s.savedDemoAddresses);
+  const defaultAddressId = useStorefrontStore((s) => s.defaultAddressId);
   const checkoutAddress = useStorefrontStore((s) => s.checkoutAddress);
+  const isDemoAuthenticated = useStorefrontStore((s) => s.isDemoAuthenticated);
   const saveDemoAddress = useStorefrontStore((s) => s.saveDemoAddress);
+  const deleteDemoAddress = useStorefrontStore((s) => s.deleteDemoAddress);
   const selectCheckoutAddress = useStorefrontStore(
     (s) => s.selectCheckoutAddress,
   );
@@ -57,71 +36,9 @@ export function AddressSection({
   const locale = hydrated ? language : "en";
   const dict = getStorefrontDictionary(locale);
 
-  const [editingId, setEditingId] = React.useState<string | null>(null);
+  const [editingAddress, setEditingAddress] =
+    React.useState<CheckoutAddress | null>(null);
   const [showForm, setShowForm] = React.useState(() => !checkoutAddress);
-  const [draft, setDraft] = React.useState<Omit<CheckoutAddress, "id">>(() =>
-    checkoutAddress
-      ? {
-          recipientName: checkoutAddress.recipientName,
-          mobile: checkoutAddress.mobile,
-          houseFlat: checkoutAddress.houseFlat,
-          buildingSociety: checkoutAddress.buildingSociety ?? "",
-          streetArea: checkoutAddress.streetArea,
-          landmark: checkoutAddress.landmark ?? "",
-          city: checkoutAddress.city,
-          state: checkoutAddress.state,
-          pincode: checkoutAddress.pincode,
-          label: checkoutAddress.label,
-          pinConfirmed: checkoutAddress.pinConfirmed,
-        }
-      : EMPTY_DRAFT,
-  );
-  const [validationError, setValidationError] = React.useState(false);
-
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    const check = validateDeliveryAddress(draft);
-    if (!check.valid) {
-      setValidationError(true);
-      return;
-    }
-
-    setValidationError(false);
-    const id = editingId ?? `addr-${Date.now()}`;
-    saveDemoAddress({
-      id,
-      recipientName: draft.recipientName.trim(),
-      mobile: draft.mobile.replace(/\s+/g, ""),
-      houseFlat: draft.houseFlat.trim(),
-      buildingSociety: draft.buildingSociety?.trim() || undefined,
-      streetArea: draft.streetArea.trim(),
-      landmark: draft.landmark?.trim() || undefined,
-      city: draft.city.trim(),
-      state: draft.state.trim(),
-      pincode: draft.pincode.trim(),
-      label: draft.label,
-      pinConfirmed: draft.pinConfirmed,
-    });
-    setEditingId(null);
-    setShowForm(false);
-  };
-
-  const applySyntheticPreset = () => {
-    setValidationError(false);
-    setDraft({
-      recipientName: DEMO_SYNTHETIC_ADDRESS_PRESET.recipientName,
-      mobile: DEMO_SYNTHETIC_ADDRESS_PRESET.mobile,
-      houseFlat: DEMO_SYNTHETIC_ADDRESS_PRESET.houseFlat,
-      buildingSociety: DEMO_SYNTHETIC_ADDRESS_PRESET.buildingSociety ?? "",
-      streetArea: DEMO_SYNTHETIC_ADDRESS_PRESET.streetArea,
-      landmark: DEMO_SYNTHETIC_ADDRESS_PRESET.landmark ?? "",
-      city: DEMO_SYNTHETIC_ADDRESS_PRESET.city,
-      state: DEMO_SYNTHETIC_ADDRESS_PRESET.state,
-      pincode: DEMO_SYNTHETIC_ADDRESS_PRESET.pincode,
-      label: DEMO_SYNTHETIC_ADDRESS_PRESET.label,
-      pinConfirmed: false,
-    });
-  };
 
   return (
     <section
@@ -139,24 +56,32 @@ export function AddressSection({
           </h2>
         </div>
 
-        {!showForm ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setEditingId(null);
-              setDraft(EMPTY_DRAFT);
-              setShowForm(true);
-            }}
-            className="min-h-10"
-          >
-            {dict.checkout.addNewAddress}
-          </Button>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
+          {isDemoAuthenticated ? (
+            <Button asChild variant="ghost" size="sm" className="min-h-10">
+              <Link href="/account/addresses">
+                {dict.account.navItems.addresses}
+              </Link>
+            </Button>
+          ) : null}
+          {!showForm ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setEditingAddress(null);
+                setShowForm(true);
+              }}
+              className="min-h-10"
+            >
+              {dict.checkout.addNewAddress}
+            </Button>
+          ) : null}
+        </div>
       </div>
 
-      {/* Saved in-memory session addresses */}
+      {/* Saved in-memory session addresses synchronized with Account Address Book */}
       {savedDemoAddresses.length > 0 ? (
         <div className="space-y-2">
           <p className="text-xs font-medium text-[var(--okmart-muted-fg)]">
@@ -165,6 +90,7 @@ export function AddressSection({
           <div className="grid gap-2 sm:grid-cols-2">
             {savedDemoAddresses.map((addr) => {
               const selected = checkoutAddress?.id === addr.id;
+              const isDefault = defaultAddressId === addr.id;
               return (
                 <div
                   key={addr.id}
@@ -176,13 +102,20 @@ export function AddressSection({
                   )}
                 >
                   <div className="space-y-0.5">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <span className="font-bold text-[var(--okmart-fg)]">
                         {addr.recipientName}
                       </span>
-                      <Badge variant="outline">
-                        {dict.checkout.addressLabels[addr.label]}
-                      </Badge>
+                      <div className="flex items-center gap-1">
+                        <Badge variant="outline">
+                          {dict.checkout.addressLabels[addr.label]}
+                        </Badge>
+                        {isDefault ? (
+                          <Badge variant="default">
+                            {dict.account.defaultBadge}
+                          </Badge>
+                        ) : null}
+                      </div>
                     </div>
                     <p className="text-[var(--okmart-muted-fg)]">
                       {addr.houseFlat}, {addr.streetArea}, {addr.city},{" "}
@@ -193,7 +126,7 @@ export function AddressSection({
                     </p>
                   </div>
 
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {!selected ? (
                       <Button
                         type="button"
@@ -205,7 +138,7 @@ export function AddressSection({
                         }}
                         className="h-8 text-xs"
                       >
-                        {dict.checkout.saveAddress}
+                        {dict.checkout.selectSavedAddress}
                       </Button>
                     ) : null}
                     <Button
@@ -213,25 +146,21 @@ export function AddressSection({
                       size="sm"
                       variant="ghost"
                       onClick={() => {
-                        setEditingId(addr.id);
-                        setDraft({
-                          recipientName: addr.recipientName,
-                          mobile: addr.mobile,
-                          houseFlat: addr.houseFlat,
-                          buildingSociety: addr.buildingSociety ?? "",
-                          streetArea: addr.streetArea,
-                          landmark: addr.landmark ?? "",
-                          city: addr.city,
-                          state: addr.state,
-                          pincode: addr.pincode,
-                          label: addr.label,
-                          pinConfirmed: addr.pinConfirmed,
-                        });
+                        setEditingAddress(addr);
                         setShowForm(true);
                       }}
                       className="h-8 text-xs"
                     >
                       {dict.checkout.editAddress}
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => deleteDemoAddress(addr.id)}
+                      className="h-8 text-xs text-[var(--okmart-error)]"
+                    >
+                      {dict.account.deleteAddressButton}
                     </Button>
                   </div>
                 </div>
@@ -242,183 +171,24 @@ export function AddressSection({
       ) : null}
 
       {showForm ? (
-        <form onSubmit={handleSave} className="space-y-3">
-          {isDemoMode ? (
-            <div className="flex justify-end">
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={applySyntheticPreset}
-              >
-                {dict.checkout.useSyntheticPreset}
-              </Button>
-            </div>
-          ) : null}
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1">
-              <Label htmlFor="addr-name">{dict.checkout.recipientName}</Label>
-              <Input
-                id="addr-name"
-                value={draft.recipientName}
-                onChange={(e) => {
-                  setValidationError(false);
-                  setDraft((p) => ({ ...p, recipientName: e.target.value }));
-                }}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <Label htmlFor="addr-mobile">{dict.checkout.mobileNumber}</Label>
-              <Input
-                id="addr-mobile"
-                inputMode="numeric"
-                maxLength={10}
-                value={draft.mobile}
-                onChange={(e) => {
-                  setValidationError(false);
-                  setDraft((p) => ({ ...p, mobile: e.target.value }));
-                }}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <Label htmlFor="addr-house">{dict.checkout.houseFlat}</Label>
-              <Input
-                id="addr-house"
-                value={draft.houseFlat}
-                onChange={(e) => {
-                  setValidationError(false);
-                  setDraft((p) => ({ ...p, houseFlat: e.target.value }));
-                }}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <Label htmlFor="addr-building">
-                {dict.checkout.buildingSociety}
-              </Label>
-              <Input
-                id="addr-building"
-                value={draft.buildingSociety}
-                onChange={(e) =>
-                  setDraft((p) => ({ ...p, buildingSociety: e.target.value }))
-                }
-              />
-            </div>
-
-            <div className="space-y-1">
-              <Label htmlFor="addr-street">{dict.checkout.streetArea}</Label>
-              <Input
-                id="addr-street"
-                value={draft.streetArea}
-                onChange={(e) => {
-                  setValidationError(false);
-                  setDraft((p) => ({ ...p, streetArea: e.target.value }));
-                }}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <Label htmlFor="addr-landmark">{dict.checkout.landmark}</Label>
-              <Input
-                id="addr-landmark"
-                value={draft.landmark}
-                onChange={(e) =>
-                  setDraft((p) => ({ ...p, landmark: e.target.value }))
-                }
-              />
-            </div>
-
-            <div className="space-y-1">
-              <Label htmlFor="addr-city">{dict.checkout.city}</Label>
-              <Input
-                id="addr-city"
-                value={draft.city}
-                onChange={(e) => {
-                  setValidationError(false);
-                  setDraft((p) => ({ ...p, city: e.target.value }));
-                }}
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div className="space-y-1">
-                <Label htmlFor="addr-state">{dict.checkout.state}</Label>
-                <Input
-                  id="addr-state"
-                  value={draft.state}
-                  onChange={(e) => {
-                    setValidationError(false);
-                    setDraft((p) => ({ ...p, state: e.target.value }));
-                  }}
-                />
-              </div>
-
-              <div className="space-y-1">
-                <Label htmlFor="addr-pincode">{dict.checkout.pincode}</Label>
-                <Input
-                  id="addr-pincode"
-                  inputMode="numeric"
-                  maxLength={6}
-                  value={draft.pincode}
-                  onChange={(e) => {
-                    setValidationError(false);
-                    setDraft((p) => ({ ...p, pincode: e.target.value }));
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {(["home", "work", "other"] as AddressLabelType[]).map((lbl) => (
-              <button
-                key={lbl}
-                type="button"
-                aria-pressed={draft.label === lbl}
-                onClick={() => setDraft((p) => ({ ...p, label: lbl }))}
-                className={cn(
-                  "inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-xs font-semibold",
-                  draft.label === lbl
-                    ? "border-[var(--okmart-primary)] bg-[var(--okmart-accent)] text-[var(--okmart-accent-fg)]"
-                    : "border-[var(--okmart-border)] bg-[var(--okmart-bg)] text-[var(--okmart-fg)]",
-                )}
-              >
-                {dict.checkout.addressLabels[lbl]}
-              </button>
-            ))}
-          </div>
-
-          {validationError ? (
-            <p
-              role="alert"
-              className="text-xs font-medium text-[var(--okmart-error)]"
-            >
-              {dict.checkout.addressValidationError}
-            </p>
-          ) : null}
-
-          <div className="flex flex-wrap gap-2">
-            <Button type="submit" variant="primary" className="min-h-11">
-              {dict.checkout.saveAddress}
-            </Button>
-            {savedDemoAddresses.length > 0 ? (
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setShowForm(false)}
-                className="min-h-11"
-              >
-                {dict.location.close}
-              </Button>
-            ) : null}
-          </div>
-        </form>
+        <AddressForm
+          key={editingAddress?.id ?? "new"}
+          initialAddress={editingAddress}
+          isDemoMode={isDemoMode}
+          showMakeDefaultOption={isDemoAuthenticated}
+          defaultMakeDefault={!defaultAddressId}
+          onSave={(addr, makeDefault) => {
+            saveDemoAddress(addr, makeDefault);
+            setEditingAddress(null);
+            setShowForm(false);
+          }}
+          onCancel={
+            savedDemoAddresses.length > 0 ? () => setShowForm(false) : undefined
+          }
+        />
       ) : null}
 
-      {/* Serviceability status box */}
+      {/* Dynamic pincode serviceability check — never assumed merely because saved */}
       {checkoutAddress ? (
         <Alert variant={serviceability.serviceable ? "success" : "warning"}>
           <AlertDescription className="text-xs">

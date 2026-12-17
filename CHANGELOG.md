@@ -2,7 +2,13 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.5
+## [Unreleased] — Phase B3.6
+
+- Built unified authentication UI (`AuthShell`, `UnifiedAuthCard`, `MobileOtpPanel`, `EmailAuthPanel`, `GoogleAuthPanel`, `VerifyView`, `ForgotPasswordView`, `ResetPasswordView`) backing `/login`, `/register`, `/verify`, `/forgot-password`, and `/reset-password` with configuration-driven provider toggles, password strength/visibility controls, open-redirect-safe `returnTo` sanitization, non-enumerating errors, and no fake OTP/password persistence.
+- Added typed auth contracts (`apps/storefront/src/lib/auth/types.ts`, `contracts.ts`) mapping Better Auth (`/api/auth/*`) vs. OKmart App APIs (`/api/v1/account/*`), validation utilities (`validation.ts`), production-gated `getAuthAdapterData()`, and `5` Vitest test groups in `tests/unit/auth-account.test.ts` (bringing total unit tests to `45`).
+- Built `/account`, `/account/profile`, `/account/addresses`, `/account/addresses/new`, `/account/addresses/[id]`, `/account/settings`, `/account/sessions`, `/account/privacy`, and B3.7 foundations (`/account/orders`, `/account/wishlist`, `/account/khata`), unifying in-memory session status, shared `<AddressForm />` + dynamic pincode serviceability with checkout, logout wiping, and `noindex, nofollow` protection.
+
+## Phase B3.5 — Complete Cart & Checkout Frontend (`87356ad`)
 
 - Built full `/cart` page (`CartPageView`, `CartItemsList`, `BillSummaryCard`, `CouponPanel`, `FreeDeliveryProgress`, recommended additions), upgraded desktop `CartDrawer` to share cart pricing and free-delivery threshold progress, and added scroll-gated mobile `StickyCartBar` (`scrollY > 160` above `MobileBottomNav`).
 - Added integer-paise checkout domain modules (`apps/storefront/src/lib/checkout/types.ts`, `contracts.ts`, `coupons.ts`, `pricing.ts`, `serviceability.ts`), development fixtures (`demo-checkout.ts`), production-gated server adapter (`checkout-adapter.ts`), and 4 Vitest suites (`tests/unit/cart-checkout.test.ts`, bringing total unit tests to `40`).
