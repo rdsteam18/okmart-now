@@ -1,3 +1,7 @@
+import {
+  computeAvailableStock,
+  computeKhataAvailablePaise as sharedComputeKhataAvailablePaise,
+} from "@okmart/domain";
 import type {
   AdminBrandRecord,
   AdminCategoryNode,
@@ -372,7 +376,7 @@ export function computeVariantAvailable(
   stockOnHand: number,
   stockReserved: number,
 ): number {
-  return Math.max(0, stockOnHand - stockReserved);
+  return computeAvailableStock(stockOnHand, stockReserved);
 }
 
 export function applyInventoryMutation(params: {
@@ -636,7 +640,7 @@ export function computeKhataAvailablePaise(
   creditLimitPaise: number,
   outstandingPaise: number,
 ): number {
-  return Math.max(0, creditLimitPaise - outstandingPaise);
+  return sharedComputeKhataAvailablePaise(creditLimitPaise, outstandingPaise);
 }
 
 export function validateKhataLimitChange(

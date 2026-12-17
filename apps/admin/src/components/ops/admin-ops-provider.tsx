@@ -165,6 +165,13 @@ export function AdminOpsProvider({
 
   const guardMutation = React.useCallback(
     (itemId: AdminNavItemId): ActionResult | null => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        return {
+          ok: false,
+          error:
+            "Admin is offline. Mutations cannot be queued or saved without live connection.",
+        };
+      }
       if (!isDemoMode) {
         return {
           ok: false,

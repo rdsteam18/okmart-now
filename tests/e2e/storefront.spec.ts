@@ -992,6 +992,7 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
   test("order history, filtering, details, tracking, invoice, cancellation, return, substitution, and buy again work", async ({
     page,
   }) => {
+    test.slow();
     const errors = attachConsoleAndErrorWatchers(page);
 
     await page.setViewportSize({ width: 1280, height: 800 });

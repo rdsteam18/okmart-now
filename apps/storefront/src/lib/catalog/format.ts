@@ -1,3 +1,4 @@
+import { formatInrFromPaise as sharedFormatInrFromPaise } from "@okmart/domain";
 import type { StorefrontLocale } from "../i18n/dictionary";
 import type {
   LocalizedText,
@@ -9,19 +10,6 @@ import type {
 
 export const FALLBACK_PRODUCT_IMAGE = "/images/demo/fallback-product.png";
 
-const INR_WHOLE_FORMATTER = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
-
-const INR_DECIMAL_FORMATTER = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
 export function isValidPaise(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= 0;
 }
@@ -30,10 +18,7 @@ export function formatInrFromPaise(paise: number): string {
   if (!isValidPaise(paise)) {
     return "₹0";
   }
-  const rupees = paise / 100;
-  return paise % 100 === 0
-    ? INR_WHOLE_FORMATTER.format(rupees)
-    : INR_DECIMAL_FORMATTER.format(rupees);
+  return sharedFormatInrFromPaise(paise);
 }
 
 /**

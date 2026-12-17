@@ -12,6 +12,7 @@ import { CartDrawer } from "./cart-drawer";
 import { DesktopHeader } from "./desktop-header";
 import { MobileBottomNav } from "./mobile-bottom-nav";
 import { MobileHeader } from "./mobile-header";
+import { StorefrontPwaManager } from "./pwa-manager";
 import { SiteFooter } from "./site-footer";
 
 interface StorefrontShellProps {
@@ -55,6 +56,7 @@ export function StorefrontShell({
       <MobileHeader config={config} />
 
       <main id="main-content" className="flex-1">
+        <StorefrontPwaManager locale={activeLang} />
         {children}
       </main>
 

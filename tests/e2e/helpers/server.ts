@@ -72,6 +72,7 @@ export async function startManagedAppServer(
   app: AppName,
   port: number,
   mode: ServerMode,
+  extraEnv?: Record<string, string>,
 ): Promise<ManagedServer> {
   if (await isPortOccupied(port)) {
     throw new Error(
@@ -100,6 +101,7 @@ export async function startManagedAppServer(
     env: {
       ...process.env,
       NODE_OPTIONS: process.env.NODE_OPTIONS || "--max-old-space-size=1536",
+      ...(extraEnv ?? {}),
     },
   });
 

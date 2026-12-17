@@ -154,5 +154,5 @@ pnpm test:e2e          # Sequential Playwright Chromium + axe-core checks
 
 ## Development Status
 
-- **Current Phase:** B3.10 — Complete V1 Storefront (`B3.1`–`B3.7`, `91c1966`–`f09a1dc`) and complete V1 Admin Frontend (`B3.8`–`B3.10`, `bdd2977`–`18346e3`+) implemented & locally verified (see [docs/project-status.md](./docs/project-status.md))
-- **Next:** Full Frontend Integration, Cross-App Responsive & Accessibility Review (`B3.11` in [docs/development-roadmap.md](./docs/development-roadmap.md))
+- **Current Phase:** B3.11 — Complete V1 Customer Storefront (`B3.1`–`B3.7`), Admin Panel (`B3.8`–`B3.10`), `@okmart/domain` shared contracts, and Customer/Admin PWAs (`B3.11`) implemented & locally verified (see [docs/project-status.md](./docs/project-status.md))
+- **Next:** Phase B4 — Core Backend (`@okmart/db` Neon + Drizzle ORM), Better Auth, V1 APIs, and live commerce integration ([docs/backend-integration-readiness.md](./docs/backend-integration-readiness.md))

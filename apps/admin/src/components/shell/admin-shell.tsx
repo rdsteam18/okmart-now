@@ -74,6 +74,7 @@ import type {
 } from "@/lib/admin/types";
 import { ADMIN_NAV_ITEMS } from "@/lib/data/demo-admin";
 import { getAdminDictionary } from "@/lib/i18n/dictionary";
+import { AdminPwaManager } from "./admin-pwa-manager";
 import { useAdminState } from "./admin-state-provider";
 
 const NAV_ICONS: Record<AdminNavItemId, LucideIcon> = {
@@ -272,8 +273,8 @@ export function AdminShell({
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Sticky Top Header */}
         <header className="sticky top-0 z-20 border-b border-[var(--okmart-border)] bg-[var(--okmart-surface)]">
-          <div className="flex h-16 items-center justify-between gap-2 px-3 sm:px-6">
-            <div className="flex items-center gap-2 min-w-0">
+          <div className="flex h-16 items-center justify-between gap-1.5 px-2 sm:gap-2 sm:px-6">
+            <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 aria-label={dict.openMobileMenu}
@@ -286,7 +287,7 @@ export function AdminShell({
               <Link
                 href="/"
                 aria-label={`${config.merchantName} ${dict.brandSubtitle}`}
-                className="flex min-w-0 shrink items-center gap-2 font-bold lg:hidden"
+                className="hidden min-w-0 shrink items-center gap-2 font-bold min-[360px]:flex lg:hidden"
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--okmart-radius-sm)] bg-[var(--okmart-primary)] text-[var(--okmart-primary-fg)]">
                   <Store className="h-4 w-4" aria-hidden="true" />
@@ -345,7 +346,7 @@ export function AdminShell({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               {/* Store Operating Status Control */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -413,10 +414,12 @@ export function AdminShell({
                     ? "Switch admin language to Hindi"
                     : "Switch admin language to English"
                 }
-                className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-[var(--okmart-radius)] border border-[var(--okmart-border)] bg-[var(--okmart-surface)] px-2.5 text-xs font-semibold hover:bg-[var(--okmart-muted)]"
+                className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-[var(--okmart-radius)] border border-[var(--okmart-border)] bg-[var(--okmart-surface)] px-2 text-xs font-semibold hover:bg-[var(--okmart-muted)] sm:px-2.5"
               >
                 <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{activeLocale === "en" ? "EN" : "हिं"}</span>
+                <span className="hidden min-[360px]:inline">
+                  {activeLocale === "en" ? "EN" : "हिं"}
+                </span>
               </button>
 
               {/* Independent Admin ThemeToggle */}
@@ -534,6 +537,7 @@ export function AdminShell({
             </div>
           </div>
 
+          <AdminPwaManager locale={activeLocale} />
           {children}
         </main>
       </div>

@@ -2,7 +2,13 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.10
+## [Unreleased] — Phase B3.11
+
+- **Shared Contracts (`@okmart/domain`):** Implemented `packages/domain` unifying `CanonicalOrderStatus`, `CanonicalPaymentStatus`, `CanonicalHomepageSectionType`, `LocalizedText`, `formatInrFromPaise`, `computeAvailableStock`, `computeKhataAvailablePaise`, and status/coupon normalizers across Storefront & Admin without external dependencies (`tests/unit/domain-pwa.test.ts`, bringing total unit tests to `70`).
+- **Storefront & Admin PWAs + Offline Safety:** Added independent `app/manifest.ts` (`/manifest.webmanifest`), temporary PNG/SVG icons, `public/sw.js` service workers, and `StorefrontPwaManager` / `AdminPwaManager` with install prompts (non-interruptive on `/checkout`), safe `SKIP_WAITING` update notifications, conservative bounded public catalog caching (network-first respecting `no-store` & production gates), zero PII/financial/auth caching, and strict Admin offline mutation blocking inside `AdminOpsProvider` and `AdminConfigProvider`.
+- **Responsive, Accessibility & B4 Readiness:** Fixed `320px` Admin top header spacing while preserving `>= 44px` touch targets, verified `0` broken static links across `46` Storefront + `23` Admin routes, documented B4 handoff architecture in `docs/backend-integration-readiness.md`, and verified `pnpm check`, `pnpm build:storefront`, `pnpm build:admin`, and `24/24` E2E tests (`22/24` initial pass + targeted reruns).
+
+## Phase B3.10 — Admin Settings, Marketing, Reports & Merchant Config (`b5051c4`)
 
 - Built remaining V1 `apps/admin` configuration, merchandising, finance-ops, reporting, and governance modules powered by `AdminConfigProvider`, `getAdminConfigData()` (production demo-gated), and pure validators in `apps/admin/src/lib/admin-config/helpers.ts`:
   - **Store Settings & 9-Step Onboarding Wizard (`/settings`):** Business info, optional FSSAI/GSTIN, operating hours/holidays, operating modes, rain/surge fee, minimum order, policy placeholders, and revisit-safe onboarding wizard (explicitly not provisioning live infra).

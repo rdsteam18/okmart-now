@@ -121,6 +121,12 @@ export function AdminConfigProvider({
 
   const guardAction = React.useCallback(
     (itemId: AdminNavItemId): ActionResult | null => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        return {
+          ok: false,
+          error: "Admin is offline. Configuration updates cannot run offline.",
+        };
+      }
       if (!isDemoMode) {
         return {
           ok: false,

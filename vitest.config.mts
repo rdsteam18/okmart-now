@@ -4,6 +4,10 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
+      "@okmart/domain": path.resolve(
+        import.meta.dirname,
+        "packages/domain/src",
+      ),
       "@okmart/ui": path.resolve(import.meta.dirname, "packages/ui/src"),
       "@okmart/config": path.resolve(
         import.meta.dirname,

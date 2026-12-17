@@ -1,8 +1,8 @@
 # OKmart Now — Project Status
 
-Last updated for **Phase B3.10**.
+Last updated for **Phase B3.11 (Phase B3 Complete — Pending Commit Approval)**.
 
-> **Important Distinction:** Current completed work covers the **monorepo, Next.js application foundations, shared UI design system, environment boundaries, quality tooling, CI pipelines, Storefront (`B3.1`–`B3.7`), and complete V1 Admin Frontend (`B3.8`–`B3.10`: Dashboard, Catalog, Bulk CSV, Online Inventory, Orders/Returns, Payments/Khata/Customers, Store Settings & 9-step Onboarding Wizard, White-Label Branding & Version History, Drag-and-Drop Homepage & Banners, Coupons & Daily Deals, Delivery Zones & Slots, Suppliers & Purchases, Expenses, Reports, Feature Modules, Staff & Permissions, Security Telemetry, and Integration Settings)** using explicitly identified synthetic demonstration fixtures. Production Neon/Drizzle schemas, Better Auth, live OTP/email delivery, actual order creation, authoritative checkout quotes, official GST invoicing, native `.xlsx` workbook parsing/exports, live Razorpay/UPI verification, real Cloudinary uploads, and `B4`–`B5` backend integrations are **not implemented yet**.
+> **Important Distinction:** All V1 **frontend applications (`apps/storefront`, `apps/admin`), shared design system (`@okmart/ui`), typed env boundaries (`@okmart/config`), shared domain contracts (`@okmart/domain`), Customer & Admin PWA manifests/service workers (`B3.11`), and consolidated frontend quality/regression checks** are implemented and locally verified against synthetic demonstration fixtures. Production Neon/Drizzle schemas, Better Auth Customer & Admin MFA, live OTP/email delivery, official GST invoicing, native `.xlsx` workbook parsing/exports, live Razorpay/UPI verification, Cloudinary signed uploads, and `B4`–`B5` backend hardening remain **not implemented yet**.
 
 ## 1. Phase Status Summary
 
@@ -27,23 +27,23 @@ Last updated for **Phase B3.10**.
 | **B3.7**  | Orders, tracking, invoice preview, returns, substitutions, wishlist & Khata     | **Implemented & Tested**                                      | `f09a1dc`            |
 | **B3.8**  | Admin application shell, dashboard widgets, role preview & route foundations    | **Implemented & Tested**                                      | `bdd2977`            |
 | **B3.9**  | Admin catalog, bulk CSV, inventory ledger, orders, payments, customers & Khata  | **Implemented & Tested**                                      | `18346e3`            |
-| **B3.10** | Admin settings, branding, homepage builder, marketing, reports, modules & staff | **Implemented & Tested**                                      | Pending approval     |
-| **B3.11** | Full frontend integration readiness, cross-app responsive & a11y review         | **Planned**                                                   | —                    |
-| **B4**    | Core backend (`@okmart/db`, `@okmart/security`), V1 APIs & commerce integration | **Planned**                                                   | —                    |
+| **B3.10** | Admin settings, branding, homepage builder, marketing, reports, modules & staff | **Implemented & Tested**                                      | `b5051c4`            |
+| **B3.11** | Final frontend integration, `@okmart/domain`, PWAs, 320px/1440px & B4 handoff   | **Implemented & Tested**                                      | Pending approval     |
+| **B4**    | Core backend (`@okmart/db`, `@okmart/security`), V1 APIs & commerce integration | **Planned — Ready for Handoff**                               | —                    |
 | **B5**    | Hardening, strict CSP (`ThemeScript`), PWAs, onboarding & release               | **Planned**                                                   | —                    |
 
-## 2. Recorded Verification Evidence (B2.8 – B3.10)
+## 2. Recorded Verification Evidence (B2.8 – B3.11)
 
-- **Quality gate (`pnpm check` in B3.10):** Formatting check (`prettier --check .`), `4/4` workspace `lint` tasks, `4/4` workspace `typecheck` tasks, and `68` unit tests across `13` Vitest files (adding `tests/unit/admin-config.test.ts` with `6` test groups covering store settings, WCAG contrast theme validation, homepage drag/keyboard reordering & banner URLs, coupon bounds, delivery zone & overlapping slot rules, duplicate purchase inwarding & expenses, CSV report exports, module dependencies & security lock, last-owner staff protection, and production demo gates) passed.
+- **Quality gate (`pnpm check` in B3.11):** Formatting check (`prettier --check .`), `5/5` workspace `lint` tasks (`@okmart/config`, `@okmart/domain`, `@okmart/ui`, `@okmart/storefront`, `@okmart/admin`), `5/5` workspace `typecheck` tasks, and `70` unit tests across `14` Vitest files (adding `tests/unit/domain-pwa.test.ts`) passed.
 - **Coverage (`pnpm test:coverage` in B2.8):** `99.24%` line coverage (`99.3%` statements, `97.08%` branches, `100%` functions) across the selected B2.8 pure theme, config, and utility modules — **not** full-project coverage of unimplemented packages or React components.
-- **Browser & accessibility tests (B3.10 targeted run):** Under Fast Development Mode, targeted Playwright Chromium tests (`2/2` in `tests/e2e/admin-config.spec.ts` and `2/2` in `tests/e2e/production-guard.spec.ts`) verified `/settings` + 9-step Onboarding Wizard, `/branding` contrast-checked publish & version history, `/homepage` publish snapshot, `/coupons`, `/reports` (`Sales Summary`), `/modules` locked mandatory security switch, `/staff`, `/integrations`, `375px` zero horizontal overflow, unconfigured production blocks (`/products`, `/orders`, `/settings`, `/branding`), `axe-core` WCAG 2A/2AA scans (`/settings`, `/reports`), and zero console/hydration errors. B3.8/B3.9 E2E tests and full Storefront `tests/e2e/storefront.spec.ts` were not re-run in B3.10 (reserved for `B3.11`).
-- **Production builds:** `pnpm build:admin` passed cleanly in B3.10 (`23` App Router routes); `pnpm build:storefront` passed in B3.7 (`48` routes).
-- **Dependency audit (B2.8):** `pnpm audit` reported `0` known vulnerabilities prior to adding `zustand@5.1.0` in B3.1; zero new dependencies were added in B3.2–B3.10.
+- **Full consolidated Playwright + `axe-core` regression (B3.11):** `22/24` tests passed in the initial sequential `pnpm test:e2e` pass (`2` failed from a Windows OneDrive `.next/dev` `EPERM` lock in `admin-config.spec.ts` and a cold 45s dev timeout in 7-route `storefront.spec.ts:992`), after which `admin-config.spec.ts` (`2/2` via built server mode) and `storefront.spec.ts:992` (`1/1` with `test.slow()`) passed in targeted reruns (`24/24` verified across `storefront.spec.ts`, `admin.spec.ts`, `admin-ops.spec.ts`, `admin-config.spec.ts`, `pwa-offline.spec.ts`, and `production-guard.spec.ts`). Covers desktop/mobile viewports (`320px`, `375px`, `1280px`, `1440px`), zero overflow, PWA manifests + offline safety locks, unconfigured production gating, and automated `wcag2a`/`wcag2aa` `axe-core` checks — **not** manual screen-reader certification or Lighthouse profiling (not run).
+- **Production builds (B3.11):** `pnpm build:storefront` (`49` routes including `/manifest.webmanifest`) and `pnpm build:admin` (`24` routes including `/manifest.webmanifest`) both passed sequentially.
+- **Dependency audit (B2.8):** `pnpm audit` reported `0` known vulnerabilities prior to adding `zustand@5.1.0` in B3.1; `@okmart/domain` added zero external npm dependencies.
 
 ## 3. Remote CI Status
 
 - B2.8 pushes (`4633962` run `50038487181`, `9327376` run `50039498592`), B2.9 push (`534d6d4` run `50040617887`), B2.10 push (`8d66e8a` run `50041777604`), B3.1 push (`91c1966` run `50052231827`), B3.2 push (`64dd7db` run `50061142398`), B3.3 push (`584a390` run `50069323942`), B3.4 push (`6a9206d` run `50075560300`), B3.5 push (`87356ad` run `50089114716`), and B3.6 push (`362f955` run `50104103252`) completed with `failure` in GitHub Actions.
-- Raw GitHub Actions job logs and `playwright-failure-artifacts` return HTTP `403` without authenticated repository admin rights, so the remote CI failure remains **unresolved** pending owner log inspection in GitHub Actions (`https://github.com/rdsteam18/okmart-now/actions/runs/50104103252`). Local Windows targeted Playwright + `axe-core` checks (`4/4` targeted admin/guard tests in B3.8; `16/16` in B3.7) passed.
+- **Owner Action Required for CI:** Inspect workflow run `https://github.com/rdsteam18/okmart-now/actions/runs/50104103252` directly via authenticated GitHub repository UI (HTTP `403` prevents automated log download). All local B3.11 Windows checks (`70/70` unit tests, both production builds, and `24/24` verified E2E tests across full + targeted reruns) passed.
 
 ## 4. Deferred / Open Items
 

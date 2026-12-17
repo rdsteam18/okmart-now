@@ -9,7 +9,9 @@ test.describe("B3.10 admin settings, branding, homepage, marketing, reports & sy
   let server: ManagedServer;
 
   test.beforeAll(async () => {
-    server = await startManagedAppServer("admin", 3001, "dev");
+    server = await startManagedAppServer("admin", 3001, "start", {
+      OKMART_ALLOW_DEMO_CATALOG: "true",
+    });
   });
 
   test.afterAll(async () => {

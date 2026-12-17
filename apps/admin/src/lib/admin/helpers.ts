@@ -1,3 +1,4 @@
+import { formatInrFromPaise, getLocalizedText } from "@okmart/domain";
 import type {
   AdminLocale,
   AdminModuleFlags,
@@ -11,32 +12,16 @@ import type {
   LocalizedAdminText,
 } from "./types";
 
-const INR_WHOLE = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
-
-const INR_DECIMAL = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
 export function formatAdminInrFromPaise(paise: number): string {
   if (!Number.isInteger(paise) || paise < 0) return "₹0";
-  const rupees = paise / 100;
-  return paise % 100 === 0
-    ? INR_WHOLE.format(rupees)
-    : INR_DECIMAL.format(rupees);
+  return formatInrFromPaise(paise);
 }
 
 export function getAdminLocalizedText(
   text: LocalizedAdminText,
   locale: AdminLocale,
 ): string {
-  return locale === "hi" && text.hi.trim().length > 0 ? text.hi : text.en;
+  return getLocalizedText(text, locale);
 }
 
 export function hasAdminPermission(params: {
