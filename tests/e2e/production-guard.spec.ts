@@ -71,6 +71,12 @@ test.describe("Production preview route protection", () => {
       await expect(
         page.getByRole("button", { name: /synthetic demo shopper/i }),
       ).toHaveCount(0);
+
+      // Production demo gate on /account/orders and /account/khata
+      await page.goto(`${server.baseUrl}/account/orders`);
+      await expect(page.getByText("OKM-DEMO-1031")).toHaveCount(0);
+      await page.goto(`${server.baseUrl}/account/khata`);
+      await expect(page.getByText("Khata repayment preview")).toHaveCount(0);
     } finally {
       await server.stop();
     }

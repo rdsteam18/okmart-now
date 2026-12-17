@@ -1,3 +1,11 @@
 @import "@okmart/ui/styles/fonts.css";
 @import "@okmart/ui/styles/tokens.css";
 @source "../../../../packages/ui/src";
+
+@media print {
+  header,
+  footer,
+  aside {
+    display: none !important;
+  }
+}

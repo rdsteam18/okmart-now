@@ -27,6 +27,11 @@ import {
   DEMO_SYNTHETIC_SAVED_ADDRESSES,
   DEMO_SYNTHETIC_SESSIONS,
 } from "../data/demo-auth";
+import type { KhataRepaymentOutcome } from "../khata/types";
+import type {
+  CancellationRequestRecord,
+  ReturnRequestRecord,
+} from "../orders/types";
 import type { StorefrontLocale } from "../i18n/dictionary";
 
 export interface SelectedLocation {
@@ -291,6 +296,14 @@ export interface LogoutSessionSnapshot {
   demoCheckoutOutcome: DemoCheckoutOutcome | null;
   exportRequest: PrivacyRequestStatus;
   deletionRequest: PrivacyRequestStatus;
+  demoOrderCancellations: Record<string, CancellationRequestRecord>;
+  demoOrderReturns: Record<string, ReturnRequestRecord[]>;
+  demoSubstitutionResponses: Record<
+    string,
+    Record<string, "approved" | "rejected">
+  >;
+  demoInvoiceEmailSentIds: string[];
+  demoKhataRepaymentOutcome: KhataRepaymentOutcome | null;
 }
 
 export function buildLogoutSessionSnapshot(): LogoutSessionSnapshot {
@@ -314,6 +327,11 @@ export function buildLogoutSessionSnapshot(): LogoutSessionSnapshot {
     demoCheckoutOutcome: null,
     exportRequest: { kind: "data_export", status: "not_requested" },
     deletionRequest: { kind: "account_deletion", status: "not_requested" },
+    demoOrderCancellations: {},
+    demoOrderReturns: {},
+    demoSubstitutionResponses: {},
+    demoInvoiceEmailSentIds: [],
+    demoKhataRepaymentOutcome: null,
   };
 }
 
@@ -372,6 +390,15 @@ interface StorefrontState {
   upiVerificationState: UpiVerificationState;
   razorpaySimState: RazorpaySimulationState;
   demoCheckoutOutcome: DemoCheckoutOutcome | null;
+  // B3.7 strictly in-memory order/return/substitution/invoice/Khata overlays (wiped on logout)
+  demoOrderCancellations: Record<string, CancellationRequestRecord>;
+  demoOrderReturns: Record<string, ReturnRequestRecord[]>;
+  demoSubstitutionResponses: Record<
+    string,
+    Record<string, "approved" | "rejected">
+  >;
+  demoInvoiceEmailSentIds: string[];
+  demoKhataRepaymentOutcome: KhataRepaymentOutcome | null;
   hydrateFromStorage: () => void;
   setLanguage: (language: StorefrontLocale) => void;
   setLocation: (location: SelectedLocation | null) => void;
@@ -379,6 +406,9 @@ interface StorefrontState {
   openQuickView: (product: Product) => void;
   closeQuickView: () => void;
   addDemoCartItem: (input: AddDemoCartInput) => void;
+  addDemoCartItemsBatch: (
+    additions: Array<{ input: AddDemoCartInput; quantity: number }>,
+  ) => void;
   incrementCartItem: (key: string) => void;
   decrementCartItem: (key: string) => void;
   updateCartItemWeight: (
@@ -413,6 +443,18 @@ interface StorefrontState {
   unlinkDemoMethod: (provider: AuthProviderId) => boolean;
   updateCustomerPreferences: (partial: Partial<CustomerPreferences>) => void;
   submitDemoPrivacyRequest: (kind: "data_export" | "account_deletion") => void;
+  submitDemoOrderCancellation: (
+    orderId: string,
+    record: CancellationRequestRecord,
+  ) => void;
+  submitDemoOrderReturn: (orderId: string, record: ReturnRequestRecord) => void;
+  respondDemoSubstitution: (
+    orderId: string,
+    substitutionId: string,
+    decision: "approved" | "rejected",
+  ) => void;
+  markDemoInvoiceEmailed: (orderId: string) => void;
+  setDemoKhataRepaymentOutcome: (outcome: KhataRepaymentOutcome | null) => void;
   logoutCustomerSession: () => void;
   setFulfillmentMethod: (method: FulfillmentMethod) => void;
   setSelectedSlotId: (slotId?: string) => void;
@@ -469,6 +511,11 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   upiVerificationState: "idle",
   razorpaySimState: "idle",
   demoCheckoutOutcome: null,
+  demoOrderCancellations: {},
+  demoOrderReturns: {},
+  demoSubstitutionResponses: {},
+  demoInvoiceEmailSentIds: [],
+  demoKhataRepaymentOutcome: null,
 
   hydrateFromStorage: () => {
     const cartItems = readStoredDemoCart();
@@ -805,6 +852,58 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
         ? { exportRequest: nextReq }
         : { deletionRequest: nextReq };
     }),
+
+  addDemoCartItemsBatch: (additions) =>
+    set((state) => {
+      let nextItems = { ...state.cartItems };
+      for (const entry of additions) {
+        for (let i = 0; i < Math.min(20, Math.max(1, entry.quantity)); i++) {
+          nextItems = applyAddDemoCartItem(nextItems, entry.input);
+        }
+      }
+      writeStorageJson(DEMO_CART_STORAGE_KEY, nextItems);
+      return {
+        cartItems: nextItems,
+        cartItemCount: computeCartCount(nextItems),
+      };
+    }),
+
+  submitDemoOrderCancellation: (orderId, record) =>
+    set((state) => ({
+      demoOrderCancellations: {
+        ...state.demoOrderCancellations,
+        [orderId]: record,
+      },
+    })),
+
+  submitDemoOrderReturn: (orderId, record) =>
+    set((state) => ({
+      demoOrderReturns: {
+        ...state.demoOrderReturns,
+        [orderId]: [record, ...(state.demoOrderReturns[orderId] ?? [])],
+      },
+    })),
+
+  respondDemoSubstitution: (orderId, substitutionId, decision) =>
+    set((state) => ({
+      demoSubstitutionResponses: {
+        ...state.demoSubstitutionResponses,
+        [orderId]: {
+          ...(state.demoSubstitutionResponses[orderId] ?? {}),
+          [substitutionId]: decision,
+        },
+      },
+    })),
+
+  markDemoInvoiceEmailed: (orderId) =>
+    set((state) => ({
+      demoInvoiceEmailSentIds: state.demoInvoiceEmailSentIds.includes(orderId)
+        ? state.demoInvoiceEmailSentIds
+        : [...state.demoInvoiceEmailSentIds, orderId],
+    })),
+
+  setDemoKhataRepaymentOutcome: (demoKhataRepaymentOutcome) =>
+    set({ demoKhataRepaymentOutcome }),
 
   logoutCustomerSession: () => set(() => buildLogoutSessionSnapshot()),
 

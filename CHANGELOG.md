@@ -2,7 +2,13 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.6
+## [Unreleased] — Phase B3.7
+
+- Built full Customer Order History (`/account/orders`), Order Details (`/account/orders/[id]`), Vertical Tracking Timeline (`/track`), Print-friendly Invoice Preview (`/invoice` labeled `DEMO — NOT A TAX INVOICE`), Pre-dispatch Cancellation (`/cancel`), Item-level Return/Replacement (`/return`), and Explicit Substitution Review (`/substitution`).
+- Added typed Order & Khata domain models, B4 API contracts, and pure helpers (`apps/storefront/src/lib/orders/*`, `apps/storefront/src/lib/khata/*`), production-gated server adapters (`orders-khata-adapter.ts`), historical price snapshot fixtures + synthetic Khata ledger (`demo-orders-khata.ts`), `BuyAgainDialog` live catalog reconciliation (`reconcileBuyAgainItems`), and `5` Vitest test groups in `tests/unit/orders-khata.test.ts` (bringing total unit tests to `50`).
+- Implemented browser-synchronized `/account/wishlist` (`WishlistView`) and `/account/khata` (`KhataView`) unified with B3.5 Khata checkout limits (`₹2,500` limit / `₹500` balance / `₹2,000` available), immutable ledger table, repayment amount validation, in-memory logout cleanup, and `noindex, nofollow` route protection.
+
+## Phase B3.6 — Customer Authentication & Account Frontend (`362f955`)
 
 - Built unified authentication UI (`AuthShell`, `UnifiedAuthCard`, `MobileOtpPanel`, `EmailAuthPanel`, `GoogleAuthPanel`, `VerifyView`, `ForgotPasswordView`, `ResetPasswordView`) backing `/login`, `/register`, `/verify`, `/forgot-password`, and `/reset-password` with configuration-driven provider toggles, password strength/visibility controls, open-redirect-safe `returnTo` sanitization, non-enumerating errors, and no fake OTP/password persistence.
 - Added typed auth contracts (`apps/storefront/src/lib/auth/types.ts`, `contracts.ts`) mapping Better Auth (`/api/auth/*`) vs. OKmart App APIs (`/api/v1/account/*`), validation utilities (`validation.ts`), production-gated `getAuthAdapterData()`, and `5` Vitest test groups in `tests/unit/auth-account.test.ts` (bringing total unit tests to `45`).

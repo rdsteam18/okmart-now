@@ -988,4 +988,173 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
 
     expect(errors).toEqual([]);
   });
+
+  test("order history, filtering, details, tracking, invoice, cancellation, return, substitution, and buy again work", async ({
+    page,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${server.baseUrl}/account/orders`);
+    await page
+      .getByRole("button", { name: "Preview with synthetic demo shopper" })
+      .click();
+
+    await expect(page.getByText("OKM-DEMO-1042")).toBeVisible();
+    await page.getByRole("button", { name: "Delivered" }).click();
+    await expect(page.getByText("OKM-DEMO-1031")).toBeVisible();
+    await expect(page.getByText("OKM-DEMO-1042")).toHaveCount(0);
+    await page.getByRole("button", { name: "All orders" }).click();
+
+    // Active order -> tracking -> details -> substitution approve -> cancellation request
+    await page.getByRole("link", { name: "View details" }).first().click();
+    await expect(page).toHaveURL(/\/account\/orders\/ord-demo-active-pack$/);
+    await expect(page.getByText("Verification Required").first()).toBeVisible();
+
+    await page.getByRole("link", { name: "Track order" }).click();
+    await expect(page).toHaveURL(
+      /\/account\/orders\/ord-demo-active-pack\/track$/,
+    );
+    await page.getByRole("button", { name: "Refresh status" }).click();
+    await expect(
+      page.getByText(/Status refreshed from demonstration fixture/i),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "Back to Order Details" }).click();
+
+    await page
+      .getByRole("link", { name: "Review substitution" })
+      .first()
+      .click();
+    await expect(page).toHaveURL(
+      /\/account\/orders\/ord-demo-active-pack\/substitution$/,
+    );
+    await page.getByRole("button", { name: "Approve substitution" }).click();
+    await expect(page.getByText("Approved", { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Back to Order Details" }).click();
+
+    await page.getByRole("link", { name: "Cancel order" }).click();
+    await expect(page).toHaveURL(
+      /\/account\/orders\/ord-demo-active-pack\/cancel$/,
+    );
+    await page.getByRole("button", { name: "Request cancellation" }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Request cancellation" })
+      .click();
+    await expect(page.getByText("Cancellation Request Pending")).toBeVisible();
+
+    // Delivered order -> invoice -> return -> Buy Again summary
+    await page.getByRole("link", { name: "My Orders" }).first().click();
+    await page.getByPlaceholder(/Search by order reference/i).fill("1031");
+    await expect(page.getByText("OKM-DEMO-1031")).toBeVisible();
+
+    await page.getByRole("button", { name: "Buy again" }).first().click();
+    await expect(page.getByText("Buy Again Catalog Check")).toBeVisible();
+    await expect(
+      page.getByText(/Added — price updated since historical order/i),
+    ).toBeVisible();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Cancel" })
+      .click();
+
+    await page.getByRole("link", { name: "View details" }).first().click();
+    await page.getByRole("link", { name: "View invoice" }).click();
+    await expect(page).toHaveURL(
+      /\/account\/orders\/ord-demo-delivered-main\/invoice$/,
+    );
+    await expect(
+      page.getByText(/DEMO — NOT A TAX INVOICE/i).first(),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Email invoice preview" }).click();
+    await expect(page.getByText(/Email invoice request queued/i)).toBeVisible();
+    await page.getByRole("link", { name: "Back to Order Details" }).click();
+
+    await page.getByRole("link", { name: "Return / replace" }).click();
+    await expect(page).toHaveURL(
+      /\/account\/orders\/ord-demo-delivered-main\/return$/,
+    );
+    await page.getByRole("checkbox").first().click();
+    await page.getByRole("button", { name: "Submit return request" }).click();
+    await expect(
+      page.getByText(/Return request recorded as pending review/i),
+    ).toBeVisible();
+
+    expect(errors).toEqual([]);
+  });
+
+  test("wishlist sync, Khata credit ledger, repayment validation, mobile zero overflow, Hindi switch, and axe work", async ({
+    page,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+
+    // 1. Add product to wishlist on homepage & verify synced inside /account/wishlist (guest continuity + cart add)
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${server.baseUrl}/`);
+    await page
+      .getByRole("button", { name: /wishlist/i })
+      .first()
+      .click();
+
+    await page.goto(`${server.baseUrl}/account/wishlist`);
+    await expect(
+      page.getByRole("heading", { name: "My Wishlist" }),
+    ).toBeVisible();
+    await expect(page.getByText("Fresh Red Tomatoes")).toBeVisible();
+    await runAxeCheck(page, "storefront-wishlist-light");
+
+    // 2. Authenticate via demo button -> verify Khata dashboard, ledger filters, repayment validation & dark mobile 375px
+    await page
+      .getByRole("link", { name: /My Khata/i })
+      .first()
+      .click();
+    await page
+      .getByRole("button", { name: "Preview with synthetic demo shopper" })
+      .click();
+    await expect(page).toHaveURL(/\/account\/khata$/);
+    await expect(page.getByText("₹2,500").first()).toBeVisible();
+    await expect(page.getByText("₹500").first()).toBeVisible();
+    await expect(page.getByText("₹2,000").first()).toBeVisible();
+    await expect(page.getByText("REP-DEMO-209")).toBeVisible();
+
+    await page.getByRole("button", { name: "Repay Khata balance" }).click();
+    await page.getByLabel(/Repayment amount/i).fill("900");
+    await page
+      .getByRole("button", { name: "Submit repayment preview" })
+      .click();
+    await expect(
+      page.getByText(/Repayment cannot exceed current outstanding balance/i),
+    ).toBeVisible();
+
+    await page.getByLabel(/Repayment amount/i).fill("200");
+    await page
+      .getByRole("button", { name: "Submit repayment preview" })
+      .click();
+    await expect(
+      page.getByText(/Repayment preview recorded as verification pending/i),
+    ).toBeVisible();
+    await runAxeCheck(page, "storefront-khata-light");
+
+    // Mobile 375px dark mode zero overflow + Hindi localization check
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page
+      .getByRole("button", { name: "Switch language to Hindi" })
+      .first()
+      .click();
+    await expect(
+      page.getByRole("heading", { name: /मेरा खाता/i }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "भाषा अंग्रेज़ी में बदलें" })
+      .first()
+      .click();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow).toBe(false);
+
+    expect(errors).toEqual([]);
+  });
 });

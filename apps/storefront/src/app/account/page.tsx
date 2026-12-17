@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { AccountDashboardView } from "@/components/account/account-dashboard-view";
-import { getAuthAdapterData } from "@/lib/adapters/auth-adapter";
+import {
+  getKhataAdapterData,
+  getOrdersAdapterData,
+} from "@/lib/adapters/orders-khata-adapter";
+import { isActiveOrderStatus } from "@/lib/orders/helpers";
 
 export const dynamic = "force-dynamic";
 
@@ -10,9 +14,28 @@ export const metadata: Metadata = {
 };
 
 export default function AccountPage() {
-  const { authConfig, isDemoMode } = getAuthAdapterData();
+  const { authConfig, isDemoMode, orders } = getOrdersAdapterData();
+  const { khataAccount } = getKhataAdapterData();
+  const activeTrackOrder = orders.find((o) => isActiveOrderStatus(o.status));
 
   return (
-    <AccountDashboardView authConfig={authConfig} isDemoMode={isDemoMode} />
+    <AccountDashboardView
+      authConfig={authConfig}
+      isDemoMode={isDemoMode}
+      demoOrdersCount={isDemoMode ? orders.length : undefined}
+      activeTrackOrder={
+        isDemoMode && activeTrackOrder
+          ? {
+              id: activeTrackOrder.id,
+              orderReference: activeTrackOrder.orderReference,
+            }
+          : undefined
+      }
+      khataAvailableCreditPaise={
+        isDemoMode && khataAccount.enabled
+          ? khataAccount.availableCreditPaise
+          : undefined
+      }
+    />
   );
 }

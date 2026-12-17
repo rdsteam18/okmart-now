@@ -20,6 +20,7 @@ import {
 } from "@okmart/ui";
 import type { AuthMethodConfig } from "@/lib/auth/types";
 import { formatMaskedMobile } from "@/lib/auth/validation";
+import { formatInrFromPaise } from "@/lib/catalog/format";
 import { getStorefrontDictionary } from "@/lib/i18n/dictionary";
 import { useStorefrontStore } from "@/lib/state/storefront-store";
 import { AccountShell } from "./account-shell";
@@ -27,16 +28,23 @@ import { AccountShell } from "./account-shell";
 interface AccountDashboardViewProps {
   authConfig: AuthMethodConfig;
   isDemoMode: boolean;
+  demoOrdersCount?: number;
+  activeTrackOrder?: { id: string; orderReference: string };
+  khataAvailableCreditPaise?: number;
 }
 
 export function AccountDashboardView({
   authConfig,
   isDemoMode,
+  demoOrdersCount,
+  activeTrackOrder,
+  khataAvailableCreditPaise,
 }: AccountDashboardViewProps) {
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const sessionStatus = useStorefrontStore((s) => s.sessionStatus);
   const customerProfile = useStorefrontStore((s) => s.customerProfile);
+  const wishlistIds = useStorefrontStore((s) => s.wishlistIds);
   const activateSyntheticDemoSession = useStorefrontStore(
     (s) => s.activateSyntheticDemoSession,
   );
@@ -48,19 +56,26 @@ export function AccountDashboardView({
   const dict = getStorefrontDictionary(locale);
   const isAuthenticated =
     sessionStatus === "authenticated" && customerProfile !== null;
+  const displayWishlistCount = hydrated ? wishlistIds.length : 0;
 
   const dashboardCards = [
     {
       href: "/account/orders",
       title: dict.account.navItems.orders,
-      description: dict.account.cards.ordersDesc,
+      description:
+        isAuthenticated && typeof demoOrdersCount === "number"
+          ? `${demoOrdersCount} ${dict.orders.filters.all} · ${dict.account.cards.ordersDesc}`
+          : dict.account.cards.ordersDesc,
       icon: ShoppingBag,
       visible: true,
     },
     {
       href: "/account/wishlist",
       title: dict.account.navItems.wishlist,
-      description: dict.account.cards.wishlistDesc,
+      description:
+        displayWishlistCount > 0
+          ? `${displayWishlistCount} ${dict.orders.itemsWord} · ${dict.account.cards.wishlistDesc}`
+          : dict.account.cards.wishlistDesc,
       icon: Heart,
       visible: true,
     },
@@ -74,7 +89,10 @@ export function AccountDashboardView({
     {
       href: "/account/khata",
       title: dict.account.navItems.khata,
-      description: dict.account.cards.khataDesc,
+      description:
+        isAuthenticated && typeof khataAvailableCreditPaise === "number"
+          ? `${dict.khata.availableLabel}: ${formatInrFromPaise(khataAvailableCreditPaise)}`
+          : dict.account.cards.khataDesc,
       icon: Wallet,
       visible: authConfig.khataEnabled,
     },
@@ -151,6 +169,18 @@ export function AccountDashboardView({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {activeTrackOrder ? (
+                <Button
+                  asChild
+                  variant="primary"
+                  size="sm"
+                  className="min-h-11"
+                >
+                  <Link href={`/account/orders/${activeTrackOrder.id}/track`}>
+                    {dict.orders.trackOrder} ({activeTrackOrder.orderReference})
+                  </Link>
+                </Button>
+              ) : null}
               <Button asChild variant="outline" size="sm" className="min-h-11">
                 <Link href="/account/profile">
                   {dict.account.navItems.profile}

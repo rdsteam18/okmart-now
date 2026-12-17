@@ -27,7 +27,7 @@
 | **B3.4**  | Product details, variants and quick view _(Implemented & Tested)_               |
 | **B3.5**  | Cart and checkout interface _(Implemented & Tested)_                            |
 | **B3.6**  | Authentication and customer account interface _(Implemented & Tested)_          |
-| **B3.7**  | Orders, tracking, wishlist and Khata interfaces                                 |
+| **B3.7**  | Orders, tracking, wishlist and Khata interfaces _(Implemented & Tested)_        |
 | **B3.8**  | Admin application shell and dashboard                                           |
 | **B3.9**  | Admin catalog, inventory and order interfaces                                   |
 | **B3.10** | Admin settings, marketing, reports and remaining V1 interfaces                  |

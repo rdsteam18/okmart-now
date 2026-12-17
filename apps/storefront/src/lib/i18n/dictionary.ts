@@ -551,6 +551,182 @@ export interface StorefrontDictionary {
     dpdpDisclaimer: string;
     futurePhaseB37Note: string;
   };
+  orders: {
+    pageTitle: string;
+    pageSubtitle: string;
+    demoOrdersBanner: string;
+    searchPlaceholder: string;
+    filters: {
+      all: string;
+      active: string;
+      delivered: string;
+      cancelled: string;
+      returns: string;
+    };
+    dateFilters: {
+      all: string;
+      last_30_days: string;
+      older: string;
+    };
+    statusLabels: {
+      placed: string;
+      awaiting_verification: string;
+      accepted: string;
+      picking: string;
+      packing: string;
+      ready: string;
+      out_for_delivery: string;
+      delivered: string;
+      rejected: string;
+      cancelled: string;
+    };
+    paymentStatusLabels: {
+      pending: string;
+      verification_required: string;
+      authorized: string;
+      paid: string;
+      failed: string;
+      cancelled: string;
+      partially_refunded: string;
+      refunded: string;
+    };
+    itemsWord: string;
+    viewDetails: string;
+    trackOrder: string;
+    buyAgain: string;
+    viewInvoice: string;
+    requestCancel: string;
+    requestReturn: string;
+    reviewSubstitution: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    notFoundTitle: string;
+    notFoundDesc: string;
+    backToOrders: string;
+    backToOrderDetails: string;
+    detailsSubtitle: string;
+    orderedItemsHeading: string;
+    requestedQtyLabel: string;
+    fulfilledQtyLabel: string;
+    returnedQtyLabel: string;
+    historicalPriceNote: string;
+    adjustmentsHeading: string;
+    refundsHeading: string;
+    refundStatusLabels: {
+      pending: string;
+      processed: string;
+      failed: string;
+    };
+    paymentAndSummaryHeading: string;
+    deliveryAddressHeading: string;
+    trackingTitle: string;
+    trackingSubtitle: string;
+    refreshTrackingButton: string;
+    trackingRefreshedNotice: string;
+    lastUpdatedPrefix: string;
+    estimatedWindowLabel: string;
+    invoiceTitle: string;
+    invoiceBanner: string;
+    invoiceUnavailable: string;
+    invoicePrintButton: string;
+    invoiceDownloadButton: string;
+    invoiceDownloadNotice: string;
+    invoiceEmailButton: string;
+    invoiceEmailSentNotice: string;
+    invoiceNoGstNote: string;
+    cancelTitle: string;
+    cancelSubtitle: string;
+    cancelUnavailable: string;
+    cancelReasonLabel: string;
+    cancelNoteLabel: string;
+    cancelSubmitButton: string;
+    cancelConfirmTitle: string;
+    cancelConfirmDesc: string;
+    cancelPendingBadge: string;
+    returnTitle: string;
+    returnSubtitle: string;
+    returnUnavailable: string;
+    returnResolutionLabel: string;
+    returnOptionReturn: string;
+    returnOptionReplacement: string;
+    returnQtyLabel: string;
+    returnReasonLabel: string;
+    returnEvidenceLabel: string;
+    returnSubmitButton: string;
+    returnValidationError: string;
+    returnPendingNotice: string;
+    substitutionTitle: string;
+    substitutionSubtitle: string;
+    substitutionOriginalLabel: string;
+    substitutionProposedLabel: string;
+    substitutionApproveButton: string;
+    substitutionRejectButton: string;
+    substitutionApprovedBadge: string;
+    substitutionRejectedBadge: string;
+    substitutionExpiredBadge: string;
+    substitutionNotice: string;
+    buyAgainSummaryTitle: string;
+    buyAgainAddedLabel: string;
+    buyAgainPriceChangedLabel: string;
+    buyAgainUnavailableLabel: string;
+    buyAgainDiscontinuedLabel: string;
+    buyAgainViewCartButton: string;
+  };
+  wishlist: {
+    pageTitle: string;
+    pageSubtitle: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    guestSyncNote: string;
+    removeButton: string;
+    moveToCartButton: string;
+    unavailableLabel: string;
+    selectVariantPrompt: string;
+  };
+  khata: {
+    pageTitle: string;
+    pageSubtitle: string;
+    disabledTitle: string;
+    disabledDesc: string;
+    statusLabels: {
+      not_enrolled: string;
+      approval_pending: string;
+      approved: string;
+      suspended: string;
+      closed: string;
+      limit_reached: string;
+    };
+    limitLabel: string;
+    outstandingLabel: string;
+    availableLabel: string;
+    utilizationLabel: string;
+    repayButton: string;
+    ledgerHeading: string;
+    ledgerEmpty: string;
+    typeFilterAll: string;
+    typeLabels: {
+      credit_purchase: string;
+      repayment: string;
+      refund_adjustment: string;
+      manual_adjustment: string;
+    };
+    colDate: string;
+    colReference: string;
+    colType: string;
+    colAmount: string;
+    colBalance: string;
+    colStatus: string;
+    repayDialogTitle: string;
+    repayDialogDesc: string;
+    repayFullButton: string;
+    repayPartialLabel: string;
+    repayMethodLabel: string;
+    repaySubmitButton: string;
+    repayInvalidError: string;
+    repayExceedsError: string;
+    repayPendingNotice: string;
+    demoLedgerBanner: string;
+  };
 }
 
 const EN_DICTIONARY: StorefrontDictionary = {
@@ -1200,6 +1376,212 @@ const EN_DICTIONARY: StorefrontDictionary = {
     futurePhaseB37Note:
       "Full interface connects in Phase B3.7 without fabricated records.",
   },
+  orders: {
+    pageTitle: "My Orders",
+    pageSubtitle:
+      "Review synthetic demonstration orders, historical price snapshots, tracking timelines, and post-order actions.",
+    demoOrdersBanner:
+      "Demonstration Order Records Only: Synthetic fixtures are shown for UI testing and do not represent real customer purchases or tax invoices.",
+    searchPlaceholder:
+      "Search by order reference (e.g. OKM-DEMO-1031) or item...",
+    filters: {
+      all: "All orders",
+      active: "Active",
+      delivered: "Delivered",
+      cancelled: "Cancelled",
+      returns: "Returns",
+    },
+    dateFilters: {
+      all: "All dates",
+      last_30_days: "Last 30 days",
+      older: "Older",
+    },
+    statusLabels: {
+      placed: "Placed",
+      awaiting_verification: "Awaiting Verification",
+      accepted: "Accepted",
+      picking: "Picking",
+      packing: "Packing",
+      ready: "Ready",
+      out_for_delivery: "Out for Delivery",
+      delivered: "Delivered",
+      rejected: "Rejected",
+      cancelled: "Cancelled",
+    },
+    paymentStatusLabels: {
+      pending: "Pending",
+      verification_required: "Verification Required",
+      authorized: "Authorized",
+      paid: "Paid",
+      failed: "Failed",
+      cancelled: "Cancelled",
+      partially_refunded: "Partially Refunded",
+      refunded: "Refunded",
+    },
+    itemsWord: "items",
+    viewDetails: "View details",
+    trackOrder: "Track order",
+    buyAgain: "Buy again",
+    viewInvoice: "View invoice",
+    requestCancel: "Cancel order",
+    requestReturn: "Return / replace",
+    reviewSubstitution: "Review substitution",
+    emptyTitle: "No matching orders found",
+    emptyDescription:
+      "Try clearing your active status/date filter or browse the storefront to add items to your cart.",
+    notFoundTitle: "Order not found",
+    notFoundDesc:
+      "The requested order ID does not exist in this demonstration session or you are not authorized to access it.",
+    backToOrders: "Back to My Orders",
+    backToOrderDetails: "Back to Order Details",
+    detailsSubtitle: "Historical order snapshot and fulfillment summary",
+    orderedItemsHeading: "Ordered Items",
+    requestedQtyLabel: "Requested",
+    fulfilledQtyLabel: "Fulfilled",
+    returnedQtyLabel: "Returned",
+    historicalPriceNote:
+      "Prices shown above are historical order snapshots and may differ from current live storefront prices.",
+    adjustmentsHeading: "Order Adjustments",
+    refundsHeading: "Refund Records",
+    refundStatusLabels: {
+      pending: "Pending",
+      processed: "Processed",
+      failed: "Failed",
+    },
+    paymentAndSummaryHeading: "Payment & Bill Snapshot",
+    deliveryAddressHeading: "Delivery Address Snapshot",
+    trackingTitle: "Order Tracking",
+    trackingSubtitle: "Recorded order stages (live rider GPS belongs to V3)",
+    refreshTrackingButton: "Refresh status",
+    trackingRefreshedNotice:
+      "Status refreshed from demonstration fixture (live updates connect in B4).",
+    lastUpdatedPrefix: "Last updated:",
+    estimatedWindowLabel: "Configured window",
+    invoiceTitle: "Order Summary & Invoice Preview",
+    invoiceBanner:
+      "DEMO — NOT A TAX INVOICE. Official sequential GST/non-GST invoices and PDF bundles connect in Phase B4.",
+    invoiceUnavailable:
+      "An invoice preview is not yet available for this order state.",
+    invoicePrintButton: "Print preview",
+    invoiceDownloadButton: "Download PDF (B4)",
+    invoiceDownloadNotice:
+      "Server PDF generation connects in B4. Use Print preview to save a copy locally.",
+    invoiceEmailButton: "Email invoice preview",
+    invoiceEmailSentNotice:
+      "Email invoice request queued in preview (transactional delivery connects in B4).",
+    invoiceNoGstNote:
+      "Merchant GSTIN and tax line items appear only when configured server-side in B4.",
+    cancelTitle: "Request Order Cancellation",
+    cancelSubtitle:
+      "Cancellation eligibility follows merchant policy before dispatch.",
+    cancelUnavailable:
+      "This order is no longer eligible for cancellation based on its current stage or merchant policy.",
+    cancelReasonLabel: "Reason for cancellation",
+    cancelNoteLabel: "Optional note",
+    cancelSubmitButton: "Request cancellation",
+    cancelConfirmTitle: "Confirm cancellation request?",
+    cancelConfirmDesc:
+      "This submits a demo cancellation preview without generating an automatic payment refund.",
+    cancelPendingBadge: "Cancellation Request Pending",
+    returnTitle: "Request Return or Replacement",
+    returnSubtitle:
+      "Select eligible delivered items up to your remaining fulfilled quantity.",
+    returnUnavailable:
+      "Return or replacement requests are unavailable for this order.",
+    returnResolutionLabel: "Preferred resolution",
+    returnOptionReturn: "Return & refund review",
+    returnOptionReplacement: "Replacement item",
+    returnQtyLabel: "Return qty",
+    returnReasonLabel: "Reason",
+    returnEvidenceLabel:
+      "Optional evidence filename preview (uploads connect in B4)",
+    returnSubmitButton: "Submit return request",
+    returnValidationError:
+      "Select at least one eligible item with valid quantity and reason.",
+    returnPendingNotice:
+      "Return request recorded as pending review (verification, restocking, and refund execute in B4).",
+    substitutionTitle: "Product Substitution Review",
+    substitutionSubtitle:
+      "Approve or reject merchant-proposed alternatives before dispatch.",
+    substitutionOriginalLabel: "Original item",
+    substitutionProposedLabel: "Proposed alternative",
+    substitutionApproveButton: "Approve substitution",
+    substitutionRejectButton: "Reject substitution",
+    substitutionApprovedBadge: "Approved",
+    substitutionRejectedBadge: "Rejected",
+    substitutionExpiredBadge: "Expired",
+    substitutionNotice:
+      "Material product swaps or higher prices require explicit customer approval and never charge automatically.",
+    buyAgainSummaryTitle: "Buy Again Catalog Check",
+    buyAgainAddedLabel: "Added to cart at current price",
+    buyAgainPriceChangedLabel: "Added — price updated since historical order",
+    buyAgainUnavailableLabel: "Skipped — currently out of stock or unavailable",
+    buyAgainDiscontinuedLabel: "Skipped — variant no longer carried",
+    buyAgainViewCartButton: "Open cart",
+  },
+  wishlist: {
+    pageTitle: "My Wishlist",
+    pageSubtitle:
+      "Synchronized with your storefront wishlist using live current prices and availability.",
+    emptyTitle: "Your wishlist is empty",
+    emptyDescription:
+      "Tap the heart icon on any grocery item across the storefront to save it here.",
+    guestSyncNote:
+      "Saved in this browser; cross-device wishlist synchronization connects in B4.",
+    removeButton: "Remove",
+    moveToCartButton: "Add to cart",
+    unavailableLabel: "Currently unavailable",
+    selectVariantPrompt: "View pack options",
+  },
+  khata: {
+    pageTitle: "My Khata (Merchant Credit)",
+    pageSubtitle:
+      "Configuration-driven credit limit, running ledger, and repayment foundation.",
+    disabledTitle: "Khata module is not enabled",
+    disabledDesc:
+      "Merchant credit ledger is currently disabled in storefront configuration.",
+    statusLabels: {
+      not_enrolled: "Not Enrolled",
+      approval_pending: "Approval Pending",
+      approved: "Approved",
+      suspended: "Suspended",
+      closed: "Closed",
+      limit_reached: "Credit Limit Reached",
+    },
+    limitLabel: "Approved credit limit",
+    outstandingLabel: "Outstanding balance",
+    availableLabel: "Available credit",
+    utilizationLabel: "Credit utilization",
+    repayButton: "Repay Khata balance",
+    ledgerHeading: "Credit Transaction Ledger",
+    ledgerEmpty: "No credit ledger transactions recorded.",
+    typeFilterAll: "All entries",
+    typeLabels: {
+      credit_purchase: "Credit purchase",
+      repayment: "Repayment",
+      refund_adjustment: "Refund / credit adjustment",
+      manual_adjustment: "Manual adjustment",
+    },
+    colDate: "Date",
+    colReference: "Reference",
+    colType: "Type",
+    colAmount: "Amount",
+    colBalance: "Running Balance",
+    colStatus: "Status",
+    repayDialogTitle: "Khata Repayment (Preview)",
+    repayDialogDesc:
+      "No real payment links are created or authoritative balances altered here. Repayments reconcile server-side in B4.",
+    repayFullButton: "Fill full outstanding",
+    repayPartialLabel: "Repayment amount (INR)",
+    repayMethodLabel: "Payment method",
+    repaySubmitButton: "Submit repayment preview",
+    repayInvalidError: "Enter a valid positive amount.",
+    repayExceedsError: "Repayment cannot exceed current outstanding balance.",
+    repayPendingNotice:
+      "Repayment preview recorded as verification pending (B4 settlement updates ledger balance).",
+    demoLedgerBanner:
+      "Synthetic Khata Ledger Only: Credit limits and historical entries shown match checkout demonstration fixtures and do not represent real customer debt.",
+  },
 };
 
 const HI_DICTIONARY: StorefrontDictionary = {
@@ -1817,6 +2199,197 @@ const HI_DICTIONARY: StorefrontDictionary = {
     dpdpDisclaimer:
       "केवल फ्रंटएंड DPDP कार्यप्रवाह आधार — वास्तविक डेटा निर्यात और विलोपन B4 में लागू होंगे।",
     futurePhaseB37Note: "बिना नकली रिकॉर्ड के पूर्ण इंटरफ़ेस चरण B3.7 में जुड़ेगा।",
+  },
+  orders: {
+    pageTitle: "मेरे ऑर्डर",
+    pageSubtitle:
+      "प्रदर्शन ऑर्डर, ऐतिहासिक मूल्य स्नैपशॉट, ट्रैकिंग और ऑर्डर-पश्चात विकल्प देखें।",
+    demoOrdersBanner:
+      "केवल प्रदर्शन ऑर्डर रिकॉर्ड: ये UI जांच के लिए सिंथेटिक डेटा हैं, वास्तविक ग्राहक खरीद या कर चालान नहीं।",
+    searchPlaceholder: "ऑर्डर संदर्भ (उदा. OKM-DEMO-1031) या उत्पाद से खोजें...",
+    filters: {
+      all: "सभी ऑर्डर",
+      active: "सक्रिय",
+      delivered: "डिलीवर हुए",
+      cancelled: "रद्द",
+      returns: "वापसी",
+    },
+    dateFilters: {
+      all: "सभी तिथियाँ",
+      last_30_days: "पिछले 30 दिन",
+      older: "पुराने",
+    },
+    statusLabels: {
+      placed: "दर्ज",
+      awaiting_verification: "सत्यापन लंबित",
+      accepted: "स्वीकृत",
+      picking: "पिकिंग",
+      packing: "पैकिंग",
+      ready: "तैयार",
+      out_for_delivery: "डिलीवरी के लिए निकला",
+      delivered: "डिलीवर किया गया",
+      rejected: "अस्वीकृत",
+      cancelled: "रद्द",
+    },
+    paymentStatusLabels: {
+      pending: "लंबित",
+      verification_required: "सत्यापन आवश्यक",
+      authorized: "अधिकृत",
+      paid: "भुगतान पूर्ण",
+      failed: "विफल",
+      cancelled: "रद्द",
+      partially_refunded: "आंशिक रिफ़ंड",
+      refunded: "पूर्ण रिफ़ंड",
+    },
+    itemsWord: "उत्पाद",
+    viewDetails: "विवरण देखें",
+    trackOrder: "ऑर्डर ट्रैक करें",
+    buyAgain: "पुनः खरीदें",
+    viewInvoice: "चालान देखें",
+    requestCancel: "ऑर्डर रद्द करें",
+    requestReturn: "वापसी / बदलाव",
+    reviewSubstitution: "विकल्प समीक्षा",
+    emptyTitle: "कोई मेल खाने वाला ऑर्डर नहीं मिला",
+    emptyDescription: "फ़िल्टर हटाएँ या नए आइटम जोड़ने के लिए स्टोरफ्रंट देखें।",
+    notFoundTitle: "ऑर्डर नहीं मिला",
+    notFoundDesc: "अनुरोधित ऑर्डर ID वर्तमान सत्र में मौजूद नहीं है या अनधिकृत है।",
+    backToOrders: "मेरे ऑर्डर पर लौटें",
+    backToOrderDetails: "ऑर्डर विवरण पर लौटें",
+    detailsSubtitle: "ऐतिहासिक ऑर्डर और पूर्ति सारांश",
+    orderedItemsHeading: "ऑर्डर किए गए उत्पाद",
+    requestedQtyLabel: "मांगी गई मात्रा",
+    fulfilledQtyLabel: "पूर्ण मात्रा",
+    returnedQtyLabel: "वापस मात्रा",
+    historicalPriceNote:
+      "ऊपर दिखाए गए मूल्य ऐतिहासिक ऑर्डर स्नैपशॉट हैं और वर्तमान कीमतों से भिन्न हो सकते हैं।",
+    adjustmentsHeading: "ऑर्डर समायोजन",
+    refundsHeading: "रिफ़ंड रिकॉर्ड",
+    refundStatusLabels: {
+      pending: "लंबित",
+      processed: "पूर्ण",
+      failed: "विफल",
+    },
+    paymentAndSummaryHeading: "भुगतान और बिल स्नैपशॉट",
+    deliveryAddressHeading: "डिलीवरी पता स्नैपशॉट",
+    trackingTitle: "ऑर्डर ट्रैकिंग",
+    trackingSubtitle: "दर्ज ऑर्डर चरण (लाइव GPS चरण V3 में आएगा)",
+    refreshTrackingButton: "स्थिति ताज़ा करें",
+    trackingRefreshedNotice:
+      "प्रदर्शन फ़िक्स्चर से स्थिति ताज़ा की गई (लाइव अपडेट B4 में जुड़ेंगे)।",
+    lastUpdatedPrefix: "अंतिम अपडेट:",
+    estimatedWindowLabel: "निर्धारित विंडो",
+    invoiceTitle: "ऑर्डर सारांश और चालान पूर्वावलोकन",
+    invoiceBanner:
+      "DEMO — NOT A TAX INVOICE (कर चालान नहीं)। वास्तविक GST/गैर-GST चालान B4 में जुड़ेंगे।",
+    invoiceUnavailable: "इस ऑर्डर स्थिति के लिए चालान पूर्वावलोकन अभी उपलब्ध नहीं है।",
+    invoicePrintButton: "प्रिंट पूर्वावलोकन",
+    invoiceDownloadButton: "PDF डाउनलोड (B4)",
+    invoiceDownloadNotice:
+      "सर्वर PDF निर्माण B4 में जुड़ेगा। प्रति सहेजने के लिए प्रिंट पूर्वावलोकन उपयोग करें।",
+    invoiceEmailButton: "चालान ईमेल अनुरोध",
+    invoiceEmailSentNotice:
+      "पूर्वावलोकन में ईमेल अनुरोध दर्ज (ट्रांज़ैक्शनल डिलीवरी B4 में जुड़ेगी)।",
+    invoiceNoGstNote:
+      "मर्चेंट GSTIN और कर विवरण केवल B4 में सर्वर-साइड कॉन्फ़िगर होने पर दिखेंगे।",
+    cancelTitle: "ऑर्डर रद्दीकरण अनुरोध",
+    cancelSubtitle: "डिस्पैच से पहले मर्चेंट नीति के अनुसार रद्दीकरण पात्रता लागू होती है।",
+    cancelUnavailable: "यह ऑर्डर अब रद्दीकरण के लिए पात्र नहीं है।",
+    cancelReasonLabel: "रद्द करने का कारण",
+    cancelNoteLabel: "वैकल्पिक टिप्पणी",
+    cancelSubmitButton: "रद्दीकरण अनुरोध भेजें",
+    cancelConfirmTitle: "रद्दीकरण अनुरोध की पुष्टि करें?",
+    cancelConfirmDesc: "यह केवल डेमो अनुरोध दर्ज करता है; स्वतः भुगतान रिफ़ंड नहीं होता।",
+    cancelPendingBadge: "रद्दीकरण अनुरोध लंबित",
+    returnTitle: "वापसी या प्रतिस्थापन अनुरोध",
+    returnSubtitle: "शेष पात्र मात्रा तक डिलीवर किए गए आइटम चुनें।",
+    returnUnavailable: "इस ऑर्डर के लिए वापसी या प्रतिस्थापन उपलब्ध नहीं है।",
+    returnResolutionLabel: "पसंदीदा समाधान",
+    returnOptionReturn: "वापसी और रिफ़ंड समीक्षा",
+    returnOptionReplacement: "बदला हुआ उत्पाद",
+    returnQtyLabel: "वापसी मात्रा",
+    returnReasonLabel: "कारण",
+    returnEvidenceLabel: "वैकल्पिक प्रमाण फ़ाइल नाम पूर्वावलोकन (अपलोड B4 में)",
+    returnSubmitButton: "वापसी अनुरोध सबमिट करें",
+    returnValidationError: "मान्य मात्रा और कारण के साथ कम से कम एक पात्र आइटम चुनें।",
+    returnPendingNotice:
+      "वापसी अनुरोध समीक्षा के लिए लंबित दर्ज (इन्वेंटरी और रिफ़ंड B4 में)।",
+    substitutionTitle: "उत्पाद विकल्प समीक्षा",
+    substitutionSubtitle:
+      "डिस्पैच से पहले मर्चेंट के प्रस्तावित विकल्प को स्वीकार या अस्वीकार करें।",
+    substitutionOriginalLabel: "मूल उत्पाद",
+    substitutionProposedLabel: "प्रस्तावित विकल्प",
+    substitutionApproveButton: "विकल्प स्वीकार करें",
+    substitutionRejectButton: "विकल्प अस्वीकार करें",
+    substitutionApprovedBadge: "स्वीकृत",
+    substitutionRejectedBadge: "अस्वीकृत",
+    substitutionExpiredBadge: "समाप्त",
+    substitutionNotice:
+      "अतिरिक्त कीमत या बड़े बदलाव के लिए ग्राहक की स्पष्ट स्वीकृति आवश्यक है।",
+    buyAgainSummaryTitle: "पुनः खरीदें कैटलॉग जांच",
+    buyAgainAddedLabel: "वर्तमान कीमत पर कार्ट में जोड़ा गया",
+    buyAgainPriceChangedLabel: "जोड़ा गया — पुराने ऑर्डर के बाद कीमत बदली",
+    buyAgainUnavailableLabel: "छोड़ा गया — वर्तमान में स्टॉक में नहीं",
+    buyAgainDiscontinuedLabel: "छोड़ा गया — पैक आकार अब उपलब्ध नहीं",
+    buyAgainViewCartButton: "कार्ट खोलें",
+  },
+  wishlist: {
+    pageTitle: "मेरी विशलिस्ट",
+    pageSubtitle:
+      "लाइव वर्तमान कीमतों और उपलब्धता के साथ आपकी स्टोरफ्रंट विशलिस्ट से सिंक।",
+    emptyTitle: "आपकी विशलिस्ट खाली है",
+    emptyDescription: "किसी भी किराना उत्पाद को यहाँ सहेजने के लिए दिल आइकन दबाएँ।",
+    guestSyncNote: "इस ब्राउज़र में सहेजा गया; क्रॉस-डिवाइस सिंक चरण B4 में जुड़ेगा।",
+    removeButton: "हटाएँ",
+    moveToCartButton: "कार्ट में जोड़ें",
+    unavailableLabel: "वर्तमान में अनुपलब्ध",
+    selectVariantPrompt: "पैक विकल्प देखें",
+  },
+  khata: {
+    pageTitle: "मेरा खाता (मर्चेंट क्रेडिट)",
+    pageSubtitle: "कॉन्फ़िगरेशन-आधारित क्रेडिट सीमा, बहीखाता और पुनर्भुगतान आधार।",
+    disabledTitle: "खाता मॉड्यूल सक्रिय नहीं है",
+    disabledDesc: "वर्तमान स्टोरफ्रंट कॉन्फ़िगरेशन में मर्चेंट क्रेडिट बंद है।",
+    statusLabels: {
+      not_enrolled: "नामांकित नहीं",
+      approval_pending: "स्वीकृति लंबित",
+      approved: "स्वीकृत",
+      suspended: "निलंबित",
+      closed: "बंद",
+      limit_reached: "क्रेडिट सीमा पूर्ण",
+    },
+    limitLabel: "स्वीकृत क्रेडिट सीमा",
+    outstandingLabel: "बकाया राशि",
+    availableLabel: "उपलब्ध क्रेडिट",
+    utilizationLabel: "क्रेडिट उपयोग",
+    repayButton: "खाता बकाया चुकाएँ",
+    ledgerHeading: "क्रेडिट लेन-देन बहीखाता",
+    ledgerEmpty: "कोई क्रेडिट लेन-देन दर्ज नहीं है।",
+    typeFilterAll: "सभी प्रविष्टियाँ",
+    typeLabels: {
+      credit_purchase: "क्रेडिट खरीद",
+      repayment: "पुनर्भुगतान",
+      refund_adjustment: "रिफ़ंड / क्रेडिट समायोजन",
+      manual_adjustment: "मैनुअल समायोजन",
+    },
+    colDate: "तिथि",
+    colReference: "संदर्भ",
+    colType: "प्रकार",
+    colAmount: "राशि",
+    colBalance: "शेष बकाया",
+    colStatus: "स्थिति",
+    repayDialogTitle: "खाता पुनर्भुगतान (पूर्वावलोकन)",
+    repayDialogDesc:
+      "यहाँ कोई वास्तविक भुगतान लिंक नहीं बनता और न ही बकाया राशि स्वतः बदलती है। निपटान B4 में होगा।",
+    repayFullButton: "पूरा बकाया भरें",
+    repayPartialLabel: "पुनर्भुगतान राशि (INR)",
+    repayMethodLabel: "भुगतान विधि",
+    repaySubmitButton: "पुनर्भुगतान पूर्वावलोकन सबमिट करें",
+    repayInvalidError: "मान्य धनात्मक राशि दर्ज करें।",
+    repayExceedsError: "पुनर्भुगतान वर्तमान बकाया राशि से अधिक नहीं हो सकता।",
+    repayPendingNotice:
+      "पुनर्भुगतान पूर्वावलोकन लंबित जांच में दर्ज (B4 निपटान से बकाया अपडेट होगा)।",
+    demoLedgerBanner:
+      "केवल सिंथेटिक खाता बहीखाता: दिखाई गई सीमा और प्रविष्टियाँ चेकआउट डेमो से मेल खाती हैं, वास्तविक ऋण नहीं दर्शातीं।",
   },
 };
 

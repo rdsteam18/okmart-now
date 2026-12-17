@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { FutureModuleFoundationView } from "@/components/account/future-module-foundation-view";
-import { getAuthAdapterData } from "@/lib/adapters/auth-adapter";
+import { WishlistView } from "@/components/account/wishlist-view";
+import { getWishlistAdapterData } from "@/lib/adapters/orders-khata-adapter";
 
 export const dynamic = "force-dynamic";
 
@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 };
 
 export default function AccountWishlistPage() {
-  const { authConfig, isDemoMode } = getAuthAdapterData();
+  const { authConfig, isDemoMode, productsById } = getWishlistAdapterData();
 
   return (
-    <FutureModuleFoundationView
-      kind="wishlist"
+    <WishlistView
       authConfig={authConfig}
       isDemoMode={isDemoMode}
+      productsById={productsById}
     />
   );
 }

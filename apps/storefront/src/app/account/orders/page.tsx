@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { FutureModuleFoundationView } from "@/components/account/future-module-foundation-view";
-import { getAuthAdapterData } from "@/lib/adapters/auth-adapter";
+import { OrdersListView } from "@/components/orders/orders-list-view";
+import { getOrdersAdapterData } from "@/lib/adapters/orders-khata-adapter";
 
 export const dynamic = "force-dynamic";
 
@@ -10,13 +10,15 @@ export const metadata: Metadata = {
 };
 
 export default function AccountOrdersPage() {
-  const { authConfig, isDemoMode } = getAuthAdapterData();
+  const { authConfig, isDemoMode, orders, productsById } =
+    getOrdersAdapterData();
 
   return (
-    <FutureModuleFoundationView
-      kind="orders"
+    <OrdersListView
       authConfig={authConfig}
       isDemoMode={isDemoMode}
+      orders={orders}
+      productsById={productsById}
     />
   );
 }
