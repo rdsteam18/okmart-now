@@ -19,19 +19,19 @@
 
 > **Mock & Adapter Rule:** Where backend database, authentication, or payment services are not yet implemented, Phase B3 uses strictly typed mock data and clearly identified temporary service adapters—never representing mock behavior as production functionality.
 
-| Step      | Scope                                                                           |
-| --------- | ------------------------------------------------------------------------------- |
-| **B3.1**  | Storefront application shell and responsive navigation _(Implemented & Tested)_ |
-| **B3.2**  | Dynamic homepage and merchandising sections _(Implemented & Tested)_            |
-| **B3.3**  | Categories, brands, search and product listing _(Implemented & Tested)_         |
-| **B3.4**  | Product details, variants and quick view _(Implemented & Tested)_               |
-| **B3.5**  | Cart and checkout interface _(Implemented & Tested)_                            |
-| **B3.6**  | Authentication and customer account interface _(Implemented & Tested)_          |
-| **B3.7**  | Orders, tracking, wishlist and Khata interfaces _(Implemented & Tested)_        |
-| **B3.8**  | Admin application shell and dashboard _(Implemented & Tested)_                  |
-| **B3.9**  | Admin catalog, inventory and order interfaces _(Implemented & Tested)_          |
-| **B3.10** | Admin settings, marketing, reports and remaining V1 interfaces                  |
-| **B3.11** | Frontend integration readiness, responsive testing and accessibility review     |
+| Step      | Scope                                                                                   |
+| --------- | --------------------------------------------------------------------------------------- |
+| **B3.1**  | Storefront application shell and responsive navigation _(Implemented & Tested)_         |
+| **B3.2**  | Dynamic homepage and merchandising sections _(Implemented & Tested)_                    |
+| **B3.3**  | Categories, brands, search and product listing _(Implemented & Tested)_                 |
+| **B3.4**  | Product details, variants and quick view _(Implemented & Tested)_                       |
+| **B3.5**  | Cart and checkout interface _(Implemented & Tested)_                                    |
+| **B3.6**  | Authentication and customer account interface _(Implemented & Tested)_                  |
+| **B3.7**  | Orders, tracking, wishlist and Khata interfaces _(Implemented & Tested)_                |
+| **B3.8**  | Admin application shell and dashboard _(Implemented & Tested)_                          |
+| **B3.9**  | Admin catalog, inventory and order interfaces _(Implemented & Tested)_                  |
+| **B3.10** | Admin settings, marketing, reports and remaining V1 interfaces _(Implemented & Tested)_ |
+| **B3.11** | Frontend integration readiness, responsive testing and accessibility review             |
 
 ## Phase B4 — Core Backend, Database, Auth & V1 Integration _(Planned)_
 

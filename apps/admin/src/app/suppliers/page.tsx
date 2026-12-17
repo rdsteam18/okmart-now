@@ -1,10 +1,10 @@
-import { AdminModulePlaceholderView } from "@/components/modules/admin-module-views";
+import { SuppliersPurchasesWorkspace } from "@/components/config/finance-reports-workspace";
 import { AdminShell } from "@/components/shell/admin-shell";
 
 export default function SuppliersPage() {
   return (
     <AdminShell>
-      <AdminModulePlaceholderView itemId="suppliers" />
+      <SuppliersPurchasesWorkspace />
     </AdminShell>
   );
 }

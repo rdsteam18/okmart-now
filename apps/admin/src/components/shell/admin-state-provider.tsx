@@ -53,6 +53,7 @@ interface AdminStateContextValue {
   operatingStatus: StoreOperatingStatus;
   setOperatingStatus: (status: StoreOperatingStatus) => void;
   modules: AdminModuleFlags;
+  setModuleEnabled: (key: keyof AdminModuleFlags, enabled: boolean) => void;
   notifications: AdminNotificationItem[];
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
@@ -97,7 +98,15 @@ export function AdminStateProvider({
   const [isAuthenticated, setAuthenticated] = React.useState(isDemoMode);
   const [operatingStatus, setOperatingStatus] =
     React.useState<StoreOperatingStatus>(config.operatingStatus);
-  const [modules] = React.useState<AdminModuleFlags>(config.modules);
+  const [modules, setModules] = React.useState<AdminModuleFlags>(
+    config.modules,
+  );
+  const setModuleEnabled = React.useCallback(
+    (key: keyof AdminModuleFlags, enabled: boolean) => {
+      setModules((prev) => ({ ...prev, [key]: enabled }));
+    },
+    [],
+  );
   const [notifications, setNotifications] =
     React.useState<AdminNotificationItem[]>(initialNotifications);
   const [soundEnabled, setSoundEnabled] = React.useState(false);
@@ -150,6 +159,7 @@ export function AdminStateProvider({
       operatingStatus,
       setOperatingStatus,
       modules,
+      setModuleEnabled,
       notifications,
       markNotificationRead,
       markAllNotificationsRead,
@@ -170,6 +180,7 @@ export function AdminStateProvider({
       isAuthenticated,
       operatingStatus,
       modules,
+      setModuleEnabled,
       notifications,
       markNotificationRead,
       markAllNotificationsRead,

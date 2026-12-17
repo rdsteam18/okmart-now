@@ -2,7 +2,16 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.9
+## [Unreleased] — Phase B3.10
+
+- Built remaining V1 `apps/admin` configuration, merchandising, finance-ops, reporting, and governance modules powered by `AdminConfigProvider`, `getAdminConfigData()` (production demo-gated), and pure validators in `apps/admin/src/lib/admin-config/helpers.ts`:
+  - **Store Settings & 9-Step Onboarding Wizard (`/settings`):** Business info, optional FSSAI/GSTIN, operating hours/holidays, operating modes, rain/surge fee, minimum order, policy placeholders, and revisit-safe onboarding wizard (explicitly not provisioning live infra).
+  - **Theme & Branding (`/branding`):** Sanitized Storefront & independent Admin themes using `@okmart/ui` helpers, live light/dark preview, >= `4.5:1` WCAG AA contrast enforcement before publish, version history & rollback (zero arbitrary CSS/JS).
+  - **Homepage Builder & Banners (`/homepage`):** Drag-and-drop and keyboard-accessible section ordering across B3.2 section types, locked navigation/legal blocks, desktop/mobile preview, versioned rollback, and banner management.
+  - **Coupons, Delivery, Suppliers & Expenses (`/coupons`, `/delivery`, `/suppliers`, `/expenses`):** Coupon bounds & daily deals, synthetic delivery zones & overlap-validated slots/pickup, supplier purchases connected to `AdminOpsProvider` stock inward (blocking duplicate invoice inwarding), and non-statutory integer-paise expense logging.
+  - **Reports, Modules, Staff, Security & Integrations (`/reports`, `/modules`, `/staff`, `/security`, `/integrations`):** `15` report views with formula-safe CSV & print/PDF (`.xlsx` deferred), dependency-checked V1 modules with locked mandatory security controls + V2/V3 future cards, last-owner staff protection + custom permissions, audit/sessions/MFA/restore preview telemetry, secret-free integration contracts, and `6` Vitest unit test groups (`tests/unit/admin-config.test.ts`, bringing total unit tests to `68`).
+
+## Phase B3.9 — Admin Catalog, Inventory & Order Management (`18346e3`)
 
 - Built functional `apps/admin` operational modules backed by unified in-memory `AdminOpsProvider`, `getAdminOpsData()` (`DEMO_ADMIN_OPS_SNAPSHOT` gated strictly off in unflagged production), and pure helpers in `apps/admin/src/lib/admin-ops/helpers.ts`:
   - **Products & Bulk Catalog (`/products`):** Search (name, SKU, barcode), category/brand/status/availability filters, sorting, pagination, bulk status/archival actions, 7-tab Product Editor, Live Storefront Product Preview, Spreadsheet Bulk Price Editor, and bounded Bulk CSV Import/Export with duplicate SKU detection and spreadsheet formula-injection protection (`.xlsx` native parsing deferred).

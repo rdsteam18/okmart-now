@@ -1,10 +1,10 @@
-import { AdminModulePlaceholderView } from "@/components/modules/admin-module-views";
+import { HomepageBannersWorkspace } from "@/components/config/homepage-banners-workspace";
 import { AdminShell } from "@/components/shell/admin-shell";
 
 export default function HomepagePage() {
   return (
     <AdminShell>
-      <AdminModulePlaceholderView itemId="homepage" />
+      <HomepageBannersWorkspace />
     </AdminShell>
   );
 }

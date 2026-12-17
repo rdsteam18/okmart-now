@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import {
   ADMIN_THEME_CONFIG,
+  STOREFRONT_THEME_CONFIG,
   ThemeProvider,
   ThemeScript,
   ToastProvider,
   TooltipProvider,
 } from "@okmart/ui";
+import { AdminConfigProvider } from "@/components/config/admin-config-provider";
 import { AdminOpsProvider } from "@/components/ops/admin-ops-provider";
 import { AdminStateProvider } from "@/components/shell/admin-state-provider";
 import { getAdminAdapterData } from "@/lib/adapters/admin-adapter";
+import { getAdminConfigData } from "@/lib/adapters/config-adapter";
 import { getAdminOpsData } from "@/lib/adapters/ops-adapter";
 import { getAdminPublicConfig } from "@/lib/env";
 import "./globals.css";
@@ -34,6 +37,7 @@ export default function RootLayout({
 }>) {
   const adapterData = getAdminAdapterData();
   const opsData = getAdminOpsData();
+  const cfgData = getAdminConfigData();
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -54,7 +58,13 @@ export default function RootLayout({
                 initialNotifications={adapterData.notifications}
               >
                 <AdminOpsProvider initialSnapshot={opsData.snapshot}>
-                  {children}
+                  <AdminConfigProvider
+                    initialConfigSnapshot={cfgData.snapshot}
+                    defaultStorefrontTheme={STOREFRONT_THEME_CONFIG}
+                    defaultAdminTheme={ADMIN_THEME_CONFIG}
+                  >
+                    {children}
+                  </AdminConfigProvider>
                 </AdminOpsProvider>
               </AdminStateProvider>
             </ToastProvider>
