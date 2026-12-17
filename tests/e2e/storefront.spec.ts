@@ -104,28 +104,26 @@ test.describe("Storefront foundation, deferred B2.6 UI, and accessibility", () =
     await switchControl.click();
     await expect(switchControl).toHaveAttribute("aria-checked", "false");
 
-    // Dialog open & Escape key close + keyboard focus return
+    // Dialog open & Escape key close + keyboard focus restoration
     const dialogTrigger = page.getByRole("button", { name: "Open Dialog" });
+    const sheetTrigger = page.getByRole("button", { name: "Open Sheet" });
     await dialogTrigger.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
+    await expect(dialogTrigger).toBeFocused();
+
+    // Tab navigation moves focus cleanly to the next control
+    await page.keyboard.press("Tab");
+    await expect(sheetTrigger).toBeFocused();
 
     // Sheet open & close
-    await page.getByRole("button", { name: "Open Sheet" }).click();
+    await sheetTrigger.click();
     const sheet = page.getByRole("dialog");
     await expect(sheet).toBeVisible();
     await page.getByRole("button", { name: "Done" }).click();
     await expect(sheet).toBeHidden();
-
-    // Tab navigation moves focus visibly
-    await dialogTrigger.focus();
-    await page.keyboard.press("Tab");
-    const activeText = await page.evaluate(
-      () => document.activeElement?.textContent ?? "",
-    );
-    expect(activeText).toContain("Open Sheet");
 
     // Toast feedback
     await page.getByRole("button", { name: "Show Toast" }).click();
