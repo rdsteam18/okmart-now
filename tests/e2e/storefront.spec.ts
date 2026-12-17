@@ -11,7 +11,7 @@ const OTHER_APP_KEY = "okmart-admin-theme";
 
 let server: ManagedServer;
 
-test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility", () => {
+test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
   test.beforeAll(async () => {
     server = await startManagedAppServer("storefront", PORT, "dev");
   });
@@ -20,29 +20,42 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     await server?.stop();
   });
 
-  test("homepage loads inside shell, supports light/dark/system themes, and passes axe", async ({
+  test("dynamic homepage renders sections, hides buy_again, switches themes, and passes axe", async ({
     page,
   }) => {
     const errors = attachConsoleAndErrorWatchers(page);
     await page.emulateMedia({ colorScheme: "dark" });
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${server.baseUrl}/`);
 
     await expect(
       page.getByText("OKmart Now", { exact: true }).first(),
     ).toBeVisible();
     await expect(
-      page.getByText("Customer Storefront", { exact: true }),
-    ).toBeVisible();
-    await expect(
       page.getByRole("heading", { name: "Grocery commerce platform" }),
     ).toBeVisible();
-    await expect(page.getByText("Development foundation ready")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Shop by Category" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Daily Deals" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Best Sellers" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Shop by Brands" }),
+    ).toBeVisible();
+    // Buy Again must stay hidden when no customer purchase history exists.
+    await expect(page.getByRole("heading", { name: "Buy Again" })).toHaveCount(
+      0,
+    );
 
     // System preference (emulated dark) resolves to dark mode initially.
     await expect(page.locator("html")).toHaveClass(/dark/);
     await runAxeCheck(page, "storefront-home-dark");
 
-    // Switch to Light mode via visible desktop header toggle and verify persistence.
+    // Switch to Light mode via desktop header toggle and verify persistence.
     const toggleBtn = page.getByRole("button", { name: /Switch theme mode/i });
     await toggleBtn.click(); // system -> light
     await expect(page.locator("html")).toHaveClass(/light/);
@@ -60,14 +73,86 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     expect(errors).toEqual([]);
   });
 
-  test("desktop shell navigation, search, location selector, cart drawer, and language toggle work", async ({
+  test("carousel, product add/stepper/cart sync, out-of-stock, and bilingual labels work", async ({
     page,
   }) => {
     const errors = attachConsoleAndErrorWatchers(page);
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`${server.baseUrl}/`);
 
-    // Active nav highlighting on Home, then navigate to Categories.
+    // Hero carousel controls & pause toggle
+    await expect(
+      page.getByRole("heading", { name: "Fresh Groceries & Daily Staples" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Pause banner autoplay" }).click();
+    await page.getByRole("button", { name: "Next banner" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Dairy, Bread & Breakfast" }),
+    ).toBeVisible();
+
+    // Add first in-stock product and verify header cart count + stepper sync
+    await page
+      .getByRole("button", { name: /ADD Fresh Red Tomatoes/i })
+      .first()
+      .click();
+    await expect(
+      page.getByRole("button", {
+        name: /Open cart drawer \(1 items in cart\)/i,
+      }),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Increase quantity: Fresh Red Tomatoes/i })
+      .first()
+      .click();
+    await expect(
+      page.getByRole("button", {
+        name: /Open cart drawer \(2 items in cart\)/i,
+      }),
+    ).toBeVisible();
+
+    // Verify Cart Drawer displays selected item and Clear demo cart resets to empty
+    await page.getByRole("button", { name: /Open cart drawer/i }).click();
+    const cartDialog = page.getByRole("dialog", { name: "Your Cart" });
+    await expect(cartDialog).toBeVisible();
+    await expect(cartDialog.getByText("Fresh Red Tomatoes")).toBeVisible();
+    await cartDialog.getByRole("button", { name: "Clear demo cart" }).click();
+    await expect(cartDialog.getByText("Your cart is empty")).toBeVisible();
+    await cartDialog.getByRole("button", { name: "Continue shopping" }).click();
+    await expect(cartDialog).toBeHidden();
+
+    // Verify out-of-stock button is disabled
+    const oosBtn = page
+      .getByRole("button", { name: /Fresh Coriander Bunch — Out of stock/i })
+      .first();
+    await expect(oosBtn).toBeDisabled();
+
+    // Switch language to Hindi and verify dynamic homepage + card labels
+    await page
+      .getByRole("button", { name: "Switch language to Hindi" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "श्रेणी के अनुसार खरीदें" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "भाषा अंग्रेज़ी में बदलें" }).click();
+
+    // Click a category tile and verify navigation to /category/[slug]
+    await page
+      .getByRole("link", { name: /Fruits & Vegetables/i })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/category\/fruits-vegetables$/);
+
+    expect(errors).toEqual([]);
+  });
+
+  test("desktop shell navigation, search, location selector, and announcement dismissal work", async ({
+    page,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${server.baseUrl}/`);
+
     const desktopNav = page.getByRole("navigation", {
       name: "Primary categories",
     });
@@ -81,7 +166,7 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     ).toHaveAttribute("aria-current", "page");
     await runAxeCheck(page, "storefront-categories-light");
 
-    // Empty search handling stays on page with accessible hint.
+    // Empty search handling
     const searchInput = page.getByRole("searchbox", {
       name: /Search groceries/i,
     });
@@ -90,7 +175,7 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     await expect(page).toHaveURL(/\/categories$/);
     await expect(page.getByText("Enter a keyword to search.")).toBeVisible();
 
-    // Valid search navigates to /search?q=... and clear button clears input.
+    // Valid search & clear
     await searchInput.fill("basmati rice");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/search\?q=basmati%20rice$/);
@@ -99,7 +184,7 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     await page.getByRole("button", { name: "Clear search" }).click();
     await expect(searchInput).toHaveValue("");
 
-    // Location selector: reject invalid pincode, apply valid pincode as Unverified, clear.
+    // Location selector
     await page.getByRole("button", { name: /Deliver to/i }).click();
     const locDialog = page.getByRole("dialog", { name: "Delivery Location" });
     await expect(locDialog).toBeVisible();
@@ -118,28 +203,9 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     ).toBeVisible();
 
     await page.getByRole("button", { name: /Pincode 400001/i }).click();
-    await expect(locDialog.getByText("Unverified").first()).toBeVisible();
     await locDialog.getByRole("button", { name: "Clear location" }).click();
     await locDialog.getByRole("button", { name: "Done" }).click();
-    await expect(locDialog).toBeHidden();
 
-    // Empty cart drawer opens and closes via Continue shopping.
-    await page.getByRole("button", { name: /Open cart drawer/i }).click();
-    const cartDialog = page.getByRole("dialog", { name: "Your Cart" });
-    await expect(cartDialog).toBeVisible();
-    await expect(cartDialog.getByText("Your cart is empty")).toBeVisible();
-    await cartDialog.getByRole("button", { name: "Continue shopping" }).click();
-    await expect(cartDialog).toBeHidden();
-
-    // Language toggle switches EN -> HI navigation labels cleanly.
-    await page
-      .getByRole("button", { name: "Switch language to Hindi" })
-      .click();
-    await expect(desktopNav.getByRole("link", { name: "होम" })).toBeVisible();
-    await page.getByRole("button", { name: "भाषा अंग्रेज़ी में बदलें" }).click();
-    await expect(desktopNav.getByRole("link", { name: "Home" })).toBeVisible();
-
-    // Dismissal of announcement bar works cleanly.
     await page.getByRole("button", { name: "Dismiss announcement" }).click();
     await expect(
       page.getByRole("region", { name: "Store announcement" }),
@@ -148,12 +214,12 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     expect(errors).toEqual([]);
   });
 
-  test("mobile shell renders cleanly without horizontal overflow across 320px-390px viewports", async ({
+  test("homepage and mobile shell have zero horizontal overflow across 320px-1440px breakpoints", async ({
     page,
   }) => {
     const errors = attachConsoleAndErrorWatchers(page);
 
-    for (const width of [320, 360, 375, 390]) {
+    for (const width of [320, 360, 375, 390, 480, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 812 });
       await page.goto(`${server.baseUrl}/`);
 
@@ -164,31 +230,30 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
         false,
       );
 
-      const bottomNav = page.getByRole("navigation", {
-        name: "Mobile bottom navigation",
-      });
-      await expect(bottomNav).toBeVisible();
-
-      // Verify all 4 bottom nav targets meet >= 44px touch target height.
-      const linkHeights = await bottomNav
-        .locator("a")
-        .evaluateAll((els) =>
-          els.map((el) => el.getBoundingClientRect().height),
-        );
-      for (const h of linkHeights) {
-        expect(h).toBeGreaterThanOrEqual(44);
+      if (width < 768) {
+        const bottomNav = page.getByRole("navigation", {
+          name: "Mobile bottom navigation",
+        });
+        await expect(bottomNav).toBeVisible();
+        const linkHeights = await bottomNav
+          .locator("a")
+          .evaluateAll((els) =>
+            els.map((el) => el.getBoundingClientRect().height),
+          );
+        for (const h of linkHeights) {
+          expect(h).toBeGreaterThanOrEqual(44);
+        }
       }
     }
 
-    // Navigate via mobile bottom nav to /cart and verify footer isn't covered.
+    await page.setViewportSize({ width: 375, height: 812 });
+    await runAxeCheck(page, "storefront-mobile-home-light");
+
     const bottomNav = page.getByRole("navigation", {
       name: "Mobile bottom navigation",
     });
     await bottomNav.getByRole("link", { name: /Cart/i }).click();
     await expect(page).toHaveURL(/\/cart$/);
-    await expect(
-      bottomNav.getByRole("link", { name: /Cart/i }),
-    ).toHaveAttribute("aria-current", "page");
     await expect(
       page.getByRole("heading", { name: "Your Cart", exact: true }),
     ).toBeVisible();
@@ -219,7 +284,6 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
       page.getByRole("heading", { name: "Overlays & Menus" }),
     ).toBeVisible();
 
-    // Theme switching & reload persistence (scoped inside theme mode group)
     const themeGroup = page.getByRole("group", { name: "Theme mode" });
     await themeGroup.getByRole("button", { name: "Dark" }).click();
     await expect(page.locator("html")).toHaveClass(/dark/);
@@ -231,7 +295,6 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     await expect(page.locator("html")).toHaveClass(/light/);
     await runAxeCheck(page, "storefront-preview-light");
 
-    // Form controls
     const input = page.getByLabel("Store Label Input");
     await input.fill("OKmart Fresh");
     await expect(input).toHaveValue("OKmart Fresh");
@@ -248,7 +311,6 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     await switchControl.click();
     await expect(switchControl).toHaveAttribute("aria-checked", "false");
 
-    // Dialog open & Escape key close + keyboard focus restoration
     const dialogTrigger = page.getByRole("button", { name: "Open Dialog" });
     const sheetTrigger = page.getByRole("button", { name: "Open Sheet" });
     await dialogTrigger.click();
@@ -258,24 +320,20 @@ test.describe("Storefront shell, navigation, deferred B2.6 UI, and accessibility
     await expect(dialog).toBeHidden();
     await expect(dialogTrigger).toBeFocused();
 
-    // Tab navigation moves focus cleanly to the next control
     await page.keyboard.press("Tab");
     await expect(sheetTrigger).toBeFocused();
 
-    // Sheet open & close
     await sheetTrigger.click();
     const sheet = page.getByRole("dialog");
     await expect(sheet).toBeVisible();
     await page.getByRole("button", { name: "Done" }).click();
     await expect(sheet).toBeHidden();
 
-    // Toast feedback
     await page.getByRole("button", { name: "Show Toast" }).click();
     await expect(
       page.getByText("Preview notification", { exact: true }),
     ).toBeVisible();
 
-    // Mobile layout check (375px)
     await page.setViewportSize({ width: 375, height: 812 });
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

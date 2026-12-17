@@ -75,6 +75,37 @@ export interface StorefrontDictionary {
     noticePrefix: string;
     backHome: string;
   };
+  home: {
+    demoBadge: string;
+    demoNotice: string;
+    unconfiguredTitle: string;
+    unconfiguredDescription: string;
+    viewAll: string;
+    prevSlide: string;
+    nextSlide: string;
+    pauseCarousel: string;
+    playCarousel: string;
+    slideIndicatorPrefix: string;
+    scrollPrev: string;
+    scrollNext: string;
+    emptyCollection: string;
+    brandDisclaimer: string;
+  };
+  product: {
+    add: string;
+    outOfStock: string;
+    lowStock: string;
+    offSuffix: string;
+    optionsLabel: string;
+    wishlistAdd: string;
+    wishlistRemove: string;
+    decreaseQty: string;
+    increaseQty: string;
+  };
+  cartAdditions: {
+    demoNotice: string;
+    clearDemoCart: string;
+  };
 }
 
 const EN_DICTIONARY: StorefrontDictionary = {
@@ -159,6 +190,41 @@ const EN_DICTIONARY: StorefrontDictionary = {
       "This route is part of the B3.1 navigation foundation and is not backed by live catalog or backend services yet.",
     backHome: "Back to Storefront Home",
   },
+  home: {
+    demoBadge: "Demonstration Catalog",
+    demoNotice:
+      "Sample prices, stock states, and local cart selections are demonstration fixtures only — no inventory is reserved and checkout is inactive.",
+    unconfiguredTitle: "Storefront Ready for Merchant Configuration",
+    unconfiguredDescription:
+      "No active database catalog is connected in this environment yet.",
+    viewAll: "View all",
+    prevSlide: "Previous banner",
+    nextSlide: "Next banner",
+    pauseCarousel: "Pause banner autoplay",
+    playCarousel: "Play banner autoplay",
+    slideIndicatorPrefix: "Go to banner",
+    scrollPrev: "Scroll items left",
+    scrollNext: "Scroll items right",
+    emptyCollection: "No products are currently available in this collection.",
+    brandDisclaimer:
+      "Brand tiles are demonstration navigation links only and do not imply commercial partnerships.",
+  },
+  product: {
+    add: "ADD",
+    outOfStock: "Out of stock",
+    lowStock: "Low stock",
+    offSuffix: "OFF",
+    optionsLabel: "options",
+    wishlistAdd: "Save to local wishlist",
+    wishlistRemove: "Remove from local wishlist",
+    decreaseQty: "Decrease quantity",
+    increaseQty: "Increase quantity",
+  },
+  cartAdditions: {
+    demoNotice:
+      "Temporary local selection only — does not reserve stock or calculate checkout totals.",
+    clearDemoCart: "Clear demo cart",
+  },
 };
 
 const HI_DICTIONARY: StorefrontDictionary = {
@@ -241,6 +307,40 @@ const HI_DICTIONARY: StorefrontDictionary = {
     noticePrefix:
       "यह रूट B3.1 नेविगेशन आधार का हिस्सा है और अभी लाइव कैटलॉग या बैकएंड से जुड़ा नहीं है।",
     backHome: "स्टोरफ्रंट होम पर लौटें",
+  },
+  home: {
+    demoBadge: "प्रदर्शन कैटलॉग",
+    demoNotice:
+      "नमूना मूल्य, स्टॉक और स्थानीय कार्ट चयन केवल प्रदर्शन के लिए हैं — कोई इन्वेंटरी आरक्षित नहीं होती और चेकआउट अभी निष्क्रिय है।",
+    unconfiguredTitle: "मर्चेंट कॉन्फ़िगरेशन के लिए स्टोरफ्रंट तैयार",
+    unconfiguredDescription: "इस वातावरण में अभी कोई लाइव डेटाबेस कैटलॉग जुड़ा नहीं है।",
+    viewAll: "सभी देखें",
+    prevSlide: "पिछला बैनर",
+    nextSlide: "अगला बैनर",
+    pauseCarousel: "ऑटोप्ले रोकें",
+    playCarousel: "ऑटोप्ले चलाएँ",
+    slideIndicatorPrefix: "बैनर पर जाएँ",
+    scrollPrev: "बाएँ स्क्रॉल करें",
+    scrollNext: "दाएँ स्क्रॉल करें",
+    emptyCollection: "इस संग्रह में अभी कोई उत्पाद उपलब्ध नहीं है।",
+    brandDisclaimer:
+      "ब्रांड टाइल केवल प्रदर्शन नेविगेशन के लिए हैं और व्यावसायिक साझेदारी का संकेत नहीं देतीं।",
+  },
+  product: {
+    add: "जोड़ें",
+    outOfStock: "स्टॉक समाप्त",
+    lowStock: "कम स्टॉक",
+    offSuffix: "छूट",
+    optionsLabel: "विकल्प",
+    wishlistAdd: "स्थानीय विशलिस्ट में जोड़ें",
+    wishlistRemove: "स्थानीय विशलिस्ट से हटाएँ",
+    decreaseQty: "मात्रा घटाएँ",
+    increaseQty: "मात्रा बढ़ाएँ",
+  },
+  cartAdditions: {
+    demoNotice:
+      "केवल अस्थायी स्थानीय चयन — स्टॉक आरक्षित नहीं होता और चेकआउट कुल राशि अभी सक्रिय नहीं है।",
+    clearDemoCart: "डेमो कार्ट साफ़ करें",
   },
 };
 

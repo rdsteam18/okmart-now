@@ -1,22 +1,98 @@
 "use client";
 
 import { create } from "zustand";
+import type { LocalizedText } from "../catalog/types";
 import type { StorefrontLocale } from "../i18n/dictionary";
 
 export interface SelectedLocation {
   pincode: string;
   label: string;
   source: "pincode" | "preset" | "browser";
-  /** Always false in B3.1 until backend serviceability validation exists. */
+  /** Always false until backend serviceability validation exists. */
   verified: false;
+}
+
+export interface DemoCartItem {
+  key: string;
+  productId: string;
+  variantId: string;
+  slug: string;
+  name: LocalizedText;
+  unitText: string;
+  sellingPricePaise: number;
+  imageSrc: string;
+  quantity: number;
+}
+
+export interface AddDemoCartInput {
+  productId: string;
+  variantId: string;
+  slug: string;
+  name: LocalizedText;
+  unitText: string;
+  sellingPricePaise: number;
+  imageSrc: string;
 }
 
 const LOCATION_STORAGE_KEY = "okmart-storefront-location";
 const LANGUAGE_STORAGE_KEY = "okmart-storefront-lang";
+const DEMO_CART_STORAGE_KEY = "okmart-storefront-demo-cart";
+const DEMO_WISHLIST_STORAGE_KEY = "okmart-storefront-demo-wishlist";
 const PINCODE_RE = /^[1-9][0-9]{5}$/;
 
 export function isValidIndianPincode(value: string): boolean {
   return PINCODE_RE.test(value.trim());
+}
+
+export function buildCartItemKey(productId: string, variantId: string): string {
+  return `${productId}:${variantId}`;
+}
+
+export function computeCartCount(items: Record<string, DemoCartItem>): number {
+  return Object.values(items).reduce((sum, item) => sum + item.quantity, 0);
+}
+
+/**
+ * Pure cart transition helpers (exported for unit tests and shared by Zustand).
+ */
+export function applyAddDemoCartItem(
+  items: Record<string, DemoCartItem>,
+  input: AddDemoCartInput,
+): Record<string, DemoCartItem> {
+  const key = buildCartItemKey(input.productId, input.variantId);
+  const existing = items[key];
+  const nextQty = existing ? Math.min(20, existing.quantity + 1) : 1;
+  return {
+    ...items,
+    [key]: {
+      key,
+      productId: input.productId,
+      variantId: input.variantId,
+      slug: input.slug,
+      name: input.name,
+      unitText: input.unitText,
+      sellingPricePaise: input.sellingPricePaise,
+      imageSrc: input.imageSrc,
+      quantity: nextQty,
+    },
+  };
+}
+
+export function applyDecrementDemoCartItem(
+  items: Record<string, DemoCartItem>,
+  key: string,
+): Record<string, DemoCartItem> {
+  const existing = items[key];
+  if (!existing) return items;
+  if (existing.quantity <= 1) {
+    const rest = { ...items };
+    delete rest[key];
+    return rest;
+  }
+  return {
+    ...items,
+    [key]: { ...existing, quantity: existing.quantity - 1 },
+  };
 }
 
 function readStoredLocation(): SelectedLocation | null {
@@ -48,16 +124,13 @@ function readStoredLocation(): SelectedLocation | null {
   return null;
 }
 
-function writeStoredLocation(location: SelectedLocation | null): void {
+function writeStorageJson(key: string, value: unknown): void {
   if (typeof window === "undefined") return;
   try {
-    if (location) {
-      window.localStorage.setItem(
-        LOCATION_STORAGE_KEY,
-        JSON.stringify(location),
-      );
+    if (value === null) {
+      window.localStorage.removeItem(key);
     } else {
-      window.localStorage.removeItem(LOCATION_STORAGE_KEY);
+      window.localStorage.setItem(key, JSON.stringify(value));
     }
   } catch {
     // Ignore storage write errors.
@@ -74,18 +147,65 @@ function readStoredLanguage(): StorefrontLocale {
   }
 }
 
+function readStoredDemoCart(): Record<string, DemoCartItem> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(DEMO_CART_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, DemoCartItem>;
+    if (!parsed || typeof parsed !== "object") return {};
+    const valid: Record<string, DemoCartItem> = {};
+    for (const [k, item] of Object.entries(parsed)) {
+      if (
+        item &&
+        typeof item.productId === "string" &&
+        typeof item.variantId === "string" &&
+        typeof item.quantity === "number" &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0 &&
+        item.quantity <= 20
+      ) {
+        valid[k] = item;
+      }
+    }
+    return valid;
+  } catch {
+    return {};
+  }
+}
+
+function readStoredWishlist(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(DEMO_WISHLIST_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 interface StorefrontState {
   hydrated: boolean;
   language: StorefrontLocale;
   location: SelectedLocation | null;
   isCartDrawerOpen: boolean;
+  cartItems: Record<string, DemoCartItem>;
   cartItemCount: number;
+  wishlistIds: string[];
   dismissedAnnouncementId: string | null;
   hydrateFromStorage: () => void;
   setLanguage: (language: StorefrontLocale) => void;
   setLocation: (location: SelectedLocation | null) => void;
   setCartDrawerOpen: (open: boolean) => void;
-  setCartItemCount: (count: number) => void;
+  addDemoCartItem: (input: AddDemoCartInput) => void;
+  incrementCartItem: (key: string) => void;
+  decrementCartItem: (key: string) => void;
+  clearDemoCart: () => void;
+  toggleWishlistItem: (productId: string) => void;
   dismissAnnouncement: (id: string) => void;
 }
 
@@ -94,14 +214,20 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   language: "en",
   location: null,
   isCartDrawerOpen: false,
+  cartItems: {},
   cartItemCount: 0,
+  wishlistIds: [],
   dismissedAnnouncementId: null,
 
   hydrateFromStorage: () => {
+    const cartItems = readStoredDemoCart();
     set({
       hydrated: true,
       language: readStoredLanguage(),
       location: readStoredLocation(),
+      cartItems,
+      cartItemCount: computeCartCount(cartItems),
+      wishlistIds: readStoredWishlist(),
     });
   },
 
@@ -117,14 +243,61 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   },
 
   setLocation: (location) => {
-    writeStoredLocation(location);
+    writeStorageJson(LOCATION_STORAGE_KEY, location);
     set({ location });
   },
 
   setCartDrawerOpen: (isCartDrawerOpen) => set({ isCartDrawerOpen }),
 
-  setCartItemCount: (count) =>
-    set({ cartItemCount: Math.max(0, Math.floor(count)) }),
+  addDemoCartItem: (input) =>
+    set((state) => {
+      const nextItems = applyAddDemoCartItem(state.cartItems, input);
+      writeStorageJson(DEMO_CART_STORAGE_KEY, nextItems);
+      return {
+        cartItems: nextItems,
+        cartItemCount: computeCartCount(nextItems),
+      };
+    }),
+
+  incrementCartItem: (key) =>
+    set((state) => {
+      const existing = state.cartItems[key];
+      if (!existing) return state;
+      const nextItems = {
+        ...state.cartItems,
+        [key]: { ...existing, quantity: Math.min(20, existing.quantity + 1) },
+      };
+      writeStorageJson(DEMO_CART_STORAGE_KEY, nextItems);
+      return {
+        cartItems: nextItems,
+        cartItemCount: computeCartCount(nextItems),
+      };
+    }),
+
+  decrementCartItem: (key) =>
+    set((state) => {
+      const nextItems = applyDecrementDemoCartItem(state.cartItems, key);
+      writeStorageJson(DEMO_CART_STORAGE_KEY, nextItems);
+      return {
+        cartItems: nextItems,
+        cartItemCount: computeCartCount(nextItems),
+      };
+    }),
+
+  clearDemoCart: () => {
+    writeStorageJson(DEMO_CART_STORAGE_KEY, null);
+    set({ cartItems: {}, cartItemCount: 0 });
+  },
+
+  toggleWishlistItem: (productId) =>
+    set((state) => {
+      const exists = state.wishlistIds.includes(productId);
+      const next = exists
+        ? state.wishlistIds.filter((id) => id !== productId)
+        : [...state.wishlistIds, productId];
+      writeStorageJson(DEMO_WISHLIST_STORAGE_KEY, next);
+      return { wishlistIds: next };
+    }),
 
   dismissAnnouncement: (dismissedAnnouncementId) =>
     set({ dismissedAnnouncementId }),

@@ -22,7 +22,7 @@
 | Step      | Scope                                                                           |
 | --------- | ------------------------------------------------------------------------------- |
 | **B3.1**  | Storefront application shell and responsive navigation _(Implemented & Tested)_ |
-| **B3.2**  | Dynamic homepage and merchandising sections                                     |
+| **B3.2**  | Dynamic homepage and merchandising sections _(Implemented & Tested)_            |
 | **B3.3**  | Categories, brands, search and product listing                                  |
 | **B3.4**  | Product details, variants and quick view                                        |
 | **B3.5**  | Cart and checkout interface                                                     |

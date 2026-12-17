@@ -58,11 +58,11 @@ export function SearchBar({
   };
 
   return (
-    <div className={cn("w-full", className)}>
+    <div className={cn("min-w-0 w-full", className)}>
       <form
         role="search"
         onSubmit={handleSubmit}
-        className="relative flex w-full items-center"
+        className="relative flex min-w-0 w-full items-center"
       >
         <label htmlFor={inputId} className="sr-only">
           {dict.search.label}
@@ -79,7 +79,7 @@ export function SearchBar({
           onChange={handleChange}
           placeholder={dict.search.placeholder}
           aria-invalid={emptyNotice ? true : undefined}
-          className="pl-10 pr-24 [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 pl-10 pr-24 [&::-webkit-search-cancel-button]:hidden"
         />
         {query.length > 0 ? (
           <button

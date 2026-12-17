@@ -30,7 +30,7 @@ tests/                 # Vitest unit tests & Playwright + axe-core E2E tests
 | **Quality & CI**        | ESLint `9.39.5`, Prettier `3.10.3`, Vitest `5.1.2`, Playwright `1.66.0`, `@axe-core/playwright` `4.14.1`, GitHub Actions | **Installed & Active** |
 | **Database & ORM**      | Neon PostgreSQL, Drizzle ORM, Drizzle Kit, PostgreSQL FTS & `pg_trgm`                                                    | **Planned (B3+)**      |
 | **Authentication**      | Better Auth (Google, mobile OTP, email, password, Admin MFA)                                                             | **Planned (B3+)**      |
-| **State & Data**        | Zustand, TanStack Query _(added when justified by implementation)_                                                       | **Planned (B4+)**      |
+| **State & Data**        | Zustand `5.1.0` _(installed in `@okmart/storefront`)_, TanStack Query _(planned B4+)_                                    | **Partial (B3+)**      |
 | **Media & Payments**    | Cloudinary uploads + validated external image URLs, Razorpay                                                             | **Planned (B4+)**      |
 | **Jobs, API & Hosting** | Versioned REST APIs, PostgreSQL-backed background jobs, Vercel, Customer & Admin PWAs                                    | **Planned (B3–B5)**    |
 
@@ -41,3 +41,4 @@ tests/                 # Vitest unit tests & Playwright + axe-core E2E tests
 3. **Configuration vs Merchant Settings:** Infrastructure URLs and secrets live in environment variables (`@okmart/config`); store branding, themes, hours, delivery zones, payment availability, GST preferences, feature flags, inventory mode, homepage content, and merchant integration settings belong in validated database records.
 4. **Inventory Mode Boundary:** Supports independent online inventory (V1) and external POS-connected authoritative inventory (V2), without implementing any counter POS billing features.
 5. **PWA Caching Boundary:** Offline browsing and cart persistence are permitted; offline checkout, payment processing, and caching of sensitive admin, authentication, or payment data are prohibited.
+6. **Temporary Storefront Adapter Boundary (`B3.1`–`B3.2`):** `apps/storefront` renders a validated 10-type dynamic homepage (`validateHomepageConfig`, `HomepageRenderer`) from `getStorefrontHomepageData()` using `39` local PNG assets (`public/images/demo/`) and `50` typed demonstration grocery products. In `NODE_ENV === "production"` without a backend catalog, demo fixtures stay disabled unless `OKMART_ALLOW_DEMO_CATALOG="true"` is explicitly set, and unconfigured/demo builds emit `noindex, nofollow` metadata.

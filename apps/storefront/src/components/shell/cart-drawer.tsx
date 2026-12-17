@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   Button,
-  EmptyState,
   Sheet,
   SheetClose,
   SheetContent,
@@ -11,31 +10,29 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-  ShoppingCart,
 } from "@okmart/ui";
 import { getStorefrontDictionary } from "@/lib/i18n/dictionary";
 import { useStorefrontStore } from "@/lib/state/storefront-store";
+import { CartContents } from "./cart-contents";
 
 export function CartDrawer() {
+  const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const open = useStorefrontStore((s) => s.isCartDrawerOpen);
   const setOpen = useStorefrontStore((s) => s.setCartDrawerOpen);
-  const dict = getStorefrontDictionary(language);
+  const dict = getStorefrontDictionary(hydrated ? language : "en");
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetContent side="right">
+      <SheetContent side="right" className="overflow-y-auto">
         <SheetHeader>
           <SheetTitle>{dict.cart.drawerTitle}</SheetTitle>
           <SheetDescription>{dict.cart.drawerDescription}</SheetDescription>
         </SheetHeader>
 
         <div className="my-4 flex-1">
-          <EmptyState
-            icon={<ShoppingCart className="h-5 w-5" aria-hidden="true" />}
-            title={dict.cart.emptyTitle}
-            description={dict.cart.emptyDescription}
-            action={
+          <CartContents
+            emptyAction={
               <SheetClose asChild>
                 <Button variant="primary">{dict.cart.continueShopping}</Button>
               </SheetClose>

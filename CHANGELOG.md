@@ -2,7 +2,14 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.1
+## [Unreleased] — Phase B3.2
+
+- Implemented configuration-driven Storefront homepage architecture (`HomepageRenderer`, `validateHomepageConfig`, `validateHomepageSections`) supporting `10` section types (`hero_carousel`, `promo_banner`, `category_grid`, `daily_deals`, `product_collection`, `best_sellers`, `buy_again`, `brand_collection`, `recommendations`, `merchant_benefits`).
+- Built reusable storefront components (`HeroCarousel`, `CategoryGrid`, `CategoryCard`, `ProductCard`, `ProductCollectionSection`, `ProductCollectionSkeleton`, `BrandCollection`, `MerchantBenefitsSection`, `PromoBannerSection`, `CartContents`).
+- Added typed catalog/homepage models (`Product`, `ProductVariant`, `ProductPricing` in integer paise, `Category`, `Brand`, `MerchandisingCollection`), temporary adapter (`getStorefrontHomepageData`, `isDemoCatalogAllowed`), `50` demonstration grocery products, and `39` local PNG demo assets under `apps/storefront/public/images/demo/`.
+- Extended `@okmart/ui` icon exports (`Heart`, `Minus`, `Plus`, `Pause`, `Play`, `RotateCcw`, `ShieldCheck`, `Sparkles`, `Trash2`), enabled Next.js `avif`/`webp` image formats, and added local-only cart item steppers/reset and wishlist toggle actions in Zustand without inventory reservation or checkout.
+
+## Phase B3.1 — Storefront Shell & Navigation (`91c1966`)
 
 - Implemented permanent responsive Storefront shell (`StorefrontShell`, `AnnouncementBar`, `DesktopHeader`, `MobileHeader`, `MobileBottomNav`, `SearchBar`, `LocationSelector`, `CartDrawer`, `LanguageToggle`, `SiteFooter`, `PlaceholderPage`).
 - Added temporary configuration adapter (`getStorefrontShellConfig`), English/Hindi dictionary (`en`/`hi`), and Zustand client state (`zustand@5.1.0`) in `apps/storefront`.

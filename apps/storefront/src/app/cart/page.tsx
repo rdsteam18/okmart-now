@@ -8,9 +8,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  EmptyState,
-  ShoppingCart,
 } from "@okmart/ui";
+import { CartContents } from "@/components/shell/cart-contents";
 
 export const metadata: Metadata = {
   title: "Cart — OKmart Now",
@@ -33,11 +32,8 @@ export default function CartPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <EmptyState
-            icon={<ShoppingCart className="h-5 w-5" aria-hidden="true" />}
-            title="Your cart is empty"
-            description="Browse categories or return home. No placeholder items or totals are generated."
-            action={
+          <CartContents
+            emptyAction={
               <Button asChild variant="primary">
                 <Link href="/">Continue shopping</Link>
               </Button>

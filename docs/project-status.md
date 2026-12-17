@@ -1,8 +1,8 @@
 # OKmart Now — Project Status
 
-Last updated for **Phase B3.1**.
+Last updated for **Phase B3.2**.
 
-> **Important Distinction:** Current completed work covers the **monorepo, Next.js application foundations, shared UI design system, environment boundaries, quality tooling, and CI pipelines**. Business features (database, authentication, catalog, checkout, payments, and admin workflows) are **not implemented yet** and belong to Phases B3–B5.
+> **Important Distinction:** Current completed work covers the **monorepo, Next.js application foundations, shared UI design system, environment boundaries, quality tooling, CI pipelines, responsive Storefront shell (`B3.1`), and configuration-driven dynamic Storefront homepage (`B3.2`)** using local demonstration fixtures. Production database, authentication, catalog APIs, checkout, payments, and admin workflows are **not implemented yet** and belong to Phases B3.3–B5.
 
 ## 1. Phase Status Summary
 
@@ -18,23 +18,24 @@ Last updated for **Phase B3.1**.
 | **B2.8**  | ESLint, Prettier, Vitest, Playwright + `axe-core`, GitHub Actions CI            | **Implemented & Tested**                                      | `4633962`, `9327376` |
 | **B2.9**  | Development Baseline v3.0 docs, root policies & AI agent rules                  | **Implemented**                                               | `534d6d4`            |
 | **B2.10** | Final development setup verification & Phase B3 readiness sign-off              | **Implemented**                                               | `8d66e8a`            |
-| **B3.1**  | Storefront application shell & responsive navigation                            | **Implemented & Tested**                                      | Pending approval     |
-| **B3.2+** | Remaining Storefront & Admin frontend phases (`B3.2`–`B3.11`)                   | **Planned**                                                   | —                    |
+| **B3.1**  | Storefront application shell & responsive navigation                            | **Implemented & Tested**                                      | `91c1966`            |
+| **B3.2**  | Dynamic Storefront homepage, merchandising sections & local demo catalog        | **Implemented & Tested**                                      | Pending approval     |
+| **B3.3+** | Remaining Storefront & Admin frontend phases (`B3.3`–`B3.11`)                   | **Planned**                                                   | —                    |
 | **B4**    | Core backend (`@okmart/db`, `@okmart/security`), V1 APIs & commerce integration | **Planned**                                                   | —                    |
 | **B5**    | Hardening, strict CSP (`ThemeScript`), PWAs, onboarding & release               | **Planned**                                                   | —                    |
 
-## 2. Recorded Verification Evidence (B2.8 & B3.1)
+## 2. Recorded Verification Evidence (B2.8 – B3.2)
 
-- **Unit tests (`pnpm test`):** `19` passed across `4` test files (`theme-config.test.ts`, `env-config.test.ts`, `utils.test.ts`, `storefront-shell.test.ts`).
+- **Quality gate (`pnpm check` in B3.2):** Formatting check (`prettier --check .`), `4/4` workspace `lint` tasks, `4/4` workspace `typecheck` tasks, and `25` unit tests across `5` Vitest files (`theme-config.test.ts`, `env-config.test.ts`, `utils.test.ts`, `storefront-shell.test.ts`, `homepage-catalog.test.ts`) passed.
 - **Coverage (`pnpm test:coverage` in B2.8):** `99.24%` line coverage (`99.3%` statements, `97.08%` branches, `100%` functions) across the selected B2.8 pure theme, config, and utility modules — **not** full-project coverage of unimplemented packages or React components.
-- **Browser & accessibility tests (B3.1 targeted run):** `6` Playwright Chromium tests (`storefront.spec.ts` & `production-guard.spec.ts`) passed (`55.9s`), covering desktop/mobile header, active navigation, search routing & empty handling, unverified location selector, empty cart drawer, `EN`/`HI` dictionary toggle, `320px`–`390px` mobile overflow & `>=44px` bottom nav targets, `axe-core` WCAG 2A/2AA scans (light/dark), and production `/dev-preview` `404` protection — **not** a substitute for full manual WCAG 2.2 AA certification.
-- **Production builds:** `pnpm build:storefront` passed (`18` routes) in B3.1; `pnpm build:admin` passed in B2.8 (`apps/admin` unchanged except `<main>` wrapper on `/dev-preview`).
-- **Dependency audit (B2.8):** `pnpm audit` reported `0` known vulnerabilities prior to adding `zustand@5.1.0` in B3.1.
+- **Browser & accessibility tests (B3.2 targeted run):** `7` Playwright Chromium tests (`tests/e2e/storefront.spec.ts` & `tests/e2e/production-guard.spec.ts`) passed (`1.9m`), verifying homepage sections and order, hidden `buy_again` without purchase history, light/dark/system themes, hero carousel controls, `ADD` / `- qty +` local demo cart sync, `Clear demo cart`, disabled out-of-stock cards, `EN`/`HI` toggle, desktop shell navigation, `320px`–`1440px` zero horizontal overflow, `>=44px` mobile bottom nav targets, `/dev-preview` interactions, `axe-core` WCAG 2A/2AA scans (light/dark), and production `/dev-preview` `404` protection — **not** a substitute for full manual WCAG 2.2 AA certification.
+- **Production builds:** `pnpm build:storefront` passed (`18` routes) in B3.2 (with demo catalog gated off in production builds unless `OKMART_ALLOW_DEMO_CATALOG="true"` and `noindex, nofollow` metadata set while unconfigured); `pnpm build:admin` passed in B2.8 (`apps/admin` unchanged except `<main>` wrapper on `/dev-preview`).
+- **Dependency audit (B2.8):** `pnpm audit` reported `0` known vulnerabilities prior to adding `zustand@5.1.0` in B3.1; no new packages were added in B3.2.
 
 ## 3. Remote CI Status
 
-- Initial B2.8 push (`4633962`, workflow run `50038487181`), follow-up E2E cleanup fix (`9327376`, workflow run `50039498592`), and B2.9 documentation push (`534d6d4`, workflow run `50040617887`) all passed Steps 1–12 on `ubuntu-latest` (`format:check`, `lint`, `typecheck`, `test:coverage`, `build:storefront`, `build:admin`, `playwright install --with-deps chromium`), while Step 13 (`Run Playwright E2E and axe-core accessibility tests`) failed remotely.
-- Raw GitHub Actions job logs and `playwright-failure-artifacts` return HTTP `403` without authenticated repository admin rights, so the remote Step 13 failure remains **unresolved** pending owner log inspection in GitHub Actions (`https://github.com/rdsteam18/okmart-now/actions/runs/50040617887`). Local Windows `pnpm test:e2e` (including `CI=true`) passed `6/6`.
+- Initial B2.8 push (`4633962`, workflow run `50038487181`), follow-up E2E cleanup fix (`9327376`, workflow run `50039498592`), B2.9 push (`534d6d4`, workflow run `50040617887`), B2.10 push (`8d66e8a`, workflow run `50041777604`), and B3.1 push (`91c1966`, workflow run `50052231827`) completed with `failure` in GitHub Actions.
+- Raw GitHub Actions job logs and `playwright-failure-artifacts` return HTTP `403` without authenticated repository admin rights, so the remote CI failure remains **unresolved** pending owner log inspection in GitHub Actions (`https://github.com/rdsteam18/okmart-now/actions/runs/50052231827`). Local Windows targeted Playwright + `axe-core` checks (`7/7` in B3.2) passed.
 
 ## 4. Deferred / Open Items
 
