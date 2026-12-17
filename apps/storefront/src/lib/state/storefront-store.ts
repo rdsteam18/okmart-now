@@ -2,6 +2,15 @@
 
 import { create } from "zustand";
 import type { LocalizedText, Product } from "../catalog/types";
+import type {
+  CheckoutAddress,
+  DemoCheckoutOutcome,
+  FulfillmentMethod,
+  PaymentMethodId,
+  RazorpaySimulationState,
+  SubstitutionPreference,
+  UpiVerificationState,
+} from "../checkout/types";
 import type { StorefrontLocale } from "../i18n/dictionary";
 
 export interface SelectedLocation {
@@ -269,6 +278,23 @@ interface StorefrontState {
   recentlyViewedIds: string[];
   quickViewProduct: Product | null;
   dismissedAnnouncementId: string | null;
+  // B3.5 cart & strictly in-memory checkout session state (never PII persisted to localStorage)
+  appliedCoupons: string[];
+  itemSubstitutions: Record<string, SubstitutionPreference>;
+  outOfStockAcknowledged: boolean;
+  isDemoAuthenticated: boolean;
+  savedDemoAddresses: CheckoutAddress[];
+  checkoutAddress: CheckoutAddress | null;
+  fulfillmentMethod: FulfillmentMethod;
+  selectedSlotId?: string;
+  deliveryInstructions: string;
+  contactlessDelivery: boolean;
+  selectedPaymentMethod?: PaymentMethodId;
+  codHighValueConfirmed: boolean;
+  utrReference: string;
+  upiVerificationState: UpiVerificationState;
+  razorpaySimState: RazorpaySimulationState;
+  demoCheckoutOutcome: DemoCheckoutOutcome | null;
   hydrateFromStorage: () => void;
   setLanguage: (language: StorefrontLocale) => void;
   setLocation: (location: SelectedLocation | null) => void;
@@ -278,8 +304,32 @@ interface StorefrontState {
   addDemoCartItem: (input: AddDemoCartInput) => void;
   incrementCartItem: (key: string) => void;
   decrementCartItem: (key: string) => void;
+  updateCartItemWeight: (
+    key: string,
+    requestedGrams: number,
+    unitText: string,
+    estimatedUnitPricePaise: number,
+  ) => void;
   removeCartItem: (key: string) => void;
   clearDemoCart: () => void;
+  applyCoupon: (code: string) => void;
+  removeCoupon: (code: string) => void;
+  setItemSubstitution: (key: string, pref: SubstitutionPreference) => void;
+  setOutOfStockAcknowledged: (ack: boolean) => void;
+  setDemoAuthenticated: (active: boolean) => void;
+  saveDemoAddress: (addr: CheckoutAddress) => void;
+  selectCheckoutAddress: (addr: CheckoutAddress | null) => void;
+  setFulfillmentMethod: (method: FulfillmentMethod) => void;
+  setSelectedSlotId: (slotId?: string) => void;
+  setDeliveryInstructions: (note: string) => void;
+  setContactlessDelivery: (contactless: boolean) => void;
+  setSelectedPaymentMethod: (method?: PaymentMethodId) => void;
+  setCodHighValueConfirmed: (confirmed: boolean) => void;
+  setUtrReference: (utr: string) => void;
+  setUpiVerificationState: (state: UpiVerificationState) => void;
+  setRazorpaySimState: (state: RazorpaySimulationState) => void;
+  setDemoCheckoutOutcome: (outcome: DemoCheckoutOutcome | null) => void;
+  resetCheckoutSession: () => void;
   toggleWishlistItem: (productId: string) => void;
   addRecentSearch: (query: string) => void;
   clearRecentSearches: () => void;
@@ -300,6 +350,22 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   recentlyViewedIds: [],
   quickViewProduct: null,
   dismissedAnnouncementId: null,
+  appliedCoupons: [],
+  itemSubstitutions: {},
+  outOfStockAcknowledged: false,
+  isDemoAuthenticated: false,
+  savedDemoAddresses: [],
+  checkoutAddress: null,
+  fulfillmentMethod: "instant",
+  selectedSlotId: undefined,
+  deliveryInstructions: "",
+  contactlessDelivery: false,
+  selectedPaymentMethod: undefined,
+  codHighValueConfirmed: false,
+  utrReference: "",
+  upiVerificationState: "idle",
+  razorpaySimState: "idle",
+  demoCheckoutOutcome: null,
 
   hydrateFromStorage: () => {
     const cartItems = readStoredDemoCart();
@@ -377,6 +443,29 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
       };
     }),
 
+  updateCartItemWeight: (
+    key,
+    requestedGrams,
+    unitText,
+    estimatedUnitPricePaise,
+  ) =>
+    set((state) => {
+      const existing = state.cartItems[key];
+      if (!existing) return state;
+      const nextItems = {
+        ...state.cartItems,
+        [key]: {
+          ...existing,
+          requestedGrams,
+          unitText,
+          sellingPricePaise: estimatedUnitPricePaise,
+          estimatedTotalPaise: estimatedUnitPricePaise,
+        },
+      };
+      writeStorageJson(DEMO_CART_STORAGE_KEY, nextItems);
+      return { cartItems: nextItems };
+    }),
+
   removeCartItem: (key) =>
     set((state) => {
       if (!state.cartItems[key]) return state;
@@ -386,13 +475,94 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
       return {
         cartItems: rest,
         cartItemCount: computeCartCount(rest),
+        outOfStockAcknowledged: false,
       };
     }),
 
   clearDemoCart: () => {
     writeStorageJson(DEMO_CART_STORAGE_KEY, null);
-    set({ cartItems: {}, cartItemCount: 0 });
+    set({
+      cartItems: {},
+      cartItemCount: 0,
+      appliedCoupons: [],
+      itemSubstitutions: {},
+      outOfStockAcknowledged: false,
+    });
   },
+
+  applyCoupon: (code) =>
+    set((state) => {
+      const clean = code.trim().toUpperCase();
+      if (!clean || state.appliedCoupons.includes(clean)) return state;
+      return { appliedCoupons: [...state.appliedCoupons, clean] };
+    }),
+
+  removeCoupon: (code) =>
+    set((state) => ({
+      appliedCoupons: state.appliedCoupons.filter((c) => c !== code),
+    })),
+
+  setItemSubstitution: (key, pref) =>
+    set((state) => ({
+      itemSubstitutions: { ...state.itemSubstitutions, [key]: pref },
+    })),
+
+  setOutOfStockAcknowledged: (outOfStockAcknowledged) =>
+    set({ outOfStockAcknowledged }),
+
+  setDemoAuthenticated: (isDemoAuthenticated) => set({ isDemoAuthenticated }),
+
+  saveDemoAddress: (addr) =>
+    set((state) => {
+      const exists = state.savedDemoAddresses.some((a) => a.id === addr.id);
+      const nextList = exists
+        ? state.savedDemoAddresses.map((a) => (a.id === addr.id ? addr : a))
+        : [addr, ...state.savedDemoAddresses];
+      return {
+        savedDemoAddresses: nextList,
+        checkoutAddress: addr,
+      };
+    }),
+
+  selectCheckoutAddress: (checkoutAddress) => set({ checkoutAddress }),
+
+  setFulfillmentMethod: (fulfillmentMethod) => set({ fulfillmentMethod }),
+
+  setSelectedSlotId: (selectedSlotId) => set({ selectedSlotId }),
+
+  setDeliveryInstructions: (deliveryInstructions) =>
+    set({ deliveryInstructions: deliveryInstructions.slice(0, 240) }),
+
+  setContactlessDelivery: (contactlessDelivery) => set({ contactlessDelivery }),
+
+  setSelectedPaymentMethod: (selectedPaymentMethod) =>
+    set({ selectedPaymentMethod, codHighValueConfirmed: false }),
+
+  setCodHighValueConfirmed: (codHighValueConfirmed) =>
+    set({ codHighValueConfirmed }),
+
+  setUtrReference: (utrReference) =>
+    set({ utrReference: utrReference.slice(0, 24) }),
+
+  setUpiVerificationState: (upiVerificationState) =>
+    set({ upiVerificationState }),
+
+  setRazorpaySimState: (razorpaySimState) => set({ razorpaySimState }),
+
+  setDemoCheckoutOutcome: (demoCheckoutOutcome) => set({ demoCheckoutOutcome }),
+
+  resetCheckoutSession: () =>
+    set({
+      selectedSlotId: undefined,
+      deliveryInstructions: "",
+      contactlessDelivery: false,
+      selectedPaymentMethod: undefined,
+      codHighValueConfirmed: false,
+      utrReference: "",
+      upiVerificationState: "idle",
+      razorpaySimState: "idle",
+      demoCheckoutOutcome: null,
+    }),
 
   toggleWishlistItem: (productId) =>
     set((state) => {
@@ -418,10 +588,10 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
 
   recordRecentlyViewed: (productId) =>
     set((state) => {
-      const next = applyRecordRecentlyViewed(
-        state.recentlyViewedIds,
-        productId,
-      );
+      const base = state.hydrated
+        ? state.recentlyViewedIds
+        : readStoredRecentlyViewed();
+      const next = applyRecordRecentlyViewed(base, productId);
       writeStorageJson(RECENTLY_VIEWED_STORAGE_KEY, next);
       return { recentlyViewedIds: next };
     }),

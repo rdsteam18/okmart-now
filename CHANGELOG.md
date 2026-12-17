@@ -2,7 +2,13 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.4
+## [Unreleased] — Phase B3.5
+
+- Built full `/cart` page (`CartPageView`, `CartItemsList`, `BillSummaryCard`, `CouponPanel`, `FreeDeliveryProgress`, recommended additions), upgraded desktop `CartDrawer` to share cart pricing and free-delivery threshold progress, and added scroll-gated mobile `StickyCartBar` (`scrollY > 160` above `MobileBottomNav`).
+- Added integer-paise checkout domain modules (`apps/storefront/src/lib/checkout/types.ts`, `contracts.ts`, `coupons.ts`, `pricing.ts`, `serviceability.ts`), development fixtures (`demo-checkout.ts`), production-gated server adapter (`checkout-adapter.ts`), and 4 Vitest suites (`tests/unit/cart-checkout.test.ts`, bringing total unit tests to `40`).
+- Implemented desktop unified `/checkout` and mobile step-by-step `/checkout/address`, `/checkout/delivery`, `/checkout/payment`, `/checkout/upi` (12-digit UTR format validation with explicit pending backend confirmation), `/checkout/success`, and `/checkout/failed` with strict in-memory session/address/payment state (no client-side PII/token persistence), `noindex, nofollow`, and unverified simulation route guards.
+
+## Phase B3.4 — Product Details, Variants & Quick View (`6a9206d`)
 
 - Replaced `/product/[slug]` placeholder with dynamic server-rendered product details (`getProductDetailData`, `ProductDetailView`), canonical/Open Graph metadata foundation (`noindex, nofollow` while demo), HTTP `404` protection for unknown/disabled slugs, desktop 2-column layout, and mobile sticky purchase bar above `MobileBottomNav`.
 - Extended `Product`, `ProductVariant`, `ProductSaleType`, `WeightedProductConfig`, and `ProductDetailsInfo` types plus `format.ts` helpers (`resolveRequestedVariant`, `calculateSavingsPaise`, `calculateUnitPriceDisplay`, `validateWeightedGrams`, `calculateWeightedEstimatedPricePaise`, `buildProductGalleryImages`).

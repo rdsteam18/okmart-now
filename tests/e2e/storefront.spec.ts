@@ -257,7 +257,7 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
     await bottomNav.getByRole("link", { name: /Cart/i }).click();
     await expect(page).toHaveURL(/\/cart$/);
     await expect(
-      page.getByRole("heading", { name: "Your Cart", exact: true }),
+      page.getByRole("heading", { name: "Your Shopping Cart", exact: true }),
     ).toBeVisible();
     await runAxeCheck(page, "storefront-mobile-cart-light");
 
@@ -654,5 +654,142 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
       `${server.baseUrl}/product/does-not-exist-b34`,
     );
     expect(badProduct?.status()).toBe(404);
+  });
+
+  test("complete cart, coupons, desktop checkout, mobile step checkout, UPI UTR, and safe success/failed guards work", async ({
+    page,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+
+    // 1. Direct visit to /checkout/success without simulation shows No Verified Order Found
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${server.baseUrl}/checkout/success`);
+    await expect(
+      page.getByRole("heading", { name: "No Verified Order Found" }),
+    ).toBeVisible();
+
+    // Direct invalid step access without cart/auth redirects safely
+    await page.goto(`${server.baseUrl}/checkout/delivery`);
+    await expect(page.getByRole("link", { name: "Address" })).toBeVisible();
+
+    // 2. Add item from homepage, check desktop Cart Drawer free-delivery progress & navigate to /cart
+    await page.goto(`${server.baseUrl}/`);
+    await page
+      .getByRole("button", { name: /ADD Aged Long-Grain Basmati Rice/i })
+      .first()
+      .click();
+    await page
+      .getByRole("button", { name: /ADD Fresh Red Tomatoes/i })
+      .first()
+      .click();
+
+    await page.getByRole("button", { name: /Open cart drawer/i }).click();
+    const drawer = page.getByRole("dialog", { name: "Your Cart" });
+    await expect(drawer).toBeVisible();
+    await expect(drawer.getByRole("progressbar")).toBeVisible();
+    await drawer.getByRole("link", { name: "Open cart page" }).click();
+    await expect(page).toHaveURL(/\/cart$/);
+
+    // 3. Full /cart page: coupons (invalid/expired + valid FRESH10 + remove), quantity updates & axe
+    await expect(
+      page.getByRole("heading", { name: "Your Shopping Cart" }),
+    ).toBeVisible();
+
+    const couponInput = page.getByPlaceholder(/Enter demo code/i);
+    await couponInput.fill("EXPIRED20");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(page.getByText(/This demo coupon has expired/i)).toBeVisible();
+
+    await couponInput.fill("FRESH10");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(page.getByText(/FRESH10 \(−₹/i)).toBeVisible();
+
+    await runAxeCheck(page, "storefront-cart-light");
+
+    // 4. Desktop unified checkout flow
+    await page.getByRole("link", { name: "Proceed to checkout" }).click();
+    await expect(page).toHaveURL(/\/checkout$/);
+
+    // Enable dev shopper session simulation
+    await page
+      .getByRole("button", { name: "Enable demo shopper session" })
+      .click();
+
+    // Fill synthetic address & verify serviceability
+    await page
+      .getByRole("button", { name: "Fill synthetic demo address" })
+      .click();
+    await page.getByRole("button", { name: "Save & use address" }).click();
+    await expect(page.getByText(/Sample pincode zone matched/i)).toBeVisible();
+
+    // Select COD and simulate checkout completion
+    await page
+      .getByRole("button", { name: /Cash on Delivery \(COD\)/i })
+      .click();
+    await page
+      .getByRole("button", { name: "Simulate checkout review" })
+      .click();
+    await expect(page).toHaveURL(/\/checkout\/success$/);
+    await expect(
+      page.getByRole("heading", { name: "Checkout Simulation Completed" }),
+    ).toBeVisible();
+
+    // 5. Mobile step checkout (/checkout -> /checkout/address -> delivery -> payment -> /checkout/upi UTR)
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.getByRole("link", { name: "Return to cart" }).click();
+    await expect(page).toHaveURL(/\/cart$/);
+    const cartMobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(cartMobileOverflow).toBe(false);
+    await page.getByRole("link", { name: "Proceed to checkout" }).click();
+    await expect(page).toHaveURL(/\/checkout$/);
+    await page
+      .getByRole("link", { name: /Address/i })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/checkout\/address$/);
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    const addrOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(addrOverflow).toBe(false);
+
+    await page.getByRole("link", { name: /Continue to delivery/i }).click();
+    await expect(page).toHaveURL(/\/checkout\/delivery$/);
+    await page.getByRole("button", { name: /Scheduled delivery/i }).click();
+    await page.getByRole("button", { name: /Morning Slot/i }).click();
+    await page.getByRole("link", { name: /Continue to payment/i }).click();
+    await expect(page).toHaveURL(/\/checkout\/payment$/);
+
+    // Select Manual UPI QR -> /checkout/upi -> invalid UTR -> valid 12-digit UTR pending state
+    await page
+      .getByRole("button", { name: /Manual UPI QR Verification/i })
+      .click();
+    await page
+      .getByRole("button", { name: "Simulate checkout review" })
+      .click();
+    await expect(page).toHaveURL(/\/checkout\/upi$/);
+
+    const utrInput = page.getByLabel(/12-digit UTR/i);
+    await utrInput.fill("123");
+    await page
+      .getByRole("button", { name: "Submit UTR for verification" })
+      .click();
+    await expect(
+      page.getByText(/Enter a valid 12-digit numeric UTR reference/i),
+    ).toBeVisible();
+
+    await utrInput.fill("412345678901");
+    await page
+      .getByRole("button", { name: "Submit UTR for verification" })
+      .click();
+    await expect(
+      page.getByText(/Verification pending: backend confirmation is required/i),
+    ).toBeVisible();
+    await runAxeCheck(page, "storefront-checkout-upi-dark");
+
+    expect(errors).toEqual([]);
   });
 });

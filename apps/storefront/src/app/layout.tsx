@@ -7,6 +7,7 @@ import {
   TooltipProvider,
 } from "@okmart/ui";
 import { StorefrontShell } from "@/components/shell/storefront-shell";
+import { getCheckoutAdapterData } from "@/lib/adapters/checkout-adapter";
 import { getStorefrontShellConfig } from "@/lib/config/storefront-config";
 import { getStorefrontPublicConfig } from "@/lib/env";
 import "./globals.css";
@@ -25,6 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const shellConfig = getStorefrontShellConfig();
+  const checkoutData = getCheckoutAdapterData();
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -38,7 +40,13 @@ export default function RootLayout({
         <ThemeProvider baseConfig={STOREFRONT_THEME_CONFIG}>
           <TooltipProvider>
             <ToastProvider>
-              <StorefrontShell config={shellConfig}>{children}</StorefrontShell>
+              <StorefrontShell
+                config={shellConfig}
+                isDemoMode={checkoutData.isDemoMode}
+                checkoutConfig={checkoutData.config}
+              >
+                {children}
+              </StorefrontShell>
             </ToastProvider>
           </TooltipProvider>
         </ThemeProvider>

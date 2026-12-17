@@ -41,6 +41,19 @@ test.describe("Production preview route protection", () => {
       await expect(page.getByText("Aged Long-Grain Basmati Rice")).toHaveCount(
         0,
       );
+
+      // Production demo gate on checkout route
+      await page.goto(`${server.baseUrl}/checkout`);
+      await expect(
+        page
+          .getByText(
+            "No active database catalog is connected in this environment yet.",
+          )
+          .first(),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Enable demo shopper session" }),
+      ).toHaveCount(0);
     } finally {
       await server.stop();
     }

@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { StickyCartBar } from "@/components/cart/sticky-cart-bar";
 import { ProductQuickView } from "@/components/product/product-quick-view";
+import type { CheckoutMerchantConfig } from "@/lib/checkout/types";
 import type { StorefrontShellConfig } from "@/lib/config/storefront-config";
 import { getStorefrontDictionary } from "@/lib/i18n/dictionary";
 import { useStorefrontStore } from "@/lib/state/storefront-store";
@@ -14,10 +16,17 @@ import { SiteFooter } from "./site-footer";
 
 interface StorefrontShellProps {
   config: StorefrontShellConfig;
+  isDemoMode?: boolean;
+  checkoutConfig?: CheckoutMerchantConfig;
   children: React.ReactNode;
 }
 
-export function StorefrontShell({ config, children }: StorefrontShellProps) {
+export function StorefrontShell({
+  config,
+  isDemoMode = false,
+  checkoutConfig,
+  children,
+}: StorefrontShellProps) {
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const hydrateFromStorage = useStorefrontStore((s) => s.hydrateFromStorage);
@@ -50,8 +59,9 @@ export function StorefrontShell({ config, children }: StorefrontShellProps) {
       </main>
 
       <SiteFooter config={config} />
+      <StickyCartBar />
       <MobileBottomNav />
-      <CartDrawer />
+      <CartDrawer isDemoMode={isDemoMode} checkoutConfig={checkoutConfig} />
       <ProductQuickView />
     </div>
   );

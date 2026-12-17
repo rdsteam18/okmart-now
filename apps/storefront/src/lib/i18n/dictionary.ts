@@ -233,6 +233,131 @@ export interface StorefrontDictionary {
     recentlyViewedHeading: string;
     clearRecentlyViewed: string;
   };
+  cartFull: {
+    pageTitle: string;
+    pageSubtitle: string;
+    proceedToCheckout: string;
+    itemSubtotal: string;
+    billSummaryHeading: string;
+    itemsSubtotalLabel: string;
+    mrpSavingsLabel: string;
+    couponDiscountLabel: string;
+    deliveryFeeLabel: string;
+    freeLabel: string;
+    smallCartFeeLabel: string;
+    taxNote: string;
+    estimatedTotalLabel: string;
+    quoteDisclaimer: string;
+    freeDeliveryRemainingPrefix: string;
+    freeDeliveryUnlocked: string;
+    outOfStockWarning: string;
+    missingVariantWarning: string;
+    priceChangedNotice: string;
+    acknowledgeIssuesLabel: string;
+    couponHeading: string;
+    couponPlaceholder: string;
+    applyCoupon: string;
+    removeCoupon: string;
+    couponDemoHint: string;
+    recommendationsHeading: string;
+    stickyCartViewLabel: string;
+    substitutionLabel: string;
+    substitutionOptions: {
+      contact_me: string;
+      allow_alternatives: string;
+      do_not_substitute: string;
+    };
+  };
+  checkout: {
+    title: string;
+    subtitle: string;
+    demoSimulationBanner: string;
+    authGateTitle: string;
+    authGateDescription: string;
+    enableDemoSession: string;
+    disableDemoSession: string;
+    signInLinkLabel: string;
+    stepAddress: string;
+    stepDelivery: string;
+    stepPayment: string;
+    backToCart: string;
+    backStep: string;
+    continueToDelivery: string;
+    continueToPayment: string;
+    addressHeading: string;
+    useSyntheticPreset: string;
+    savedAddressesLabel: string;
+    addNewAddress: string;
+    editAddress: string;
+    saveAddress: string;
+    recipientName: string;
+    mobileNumber: string;
+    houseFlat: string;
+    buildingSociety: string;
+    streetArea: string;
+    landmark: string;
+    city: string;
+    state: string;
+    pincode: string;
+    addressLabel: string;
+    addressLabels: { home: string; work: string; other: string };
+    addressValidationError: string;
+    deliveryHeading: string;
+    fulfillmentLabel: string;
+    instantLabel: string;
+    scheduledLabel: string;
+    pickupLabel: string;
+    chooseSlotLabel: string;
+    instructionsLabel: string;
+    instructionsPlaceholder: string;
+    contactlessLabel: string;
+    serviceabilityHeading: string;
+    paymentHeading: string;
+    paymentLabels: {
+      cod: string;
+      upi_qr: string;
+      razorpay: string;
+      khata: string;
+    };
+    paymentDescriptions: {
+      cod: string;
+      upi_qr: string;
+      razorpay: string;
+      khata: string;
+    };
+    codFirstOrderNote: string;
+    codHighValueLabel: string;
+    khataLimitLabel: string;
+    khataOutstandingLabel: string;
+    khataAvailableLabel: string;
+    razorpayTitle: string;
+    razorpaySimulateInit: string;
+    razorpaySimulateFail: string;
+    razorpaySimulateCancel: string;
+    razorpayRetry: string;
+    reviewHeading: string;
+    idempotencyLabel: string;
+    simulateOrderSubmit: string;
+    submittingLabel: string;
+    upiPageTitle: string;
+    upiQrPlaceholderNote: string;
+    upiUtrLabel: string;
+    upiUtrPlaceholder: string;
+    upiUtrInvalid: string;
+    upiSubmitUtr: string;
+    upiPendingNotice: string;
+    upiRejectedNotice: string;
+    successTitle: string;
+    successNoOrderTitle: string;
+    successNoOrderDesc: string;
+    failedTitle: string;
+    failedDesc: string;
+    retryPayment: string;
+    returnToCart: string;
+    continueShopping: string;
+    offlineWarning: string;
+    noUsablePaymentError: string;
+  };
 }
 
 const EN_DICTIONARY: StorefrontDictionary = {
@@ -493,6 +618,153 @@ const EN_DICTIONARY: StorefrontDictionary = {
     recentlyViewedHeading: "Recently Viewed Products",
     clearRecentlyViewed: "Clear history",
   },
+  cartFull: {
+    pageTitle: "Your Shopping Cart",
+    pageSubtitle:
+      "Review quantities, estimated sample MRP savings, coupons, and delivery eligibility.",
+    proceedToCheckout: "Proceed to checkout",
+    itemSubtotal: "Subtotal",
+    billSummaryHeading: "Estimated Bill Summary",
+    itemsSubtotalLabel: "Available items subtotal",
+    mrpSavingsLabel: "Sample MRP savings (included in pricing)",
+    couponDiscountLabel: "Demo coupon discount",
+    deliveryFeeLabel: "Estimated delivery fee",
+    freeLabel: "Free",
+    smallCartFeeLabel: "Small-cart fee (demo)",
+    taxNote:
+      "Indicative prices are shown for demonstration only. Authoritative GST calculation and tax snapshots connect in B4.",
+    estimatedTotalLabel: "Estimated payable total",
+    quoteDisclaimer:
+      "Frontend estimates are not authoritative checkout quotes and do not reserve stock.",
+    freeDeliveryRemainingPrefix: "Add items worth",
+    freeDeliveryUnlocked:
+      "Free delivery threshold met for configured demo zones.",
+    outOfStockWarning: "Out of stock — remove or acknowledge before checkout",
+    missingVariantWarning: "Selected variant is currently unavailable",
+    priceChangedNotice: "Demo price updated since item was added",
+    acknowledgeIssuesLabel:
+      "I acknowledge unavailable items will be excluded from the checkout estimate.",
+    couponHeading: "Demo Coupons",
+    couponPlaceholder: "Enter demo code (e.g. DEMO50, FRESH10)",
+    applyCoupon: "Apply",
+    removeCoupon: "Remove",
+    couponDemoHint:
+      "Sample coupons only — actual eligibility is enforced server-side in B4.",
+    recommendationsHeading: "Recommended Additions",
+    stickyCartViewLabel: "View cart",
+    substitutionLabel: "Substitution preference",
+    substitutionOptions: {
+      contact_me: "Contact me before substitution",
+      allow_alternatives: "Allow eligible alternatives",
+      do_not_substitute: "Do not substitute",
+    },
+  },
+  checkout: {
+    title: "Checkout",
+    subtitle:
+      "Configuration-driven demo checkout flow — no real orders, stock holds, or payments occur.",
+    demoSimulationBanner:
+      "Development Checkout Simulation: No real orders, OTP verification, GST invoices, or payments are processed.",
+    authGateTitle: "Customer Sign-In Required for Real Checkout",
+    authGateDescription:
+      "You can build a guest cart without signing in. Real checkout connects in B3.6/B4; enable the development session toggle below to preview checkout.",
+    enableDemoSession: "Enable demo shopper session",
+    disableDemoSession: "Exit demo shopper session",
+    signInLinkLabel: "Go to Login",
+    stepAddress: "Address",
+    stepDelivery: "Delivery",
+    stepPayment: "Payment & Review",
+    backToCart: "Back to cart",
+    backStep: "Back",
+    continueToDelivery: "Continue to delivery",
+    continueToPayment: "Continue to payment",
+    addressHeading: "Delivery Address",
+    useSyntheticPreset: "Fill synthetic demo address",
+    savedAddressesLabel: "Session addresses (in-memory only)",
+    addNewAddress: "Add new address",
+    editAddress: "Edit address",
+    saveAddress: "Save & use address",
+    recipientName: "Recipient name",
+    mobileNumber: "10-digit mobile number",
+    houseFlat: "House / Flat no.",
+    buildingSociety: "Building / Society (optional)",
+    streetArea: "Street / Area",
+    landmark: "Landmark (optional)",
+    city: "City",
+    state: "State",
+    pincode: "6-digit Pincode",
+    addressLabel: "Address label",
+    addressLabels: { home: "Home", work: "Work", other: "Other" },
+    addressValidationError:
+      "Enter a valid name, 10-digit mobile (starting 6–9), address lines, city, state, and 6-digit pincode.",
+    deliveryHeading: "Delivery Method & Preferences",
+    fulfillmentLabel: "Fulfillment method",
+    instantLabel: "Instant delivery",
+    scheduledLabel: "Scheduled delivery",
+    pickupLabel: "Store pickup",
+    chooseSlotLabel: "Select delivery slot",
+    instructionsLabel: "Delivery instructions (optional)",
+    instructionsPlaceholder: "Gate code, ring bell preference, or landmark...",
+    contactlessLabel: "Request contactless delivery",
+    serviceabilityHeading: "Serviceability Check (Demo)",
+    paymentHeading: "Payment Method & Order Review",
+    paymentLabels: {
+      cod: "Cash on Delivery (COD)",
+      upi_qr: "Manual UPI QR Verification",
+      razorpay: "Razorpay Online Payment (Foundation)",
+      khata: "Approved Customer Khata (Demo)",
+    },
+    paymentDescriptions: {
+      cod: "Pay at delivery subject to backend eligibility and configured COD limits.",
+      upi_qr:
+        "Submit a 12-digit UTR after viewing merchant QR when configured.",
+      razorpay:
+        "Online checkout gateway placeholder — actual SDK connects in B4.",
+      khata:
+        "Eligible merchant credit ledger option subject to server limit checks.",
+    },
+    codFirstOrderNote:
+      "First-order mobile verification will be enforced by backend in B4.",
+    codHighValueLabel:
+      "Confirm high-value Cash on Delivery order acknowledgment",
+    khataLimitLabel: "Credit limit",
+    khataOutstandingLabel: "Outstanding",
+    khataAvailableLabel: "Available",
+    razorpayTitle: "Razorpay Payment Preview (Simulation)",
+    razorpaySimulateInit: "Preview gateway initiation",
+    razorpaySimulateFail: "Preview failed payment",
+    razorpaySimulateCancel: "Preview cancelled flow",
+    razorpayRetry: "Retry preview",
+    reviewHeading: "Final Order Review",
+    idempotencyLabel: "Idempotency key preview",
+    simulateOrderSubmit: "Simulate checkout review",
+    submittingLabel: "Processing simulation...",
+    upiPageTitle: "Manual UPI QR Payment Verification",
+    upiQrPlaceholderNote:
+      "No real merchant UPI QR or payable link is configured in demo mode. Customer-entered UTR values never mark payment verified automatically.",
+    upiUtrLabel: "12-digit UTR / Reference number",
+    upiUtrPlaceholder: "Enter 12 digits (e.g. 412345678901)",
+    upiUtrInvalid: "Enter a valid 12-digit numeric UTR reference.",
+    upiSubmitUtr: "Submit UTR for verification",
+    upiPendingNotice:
+      "Verification pending: backend confirmation is required before order acceptance.",
+    upiRejectedNotice:
+      "Verification rejected in preview — verify reference details and retry.",
+    successTitle: "Checkout Simulation Completed",
+    successNoOrderTitle: "No Verified Order Found",
+    successNoOrderDesc:
+      "Direct access to this route does not represent a confirmed order. Return to your cart or checkout.",
+    failedTitle: "Checkout / Payment Incomplete",
+    failedDesc:
+      "No order or charge was created. You can retry payment or return to your cart.",
+    retryPayment: "Retry payment",
+    returnToCart: "Return to cart",
+    continueShopping: "Continue shopping",
+    offlineWarning:
+      "You appear offline. You can review your local cart, but checkout submission is disabled until reconnected.",
+    noUsablePaymentError:
+      "No usable payment methods are currently configured. Checkout cannot proceed.",
+  },
 };
 
 const HI_DICTIONARY: StorefrontDictionary = {
@@ -744,6 +1016,144 @@ const HI_DICTIONARY: StorefrontDictionary = {
     relatedHeading: "संबंधित उत्पाद",
     recentlyViewedHeading: "हाल ही में देखे गए उत्पाद",
     clearRecentlyViewed: "इतिहास साफ़ करें",
+  },
+  cartFull: {
+    pageTitle: "आपका शॉपिंग कार्ट",
+    pageSubtitle: "मात्रा, नमूना MRP बचत, कूपन और डिलीवरी पात्रता देखें।",
+    proceedToCheckout: "चेकआउट पर जाएँ",
+    itemSubtotal: "उप-योग",
+    billSummaryHeading: "अनुमानित बिल सारांश",
+    itemsSubtotalLabel: "उपलब्ध वस्तुओं का योग",
+    mrpSavingsLabel: "नमूना MRP बचत (मूल्य में शामिल)",
+    couponDiscountLabel: "डेमो कूपन छूट",
+    deliveryFeeLabel: "अनुमानित डिलीवरी शुल्क",
+    freeLabel: "निःशुल्क",
+    smallCartFeeLabel: "छोटा कार्ट शुल्क (डेमो)",
+    taxNote: "दिखाए गए मूल्य केवल प्रदर्शन के लिए हैं। वास्तविक GST गणना चरण B4 में जुड़ेगी।",
+    estimatedTotalLabel: "अनुमानित देय राशि",
+    quoteDisclaimer: "फ़्रंटएंड अनुमान अंतिम चेकआउट मूल्य नहीं हैं और स्टॉक आरक्षित नहीं करते।",
+    freeDeliveryRemainingPrefix: "निःशुल्क डिलीवरी के लिए जोड़ें",
+    freeDeliveryUnlocked:
+      "कॉन्फ़िगर किए गए डेमो ज़ोन के लिए निःशुल्क डिलीवरी सीमा पूरी हुई।",
+    outOfStockWarning: "स्टॉक समाप्त — चेकआउट से पहले हटाएँ या स्वीकार करें",
+    missingVariantWarning: "चयनित विकल्प अभी उपलब्ध नहीं है",
+    priceChangedNotice: "कार्ट में जोड़ने के बाद डेमो मूल्य बदला है",
+    acknowledgeIssuesLabel:
+      "मैं समझता हूँ कि अनुपलब्ध वस्तुएँ चेकआउट अनुमान में शामिल नहीं होंगी।",
+    couponHeading: "डेमो कूपन",
+    couponPlaceholder: "कूपन कोड दर्ज करें (जैसे DEMO50, FRESH10)",
+    applyCoupon: "लागू करें",
+    removeCoupon: "हटाएँ",
+    couponDemoHint:
+      "केवल नमूना कूपन — वास्तविक पात्रता चरण B4 में सर्वर द्वारा जांची जाएगी।",
+    recommendationsHeading: "सुझाई गई वस्तुएँ",
+    stickyCartViewLabel: "कार्ट देखें",
+    substitutionLabel: "विकल्प प्राथमिकता",
+    substitutionOptions: {
+      contact_me: "विकल्प से पहले मुझसे संपर्क करें",
+      allow_alternatives: "उपयुक्त विकल्प की अनुमति दें",
+      do_not_substitute: "कोई विकल्प न दें",
+    },
+  },
+  checkout: {
+    title: "चेकआउट",
+    subtitle:
+      "कॉन्फ़िगरेशन आधारित डेमो चेकआउट — कोई वास्तविक ऑर्डर या भुगतान नहीं होता।",
+    demoSimulationBanner:
+      "विकास चेकआउट सिमुलेशन: कोई वास्तविक ऑर्डर, OTP, GST चालान या भुगतान नहीं होता।",
+    authGateTitle: "वास्तविक चेकआउट के लिए लॉगिन आवश्यक है",
+    authGateDescription:
+      "आप बिना लॉगिन के कार्ट बना सकते हैं। पूर्वावलोकन के लिए नीचे डेमो सत्र सक्रिय करें।",
+    enableDemoSession: "डेमो सत्र सक्रिय करें",
+    disableDemoSession: "डेमो सत्र बंद करें",
+    signInLinkLabel: "लॉगिन पर जाएँ",
+    stepAddress: "पता",
+    stepDelivery: "डिलीवरी",
+    stepPayment: "भुगतान और समीक्षा",
+    backToCart: "कार्ट पर लौटें",
+    backStep: "पिछला",
+    continueToDelivery: "डिलीवरी पर आगे बढ़ें",
+    continueToPayment: "भुगतान पर आगे बढ़ें",
+    addressHeading: "डिलीवरी पता",
+    useSyntheticPreset: "डेमो पता भरें",
+    savedAddressesLabel: "सत्र पते (केवल मेमोरी में)",
+    addNewAddress: "नया पता जोड़ें",
+    editAddress: "पता बदलें",
+    saveAddress: "पता सहेजें और उपयोग करें",
+    recipientName: "प्राप्तकर्ता का नाम",
+    mobileNumber: "10-अंकीय मोबाइल नंबर",
+    houseFlat: "मकान / फ़्लैट नंबर",
+    buildingSociety: "भवन / सोसायटी (वैकल्पिक)",
+    streetArea: "गली / क्षेत्र",
+    landmark: "लैंडमार्क (वैकल्पिक)",
+    city: "शहर",
+    state: "राज्य",
+    pincode: "6-अंकीय पिनकोड",
+    addressLabel: "पता प्रकार",
+    addressLabels: { home: "घर", work: "कार्यस्थल", other: "अन्य" },
+    addressValidationError:
+      "मान्य नाम, 10-अंकीय मोबाइल, पता, शहर, राज्य और 6-अंकीय पिनकोड दर्ज करें।",
+    deliveryHeading: "डिलीवरी विधि और प्राथमिकताएँ",
+    fulfillmentLabel: "डिलीवरी विकल्प",
+    instantLabel: "त्वरित डिलीवरी",
+    scheduledLabel: "निर्धारित स्लॉट डिलीवरी",
+    pickupLabel: "स्टोर पिकअप",
+    chooseSlotLabel: "डिलीवरी स्लॉट चुनें",
+    instructionsLabel: "डिलीवरी निर्देश (वैकल्पिक)",
+    instructionsPlaceholder: "गेट कोड, घंटी या पहचान लिखें...",
+    contactlessLabel: "कॉन्टैक्टलेस डिलीवरी चुनें",
+    serviceabilityHeading: "सेवा पात्रता जांच (डेमो)",
+    paymentHeading: "भुगतान विधि और अंतिम समीक्षा",
+    paymentLabels: {
+      cod: "कैश ऑन डिलीवरी (COD)",
+      upi_qr: "मैनुअल UPI QR सत्यापन",
+      razorpay: "Razorpay ऑनलाइन भुगतान (आधार)",
+      khata: "स्वीकृत ग्राहक खाता (डेमो)",
+    },
+    paymentDescriptions: {
+      cod: "बैकएंड पात्रता और सीमा के अधीन डिलीवरी पर भुगतान।",
+      upi_qr: "मर्चेंट QR कॉन्फ़िगर होने पर 12-अंकीय UTR दर्ज करें।",
+      razorpay: "ऑनलाइन भुगतान प्लेसहोल्डर — वास्तविक SDK चरण B4 में जुड़ेगा।",
+      khata: "सर्वर क्रेडिट सीमा जांच के अधीन खाता विकल्प।",
+    },
+    codFirstOrderNote:
+      "पहले ऑर्डर पर मोबाइल सत्यापन चरण B4 में बैकएंड द्वारा लागू होगा।",
+    codHighValueLabel: "उच्च मूल्य COD ऑर्डर की पुष्टि करें",
+    khataLimitLabel: "क्रेडिट सीमा",
+    khataOutstandingLabel: "बकाया",
+    khataAvailableLabel: "उपलब्ध",
+    razorpayTitle: "Razorpay भुगतान पूर्वावलोकन (सिमुलेशन)",
+    razorpaySimulateInit: "गेटवे आरंभ पूर्वावलोकन",
+    razorpaySimulateFail: "विफल भुगतान पूर्वावलोकन",
+    razorpaySimulateCancel: "रद्द भुगतान पूर्वावलोकन",
+    razorpayRetry: "पुनः प्रयास करें",
+    reviewHeading: "अंतिम ऑर्डर समीक्षा",
+    idempotencyLabel: "आइडेंपोटेंसी कुंजी पूर्वावलोकन",
+    simulateOrderSubmit: "चेकआउट समीक्षा सिमुलेट करें",
+    submittingLabel: "सिमुलेशन प्रक्रिया में...",
+    upiPageTitle: "मैनुअल UPI QR भुगतान सत्यापन",
+    upiQrPlaceholderNote:
+      "डेमो मोड में कोई वास्तविक मर्चेंट UPI QR कॉन्फ़िगर नहीं है। केवल ग्राहक के UTR दर्ज करने से भुगतान सफल नहीं माना जाता।",
+    upiUtrLabel: "12-अंकीय UTR / संदर्भ संख्या",
+    upiUtrPlaceholder: "12 अंक दर्ज करें (उदा. 412345678901)",
+    upiUtrInvalid: "मान्य 12-अंकीय संख्यात्मक UTR दर्ज करें।",
+    upiSubmitUtr: "सत्यापन के लिए UTR भेजें",
+    upiPendingNotice: "सत्यापन लंबित: ऑर्डर स्वीकृति से पहले बैकएंड पुष्टि आवश्यक है।",
+    upiRejectedNotice: "पूर्वावलोकन में अस्वीकृत — विवरण जांचें और पुनः प्रयास करें।",
+    successTitle: "चेकआउट सिमुलेशन पूर्ण",
+    successNoOrderTitle: "कोई सत्यापित ऑर्डर नहीं मिला",
+    successNoOrderDesc:
+      "इस रूट पर सीधे आने से ऑर्डर की पुष्टि नहीं होती। कृपया कार्ट या चेकआउट पर लौटें।",
+    failedTitle: "चेकआउट / भुगतान अपूर्ण",
+    failedDesc:
+      "कोई ऑर्डर या शुल्क नहीं बनाया गया। आप पुनः प्रयास कर सकते हैं या कार्ट पर लौट सकते हैं।",
+    retryPayment: "भुगतान पुनः प्रयास करें",
+    returnToCart: "कार्ट पर लौटें",
+    continueShopping: "खरीदारी जारी रखें",
+    offlineWarning:
+      "आप ऑफ़लाइन दिख रहे हैं। आप स्थानीय कार्ट देख सकते हैं, लेकिन ऑफ़लाइन चेकआउट सबमिट निष्क्रिय है।",
+    noUsablePaymentError:
+      "कोई उपयोगी भुगतान विधि कॉन्फ़िगर नहीं है। चेकआउट आगे नहीं बढ़ सकता।",
   },
 };
 
