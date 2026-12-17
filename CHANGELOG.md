@@ -2,7 +2,12 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B2.9
+## [Unreleased] — Phase B2.10
+
+- Added final foundation summary ([docs/setup-completion.md](./docs/setup-completion.md)) and Phase B3 (`B3.1`–`B3.11`) frontend implementation roadmap ([docs/development-roadmap.md](./docs/development-roadmap.md)).
+- Completed sequential Storefront (`3000`) and Admin (`3001`) dev smoke checks and updated project status.
+
+## Phase B2.9 — Development Baseline & AI Agent Rules (`534d6d4`)
 
 - Established Development Baseline v3.0 public documentation (`docs/project-overview.md`, `docs/architecture.md`, `docs/development-roadmap.md`, `docs/development-workflow.md`, `docs/coding-standards.md`, `docs/security-guidelines.md`, `docs/decision-log.md`, `docs/project-status.md`).
 - Added root repository policies (`LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`) and AI agent instructions (`AGENTS.md`, `CLAUDE.md`, `.agent/rules/`).

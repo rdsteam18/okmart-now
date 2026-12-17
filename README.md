@@ -65,6 +65,7 @@ docs/
   testing-and-quality.md       # Code quality, testing, accessibility & CI guide
   decision-log.md              # Approved architectural decisions & statuses
   project-status.md            # Verified phase status & test evidence
+  setup-completion.md          # Phase B2 completion report & B3 readiness
   planning/                    # Git-ignored private planning folder (.gitkeep only)
   deployment/
 scripts/
@@ -153,5 +154,5 @@ pnpm test:e2e          # Sequential Playwright Chromium + axe-core checks
 
 ## Development Status
 
-- **Current Phase:** B2.9 — Development Baseline v3.0 documentation, root policies, and AI agent rules established (see [docs/project-status.md](./docs/project-status.md))
-- **Next:** Pre-backend readiness review (B2.10) before Phase B3 database & authentication setup
+- **Current Phase:** B2.10 — Development setup finalized and verified for Phase B3 frontend development (see [docs/setup-completion.md](./docs/setup-completion.md))
+- **Next:** Phase B3 frontend implementation (`B3.1`–`B3.11` in [docs/development-roadmap.md](./docs/development-roadmap.md))
