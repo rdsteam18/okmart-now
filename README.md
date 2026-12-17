@@ -55,6 +55,7 @@ packages/              # Shared internal packages (@okmart/*)
 docs/
   design-system.md             # Shared UI & design system guide
   environment-configuration.md # Environment variables & secret boundaries guide
+  testing-and-quality.md       # Code quality, testing, accessibility & CI guide
   planning/
   deployment/
 scripts/
@@ -89,7 +90,11 @@ import { Button, Card, CardHeader, CardTitle, ThemeToggle } from "@okmart/ui";
 - **Theme Configuration Example:**
 
 ```tsx
-import { STOREFRONT_THEME_CONFIG, ThemeProvider, ThemeScript } from "@okmart/ui";
+import {
+  STOREFRONT_THEME_CONFIG,
+  ThemeProvider,
+  ThemeScript,
+} from "@okmart/ui";
 ```
 
 - **Local Component Preview (Development Only):**
@@ -108,11 +113,17 @@ pnpm dev:admin         # http://localhost:3001
 pnpm dev               # Concurrent dev (capped at 2)
 
 # Sequential production builds & checks
+pnpm check             # Formatting + ESLint + TypeScript + Unit tests
+pnpm format:check
+pnpm format
 pnpm build:storefront
 pnpm build:admin
 pnpm build
 pnpm lint
 pnpm typecheck
+pnpm test
+pnpm test:coverage
+pnpm test:e2e          # Sequential Playwright Chromium + axe-core checks
 ```
 
 ## Environment Configuration (`@okmart/config`)
@@ -121,7 +132,12 @@ pnpm typecheck
 - **Templates:** Copy [apps/storefront/.env.example](./apps/storefront/.env.example) → `.env.local` and [apps/admin/.env.example](./apps/admin/.env.example) → `.env.local` for local overrides (apps build and run without external credentials in the current phase).
 - **Boundaries:** Use `@okmart/config/public` in browser/shared code and `@okmart/config/server` strictly in server-only modules.
 
+## Quality & CI (`docs/testing-and-quality.md`)
+
+- **Guide:** See [docs/testing-and-quality.md](./docs/testing-and-quality.md)
+- **CI:** [.github/workflows/ci.yml](./.github/workflows/ci.yml) runs formatting, ESLint, TypeScript, Vitest + V8 coverage, sequential production builds, and Playwright + `axe-core` checks on `main` pushes and PRs.
+
 ## Development Status
 
-- **Current Phase:** B2.7 — Typed environment configuration and secret boundaries (`@okmart/config`) implemented
-- **Next:** Testing/accessibility verification (B2.8) and planning documentation integration in subsequent phases
+- **Current Phase:** B2.8 — Code quality, formatting, Vitest, Playwright, accessibility checks, and GitHub Actions CI configured
+- **Next:** Planning documentation integration and feature implementation in subsequent phases

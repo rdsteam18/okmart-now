@@ -4,11 +4,11 @@ Typed, centralized, and boundary-enforced environment configuration via `@okmart
 
 ## 1. Public vs Server-Only Boundaries
 
-| Export | Purpose | Client-Safe? | Enforcement |
-| --- | --- | --- | --- |
-| `@okmart/config/public` | Allowlisted `NEXT_PUBLIC_*` config | Yes | Direct static `process.env.NEXT_PUBLIC_*` reads; never spreads `process.env` |
-| `@okmart/config/server` | Server-only DB, auth, encryption, media, payment schemas | **No** | Protected by `import "server-only"` (build fails if imported in Client Components) |
-| `@okmart/config/defaults` | Local app URLs, allowed protocols, merchant-settings boundary constants | Yes | Pure constants & types only |
+| Export                    | Purpose                                                                 | Client-Safe? | Enforcement                                                                        |
+| ------------------------- | ----------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------- |
+| `@okmart/config/public`   | Allowlisted `NEXT_PUBLIC_*` config                                      | Yes          | Direct static `process.env.NEXT_PUBLIC_*` reads; never spreads `process.env`       |
+| `@okmart/config/server`   | Server-only DB, auth, encryption, media, payment schemas                | **No**       | Protected by `import "server-only"` (build fails if imported in Client Components) |
+| `@okmart/config/defaults` | Local app URLs, allowed protocols, merchant-settings boundary constants | Yes          | Pure constants & types only                                                        |
 
 There is intentionally **no root barrel export** on `@okmart/config` so private schemas cannot be imported accidentally from client bundles.
 
@@ -16,22 +16,22 @@ There is intentionally **no root barrel export** on `@okmart/config` so private 
 
 ### Public Variables (`@okmart/config/public`)
 
-| Variable | Apps | Local Default | Production Requirement |
-| --- | --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | Storefront / Admin | `http://localhost:3000` (Storefront), `http://localhost:3001` (Admin) | **Required** (`https://` merchant origin) |
-| `NEXT_PUBLIC_ASSET_BASE_URL` | Storefront / Admin | Unset (optional) | Optional CDN/Cloudinary asset origin (`http:`/`https:` without credentials) |
+| Variable                     | Apps               | Local Default                                                         | Production Requirement                                                      |
+| ---------------------------- | ------------------ | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`        | Storefront / Admin | `http://localhost:3000` (Storefront), `http://localhost:3001` (Admin) | **Required** (`https://` merchant origin)                                   |
+| `NEXT_PUBLIC_ASSET_BASE_URL` | Storefront / Admin | Unset (optional)                                                      | Optional CDN/Cloudinary asset origin (`http:`/`https:` without credentials) |
 
 ### Server-Only Variables (`@okmart/config/server`)
 
 All server-only service schemas are **lazy-validated**: applications build and boot without external credentials until a service getter (`getDatabaseConfig()`, `getAuthConfig()`, `getEncryptionConfig()`, `getCloudinaryConfig()`, `getRazorpayConfig()`) is called. Validation errors report **only** key paths and sanitized reasons—never raw values or secrets.
 
-| Service | Variables | Notes |
-| --- | --- | --- |
-| **Database** | `DATABASE_URL` | PostgreSQL connection URL (`postgres:` / `postgresql:`); independent database per merchant |
-| **Authentication** | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | `BETTER_AUTH_SECRET` minimum 32 chars; `BETTER_AUTH_URL` must match app origin |
-| **Encryption** | `APP_ENCRYPTION_KEY` | Minimum 32 chars; server-only key for encrypting merchant-managed secrets at rest |
-| **Media** | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Used when Cloudinary media services are enabled |
-| **Payments** | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Storefront checkout and webhook verification |
+| Service            | Variables                                                                           | Notes                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **Database**       | `DATABASE_URL`                                                                      | PostgreSQL connection URL (`postgres:` / `postgresql:`); independent database per merchant |
+| **Authentication** | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | `BETTER_AUTH_SECRET` minimum 32 chars; `BETTER_AUTH_URL` must match app origin             |
+| **Encryption**     | `APP_ENCRYPTION_KEY`                                                                | Minimum 32 chars; server-only key for encrypting merchant-managed secrets at rest          |
+| **Media**          | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`              | Used when Cloudinary media services are enabled                                            |
+| **Payments**       | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`                 | Storefront checkout and webhook verification                                               |
 
 ## 3. Application-Specific Setup & Local Development
 

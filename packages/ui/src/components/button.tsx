@@ -33,13 +33,17 @@ export const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, type = "button", ...props }, ref) => {
+  (
+    { className, variant, size, asChild = false, type = "button", ...props },
+    ref,
+  ) => {
     const Comp = asChild ? Slot.Root : "button";
     return (
       <Comp
@@ -54,13 +58,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export interface IconButtonProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "aria-label">,
+  extends
+    Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "aria-label">,
     VariantProps<typeof buttonVariants> {
   "aria-label": string;
 }
 
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
-  ({ className, variant = "outline", size = "md", type = "button", ...props }, ref) => {
+  (
+    { className, variant = "outline", size = "md", type = "button", ...props },
+    ref,
+  ) => {
     const sizeClasses =
       size === "sm"
         ? "h-11 w-11 sm:h-9 sm:w-9"

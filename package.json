@@ -16,9 +16,26 @@
     "build:admin": "pnpm --filter @okmart/admin build",
     "lint": "turbo run lint --concurrency=1",
     "typecheck": "turbo run typecheck --concurrency=1",
-    "test": "turbo run test --concurrency=1"
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run && turbo run test --concurrency=1",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
-    "turbo": "^2.11.17"
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.66.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "16.4.0",
+    "prettier": "3.10.3",
+    "turbo": "^2.11.17",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
   }
 }

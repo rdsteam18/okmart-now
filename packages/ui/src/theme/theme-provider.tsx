@@ -109,8 +109,7 @@ export function ThemeProvider({
     setSystemTheme(getSystemTheme());
 
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = () =>
-      setSystemTheme(media.matches ? "dark" : "light");
+    const handleChange = () => setSystemTheme(media.matches ? "dark" : "light");
     media.addEventListener("change", handleChange);
     return () => media.removeEventListener("change", handleChange);
   }, [resolvedConfig.storageKey, resolvedConfig.defaultMode]);

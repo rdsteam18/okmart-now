@@ -11,7 +11,7 @@ import {
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const SAFE_STORAGE_KEY_RE = /^[a-zA-Z0-9_-]{1,64}$/;
-const SAFE_STORE_NAME_RE = /^[\p{L}\p{N}\s.&'()\-]{1,80}$/u;
+const SAFE_STORE_NAME_RE = /^[\p{L}\p{N}\s.&'()-]{1,80}$/u;
 
 const ALLOWED_MODES: ReadonlySet<ThemeMode> = new Set([
   "light",
@@ -73,7 +73,8 @@ export function sanitizeFontOption(
   value: unknown,
   fallback: ThemeFontOption = "inter-noto",
 ): ThemeFontOption {
-  return typeof value === "string" && ALLOWED_FONTS.has(value as ThemeFontOption)
+  return typeof value === "string" &&
+    ALLOWED_FONTS.has(value as ThemeFontOption)
     ? (value as ThemeFontOption)
     : fallback;
 }
@@ -124,10 +125,7 @@ export function resolveThemeConfig(
   input?: ThemeConfigInput,
   base: ThemeConfig = DEFAULT_THEME_CONFIG,
 ): ThemeConfig {
-  const primaryColor = sanitizeHexColor(
-    input?.primaryColor,
-    base.primaryColor,
-  );
+  const primaryColor = sanitizeHexColor(input?.primaryColor, base.primaryColor);
   const secondaryColor = sanitizeHexColor(
     input?.secondaryColor,
     base.secondaryColor,

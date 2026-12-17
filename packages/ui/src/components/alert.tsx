@@ -31,7 +31,8 @@ const ALERT_ICONS = {
 } as const;
 
 export interface AlertProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof alertVariants> {}
 
 export function Alert({
@@ -42,7 +43,8 @@ export function Alert({
 }: AlertProps) {
   const safeVariant = variant ?? "info";
   const StatusIcon = ALERT_ICONS[safeVariant];
-  const role = safeVariant === "error" || safeVariant === "warning" ? "alert" : "status";
+  const role =
+    safeVariant === "error" || safeVariant === "warning" ? "alert" : "status";
 
   return (
     <div
@@ -58,10 +60,13 @@ export function Alert({
 
 export function AlertTitle({
   className,
+  children,
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h4 className={cn("font-semibold leading-snug", className)} {...props} />
+    <h4 className={cn("font-semibold leading-snug", className)} {...props}>
+      {children}
+    </h4>
   );
 }
 

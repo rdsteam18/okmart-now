@@ -83,19 +83,43 @@ export interface DesignSystemPreviewProps {
 }
 
 const COLOR_SWATCHES = [
-  { name: "Primary", bg: "var(--okmart-primary)", fg: "var(--okmart-primary-fg)" },
-  { name: "Secondary", bg: "var(--okmart-secondary)", fg: "var(--okmart-secondary-fg)" },
+  {
+    name: "Primary",
+    bg: "var(--okmart-primary)",
+    fg: "var(--okmart-primary-fg)",
+  },
+  {
+    name: "Secondary",
+    bg: "var(--okmart-secondary)",
+    fg: "var(--okmart-secondary-fg)",
+  },
   { name: "Background", bg: "var(--okmart-bg)", fg: "var(--okmart-fg)" },
-  { name: "Surface", bg: "var(--okmart-surface)", fg: "var(--okmart-surface-fg)" },
+  {
+    name: "Surface",
+    bg: "var(--okmart-surface)",
+    fg: "var(--okmart-surface-fg)",
+  },
   { name: "Muted", bg: "var(--okmart-muted)", fg: "var(--okmart-muted-fg)" },
-  { name: "Success", bg: "var(--okmart-success)", fg: "var(--okmart-success-fg)" },
-  { name: "Warning", bg: "var(--okmart-warning)", fg: "var(--okmart-warning-fg)" },
+  {
+    name: "Success",
+    bg: "var(--okmart-success)",
+    fg: "var(--okmart-success-fg)",
+  },
+  {
+    name: "Warning",
+    bg: "var(--okmart-warning)",
+    fg: "var(--okmart-warning-fg)",
+  },
   { name: "Error", bg: "var(--okmart-error)", fg: "var(--okmart-error-fg)" },
 ] as const;
 
 const TOKEN_SPEC_ROWS = [
   { token: "--okmart-radius", role: "Default corner radius", sample: "12px" },
-  { token: "--okmart-primary", role: "Primary brand action", sample: "#047857 / #6EE7B7" },
+  {
+    token: "--okmart-primary",
+    role: "Primary brand action",
+    sample: "#047857 / #6EE7B7",
+  },
   { token: "--okmart-secondary", role: "Secondary accent", sample: "#FBBF24" },
 ] as const;
 
@@ -123,7 +147,8 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
             {config.storeName} — Shared Design System
           </h1>
           <p className="text-sm text-[var(--okmart-muted-fg)]">
-            Development-only preview of @okmart/ui tokens, typography, and components.
+            Development-only preview of @okmart/ui tokens, typography, and
+            components.
           </p>
         </div>
         <ThemeToggle />
@@ -134,7 +159,8 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
         <CardHeader>
           <CardTitle>Color Tokens</CardTitle>
           <CardDescription>
-            Modern Emerald light and dark palette pairs with accessible foreground contrast.
+            Modern Emerald light and dark palette pairs with accessible
+            foreground contrast.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -145,7 +171,7 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
               style={{ backgroundColor: swatch.bg, color: swatch.fg }}
             >
               <span>{swatch.name}</span>
-              <span className="opacity-80">Token Pair</span>
+              <span className="font-normal">Token Pair</span>
             </div>
           ))}
         </CardContent>
@@ -156,7 +182,8 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
         <CardHeader>
           <CardTitle>Typography</CardTitle>
           <CardDescription>
-            Bundled Inter (English), Noto Sans Devanagari (Hindi), and tabular numerals.
+            Bundled Inter (English), Noto Sans Devanagari (Hindi), and tabular
+            numerals.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -180,7 +207,8 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
         <CardHeader>
           <CardTitle>Buttons &amp; Actions</CardTitle>
           <CardDescription>
-            44px mobile touch targets, consistent variants, and visible focus rings.
+            44px mobile touch targets, consistent variants, and visible focus
+            rings.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-3">
@@ -209,7 +237,8 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
         <CardHeader>
           <CardTitle>Form Controls</CardTitle>
           <CardDescription>
-            Accessible labels, Radix primitives, and semantic error/disabled states.
+            Accessible labels, Radix primitives, and semantic error/disabled
+            states.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 sm:grid-cols-2">
@@ -375,9 +404,13 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
                 <TableBody>
                   {TOKEN_SPEC_ROWS.map((row) => (
                     <TableRow key={row.token}>
-                      <TableCell className="font-mono text-xs">{row.token}</TableCell>
+                      <TableCell className="font-mono text-xs">
+                        {row.token}
+                      </TableCell>
                       <TableCell>{row.role}</TableCell>
-                      <TableCell className="tabular-nums">{row.sample}</TableCell>
+                      <TableCell className="tabular-nums">
+                        {row.sample}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -393,13 +426,15 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
                 <AccordionItem value="item-1">
                   <AccordionTrigger>Theme persistence scope</AccordionTrigger>
                   <AccordionContent>
-                    Storefront and Admin store preferences under separate localStorage keys.
+                    Storefront and Admin store preferences under separate
+                    localStorage keys.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-2">
                   <AccordionTrigger>White-label token safety</AccordionTrigger>
                   <AccordionContent>
-                    Only allowlisted hex colors, safe asset paths, and bounded radius values apply.
+                    Only allowlisted hex colors, safe asset paths, and bounded
+                    radius values apply.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -463,7 +498,10 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
 
       {/* Loading, Empty & Error States */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <LoadingState label="Loading sample" description="Spinner + live region" />
+        <LoadingState
+          label="Loading sample"
+          description="Spinner + live region"
+        />
         <EmptyState
           title="No items yet"
           description="Static empty state placeholder."

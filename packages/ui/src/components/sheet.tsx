@@ -32,8 +32,9 @@ const SIDE_CLASSES: Record<"top" | "bottom" | "left" | "right", string> = {
   right: "inset-y-0 right-0 h-full w-80 max-w-[90vw] border-l",
 };
 
-export interface SheetContentProps
-  extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+export interface SheetContentProps extends React.ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> {
   side?: "top" | "bottom" | "left" | "right";
 }
 
@@ -82,7 +83,10 @@ export function SheetFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
+      className={cn(
+        "mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+        className,
+      )}
       {...props}
     />
   );

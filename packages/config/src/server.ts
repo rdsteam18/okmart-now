@@ -1,7 +1,7 @@
 import "server-only";
 
-import { z } from "zod";
-import { type RuntimeEnvironment, type ServerServiceName } from "./defaults";
+import type { z } from "zod";
+import type { RuntimeEnvironment, ServerServiceName } from "./defaults";
 import {
   authEnvSchema,
   cloudinaryEnvSchema,
@@ -46,7 +46,9 @@ export function getRuntimeEnvironment(
   return parsed.success ? parsed.data : "development";
 }
 
-export function getDatabaseConfig(env: EnvSource = process.env): DatabaseConfig {
+export function getDatabaseConfig(
+  env: EnvSource = process.env,
+): DatabaseConfig {
   return parseService("database", databaseEnvSchema, env);
 }
 
@@ -66,7 +68,9 @@ export function getCloudinaryConfig(
   return parseService("cloudinary", cloudinaryEnvSchema, env);
 }
 
-export function getRazorpayConfig(env: EnvSource = process.env): RazorpayConfig {
+export function getRazorpayConfig(
+  env: EnvSource = process.env,
+): RazorpayConfig {
   return parseService("razorpay", razorpayEnvSchema, env);
 }
 

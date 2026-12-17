@@ -11,7 +11,8 @@ export class ConfigValidationError extends Error {
   readonly invalidKeys: string[];
 
   constructor(scope: string, invalidKeys: string[], details: string[]) {
-    const safeSummary = details.length > 0 ? details.join("; ") : "Invalid configuration";
+    const safeSummary =
+      details.length > 0 ? details.join("; ") : "Invalid configuration";
     super(`[${scope}] Configuration error: ${safeSummary}`);
     this.name = "ConfigValidationError";
     this.scope = scope;
@@ -64,7 +65,8 @@ export const httpUrlSchema = z
     if (!normalized) {
       ctx.addIssue({
         code: "custom",
-        message: "Must be a valid http:// or https:// URL without embedded credentials",
+        message:
+          "Must be a valid http:// or https:// URL without embedded credentials",
       });
       return z.NEVER;
     }
@@ -81,7 +83,8 @@ export const optionalHttpUrlSchema = z
     if (!normalized) {
       ctx.addIssue({
         code: "custom",
-        message: "Must be a valid http:// or https:// URL without embedded credentials",
+        message:
+          "Must be a valid http:// or https:// URL without embedded credentials",
       });
       return z.NEVER;
     }

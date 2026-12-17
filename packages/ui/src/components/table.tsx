@@ -21,7 +21,10 @@ export const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn("border-b border-[var(--okmart-border)] bg-[var(--okmart-muted)]", className)}
+    className={cn(
+      "border-b border-[var(--okmart-border)] bg-[var(--okmart-muted)]",
+      className,
+    )}
     {...props}
   />
 ));

@@ -12,14 +12,14 @@ Shared UI package (`@okmart/ui`) built on **Modern Emerald** tokens, bundled ope
 
 ## Design Token Conventions
 
-| Token | Light | Dark | Role |
-| --- | --- | --- | --- |
-| `--okmart-bg` | `#F0FDF9` | `#101816` | Page background |
-| `--okmart-surface` | `#FFFFFF` | `#1C2824` | Card / surface |
-| `--okmart-fg` | `#18251F` | `#F1F5F3` | Primary text |
-| `--okmart-primary` | `#047857` | `#6EE7B7` | Primary brand action |
+| Token                | Light     | Dark      | Role                                                        |
+| -------------------- | --------- | --------- | ----------------------------------------------------------- |
+| `--okmart-bg`        | `#F0FDF9` | `#101816` | Page background                                             |
+| `--okmart-surface`   | `#FFFFFF` | `#1C2824` | Card / surface                                              |
+| `--okmart-fg`        | `#18251F` | `#F1F5F3` | Primary text                                                |
+| `--okmart-primary`   | `#047857` | `#6EE7B7` | Primary brand action                                        |
 | `--okmart-secondary` | `#FBBF24` | `#FBBF24` | Secondary highlight (uses dark ink `--okmart-secondary-fg`) |
-| `--okmart-radius` | `12px` | `12px` | Default corner radius |
+| `--okmart-radius`    | `12px`    | `12px`    | Default corner radius                                       |
 
 Semantic state tokens cover `--okmart-success*`, `--okmart-warning*`, `--okmart-error*`, `--okmart-info*`, and `--okmart-disabled-*`, plus spacing, typography, shadows, motion durations (`prefers-reduced-motion` aware), and z-index layers.
 
@@ -56,7 +56,7 @@ import {
 } from "@okmart/ui";
 ```
 
-*(Note: Theme configuration is static/local in this phase; database-backed merchant theme editing, publishing, and rollback will be added later.)*
+_(Note: Theme configuration is static/local in this phase; database-backed merchant theme editing, publishing, and rollback will be added later.)_
 
 ## Local Component Preview
 

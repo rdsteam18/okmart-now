@@ -23,7 +23,10 @@ export function Pagination({
   return (
     <nav
       aria-label="Pagination"
-      className={cn("flex flex-wrap items-center justify-center gap-1.5", className)}
+      className={cn(
+        "flex flex-wrap items-center justify-center gap-1.5",
+        className,
+      )}
     >
       <Button
         variant="outline"
