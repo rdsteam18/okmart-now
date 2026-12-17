@@ -154,5 +154,5 @@ pnpm test:e2e          # Sequential Playwright Chromium + axe-core checks
 
 ## Development Status
 
-- **Current Phase:** B3.2 — Storefront shell (`B3.1`, `91c1966`) and configuration-driven dynamic homepage (`B3.2`) implemented & locally verified with demonstration fixtures (see [docs/project-status.md](./docs/project-status.md))
-- **Next:** Remaining Phase B3 frontend implementation (`B3.3`–`B3.11` in [docs/development-roadmap.md](./docs/development-roadmap.md))
+- **Current Phase:** B3.3 — Storefront shell (`B3.1`, `91c1966`), dynamic homepage (`B3.2`, `64dd7db`), and catalog browsing, search, filters, sorting, and pagination (`B3.3`) implemented & locally verified with demonstration fixtures (see [docs/project-status.md](./docs/project-status.md))
+- **Next:** Remaining Phase B3 frontend implementation (`B3.4`–`B3.11` in [docs/development-roadmap.md](./docs/development-roadmap.md))

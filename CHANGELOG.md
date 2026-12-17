@@ -2,7 +2,14 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.2
+## [Unreleased] — Phase B3.3
+
+- Implemented functional catalog routes in `apps/storefront` (`/categories`, `/category/[slug]`, `/brands`, `/brand/[slug]`, `/offers`, `/search`, and `/api/catalog/suggestions`) backed by pure query, filter, sort, and pagination helpers (`queryCatalogProducts`, `parseCatalogSearchParams`, `buildCatalogSearchQueryString`) and `force-dynamic` runtime gating.
+- Extended the `50`-product / `12`-category / `8`-brand demo catalog with nested subcategories, bilingual category descriptions, synthetic SKUs/barcodes, Hindi/Hinglish aliases (`doodh`/`दूध`, `aloo`/`आलू`, `tamatar`/`टमाटर`, `chawal`/`चावल`, `atta`/`आटा`, `chini`/`चीनी`, `pyaz`/`प्याज`), and configured popular starter presets (`DEMO_POPULAR_SEARCHES`).
+- Added pure search matching and deterministic relevance ranking (`normalizeSearchText` with Devanagari nukta normalization, `scoreProductMatch`, `scoreCategoryMatch`, `scoreBrandMatch`, `buildSearchSuggestions`) and upgraded `SearchBar` to an accessible ARIA `combobox` with ~250ms debounced suggestions, `AbortController`/sequence stale-result protection, recent searches history, keyboard navigation, and click-outside dismissal.
+- Built reusable catalog UI (`CatalogLayout`, `CategorySidebar`, `CatalogFilters`, `MobileFilterSheet`, `ActiveFilters`, `SortControl`, `CatalogToolbar`, `ProductGrid`, `CatalogPagination` with URL-synced `Load more` (`24`/page) and crawlable links, `CatalogEmptyState`) synchronized with existing `ProductCard` and Zustand demo cart/wishlist state.
+
+## Phase B3.2 — Dynamic Storefront Homepage (`64dd7db`)
 
 - Implemented configuration-driven Storefront homepage architecture (`HomepageRenderer`, `validateHomepageConfig`, `validateHomepageSections`) supporting `10` section types (`hero_carousel`, `promo_banner`, `category_grid`, `daily_deals`, `product_collection`, `best_sellers`, `buy_again`, `brand_collection`, `recommendations`, `merchant_benefits`).
 - Built reusable storefront components (`HeroCarousel`, `CategoryGrid`, `CategoryCard`, `ProductCard`, `ProductCollectionSection`, `ProductCollectionSkeleton`, `BrandCollection`, `MerchantBenefitsSection`, `PromoBannerSection`, `CartContents`).

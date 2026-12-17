@@ -8,148 +8,402 @@ import type { HomepageConfig } from "../homepage/types";
 
 export const DEMO_CATALOG_NOTICE = "DEMONSTRATION_DATA_ONLY";
 
+export interface PopularSearchPreset {
+  query: string;
+  label: { en: string; hi: string };
+}
+
+/**
+ * Explicitly configured starter search presets (not derived from analytics).
+ */
+export const DEMO_POPULAR_SEARCHES: PopularSearchPreset[] = [
+  { query: "milk", label: { en: "Milk (Doodh)", hi: "दूध" } },
+  { query: "tomato", label: { en: "Tomatoes (Tamatar)", hi: "टमाटर" } },
+  { query: "atta", label: { en: "Wheat Atta", hi: "आटा" } },
+  { query: "rice", label: { en: "Basmati Rice", hi: "बासमती चावल" } },
+  { query: "sugar", label: { en: "Sugar (Chini)", hi: "चीनी" } },
+  { query: "tea", label: { en: "Leaf Tea (Chai)", hi: "चाय पत्ती" } },
+];
+
 export const DEMO_CATEGORIES: Category[] = [
   {
     slug: "fruits-vegetables",
     name: { en: "Fruits & Vegetables", hi: "फल और सब्ज़ियाँ" },
+    description: {
+      en: "Daily kitchen vegetables, seasonal fruits, and fresh herbs.",
+      hi: "दैनिक रसोई सब्ज़ियाँ, मौसमी फल और ताज़ा हर्ब्स।",
+    },
     image: {
       src: "/images/demo/categories/fruits-vegetables.png",
       alt: { en: "Fruits and vegetables", hi: "फल और सब्ज़ियाँ" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "fresh-vegetables",
+        name: { en: "Fresh Vegetables", hi: "ताज़ा सब्ज़ियाँ" },
+        parentSlug: "fruits-vegetables",
+        order: 1,
+      },
+      {
+        slug: "fresh-fruits",
+        name: { en: "Fresh Fruits", hi: "ताज़ा फल" },
+        parentSlug: "fruits-vegetables",
+        order: 2,
+      },
+      {
+        slug: "herbs-seasonings",
+        name: { en: "Herbs & Seasonings", hi: "हर्ब्स और धनिया" },
+        parentSlug: "fruits-vegetables",
+        order: 3,
+      },
+    ],
     visible: true,
     order: 1,
   },
   {
     slug: "dairy-breakfast",
     name: { en: "Dairy & Breakfast", hi: "डेयरी और नाश्ता" },
+    description: {
+      en: "Fresh milk, curd, paneer, butter, and morning breakfast staples.",
+      hi: "ताज़ा दूध, दही, पनीर, मक्खन और सुबह के नाश्ते की सामग्री।",
+    },
     image: {
       src: "/images/demo/categories/dairy-breakfast.png",
       alt: { en: "Dairy and breakfast", hi: "डेयरी और नाश्ता" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "milk-curd",
+        name: { en: "Milk & Curd", hi: "दूध और दही" },
+        parentSlug: "dairy-breakfast",
+        order: 1,
+      },
+      {
+        slug: "paneer-butter",
+        name: { en: "Paneer & Butter", hi: "पनीर और मक्खन" },
+        parentSlug: "dairy-breakfast",
+        order: 2,
+      },
+      {
+        slug: "breakfast-cereals",
+        name: { en: "Breakfast & Oats", hi: "नाश्ता और ओट्स" },
+        parentSlug: "dairy-breakfast",
+        order: 3,
+      },
+    ],
     visible: true,
     order: 2,
   },
   {
     slug: "atta-rice-dal",
     name: { en: "Atta, Rice & Dal", hi: "आटा, चावल और दाल" },
+    description: {
+      en: "Whole wheat flour, aged basmati rice, pulses, and sugar.",
+      hi: "गेहूँ का आटा, बासमती चावल, दालें और चीनी।",
+    },
     image: {
       src: "/images/demo/categories/atta-rice-dal.png",
       alt: { en: "Atta, rice and dal", hi: "आटा, चावल और दाल" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "atta-flour",
+        name: { en: "Atta & Flours", hi: "आटा" },
+        parentSlug: "atta-rice-dal",
+        order: 1,
+      },
+      {
+        slug: "rice-sugar",
+        name: { en: "Rice & Sugar", hi: "चावल और चीनी" },
+        parentSlug: "atta-rice-dal",
+        order: 2,
+      },
+      {
+        slug: "dal-pulses",
+        name: { en: "Dal & Pulses", hi: "दाल और दलहन" },
+        parentSlug: "atta-rice-dal",
+        order: 3,
+      },
+    ],
     visible: true,
     order: 3,
   },
   {
     slug: "oil-ghee-masala",
     name: { en: "Oil, Ghee & Masala", hi: "तेल, घी और मसाले" },
+    description: {
+      en: "Cooking oils, cow ghee, whole spices, turmeric, and salt.",
+      hi: "खाना पकाने का तेल, शुद्ध घी, साबुत मसाले और नमक।",
+    },
     image: {
       src: "/images/demo/categories/oil-ghee-masala.png",
       alt: { en: "Oil, ghee and masala", hi: "तेल, घी और मसाले" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "cooking-oil-ghee",
+        name: { en: "Cooking Oil & Ghee", hi: "तेल और घी" },
+        parentSlug: "oil-ghee-masala",
+        order: 1,
+      },
+      {
+        slug: "spices-salt",
+        name: { en: "Spices & Salt", hi: "मसाले और नमक" },
+        parentSlug: "oil-ghee-masala",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 4,
   },
   {
     slug: "snacks-biscuits",
     name: { en: "Snacks & Biscuits", hi: "नमकीन और बिस्कुट" },
+    description: {
+      en: "Potato chips, besan bhujia, roasted nuts, and biscuits.",
+      hi: "चिप्स, बेसन भुजिया, मूंगफली और बिस्कुट।",
+    },
     image: {
       src: "/images/demo/categories/snacks-biscuits.png",
       alt: { en: "Snacks and biscuits", hi: "नमकीन और बिस्कुट" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "chips-namkeen",
+        name: { en: "Chips & Namkeen", hi: "चिप्स और नमकीन" },
+        parentSlug: "snacks-biscuits",
+        order: 1,
+      },
+      {
+        slug: "biscuits-crackers",
+        name: { en: "Biscuits & Crackers", hi: "बिस्कुट और क्रैकर्स" },
+        parentSlug: "snacks-biscuits",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 5,
   },
   {
     slug: "cold-drinks-juices",
     name: { en: "Cold Drinks & Juices", hi: "कोल्ड ड्रिंक्स और जूस" },
+    description: {
+      en: "Fruit juices, coconut water, and sparkling refreshments.",
+      hi: "फ्रूट जूस, नारियल पानी और ठंडे पेय।",
+    },
     image: {
       src: "/images/demo/categories/cold-drinks-juices.png",
       alt: { en: "Cold drinks and juices", hi: "कोल्ड ड्रिंक्स और जूस" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "fruit-juices",
+        name: {
+          en: "Fruit Juices & Coconut Water",
+          hi: "फ्रूट जूस और नारियल पानी",
+        },
+        parentSlug: "cold-drinks-juices",
+        order: 1,
+      },
+      {
+        slug: "sodas-refreshers",
+        name: { en: "Sodas & Refreshers", hi: "सोडा और रिफ़्रेशर" },
+        parentSlug: "cold-drinks-juices",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 6,
   },
   {
     slug: "tea-coffee",
     name: { en: "Tea & Coffee", hi: "चाय और कॉफ़ी" },
+    description: {
+      en: "Assam leaf tea, masala chai blends, green tea, and coffee.",
+      hi: "असम चाय पत्ती, मसाला चाय, ग्रीन टी और कॉफ़ी।",
+    },
     image: {
       src: "/images/demo/categories/tea-coffee.png",
       alt: { en: "Tea and coffee", hi: "चाय और कॉफ़ी" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "tea-blends",
+        name: { en: "Tea & Green Tea", hi: "चाय और ग्रीन टी" },
+        parentSlug: "tea-coffee",
+        order: 1,
+      },
+      {
+        slug: "coffee",
+        name: { en: "Instant Coffee", hi: "कॉफ़ी" },
+        parentSlug: "tea-coffee",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 7,
   },
   {
     slug: "bakery",
     name: { en: "Bakery", hi: "बेकरी" },
+    description: {
+      en: "Sandwich breads, bakery pav, and crispy tea-time rusks.",
+      hi: "सैंडविच ब्रेड, बेकरी पाव और क्रिस्पी रस्क।",
+    },
     image: {
       src: "/images/demo/categories/bakery.png",
       alt: { en: "Bakery items", hi: "बेकरी उत्पाद" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "breads-buns",
+        name: { en: "Breads & Pav", hi: "ब्रेड और पाव" },
+        parentSlug: "bakery",
+        order: 1,
+      },
+      {
+        slug: "rusk-toast",
+        name: { en: "Rusk & Toast", hi: "रस्क और टोस्ट" },
+        parentSlug: "bakery",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 8,
   },
   {
     slug: "personal-care",
     name: { en: "Personal Care", hi: "पर्सनल केयर" },
+    description: {
+      en: "Everyday bath soaps, shampoo, oral care, and handwash.",
+      hi: "स्नान साबुन, शैम्पू, टूथपेस्ट और हैंडवॉश।",
+    },
     image: {
       src: "/images/demo/categories/personal-care.png",
       alt: { en: "Personal care", hi: "पर्सनल केयर" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "bath-hair",
+        name: { en: "Bath, Hair & Handwash", hi: "साबुन, शैम्पू और हैंडवॉश" },
+        parentSlug: "personal-care",
+        order: 1,
+      },
+      {
+        slug: "oral-care",
+        name: { en: "Oral Care", hi: "ओरल केयर" },
+        parentSlug: "personal-care",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 9,
   },
   {
     slug: "household-essentials",
     name: { en: "Household Essentials", hi: "घरेलू सामान" },
+    description: {
+      en: "Kitchen tissues, trash bags, food foil, and AA batteries.",
+      hi: "किचन पेपर, कचरा बैग, फ़ॉइल और बैटरी।",
+    },
     image: {
       src: "/images/demo/categories/household-essentials.png",
       alt: { en: "Household essentials", hi: "घरेलू सामान" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "kitchen-wraps",
+        name: { en: "Paper & Wraps", hi: "किचन पेपर और रैप" },
+        parentSlug: "household-essentials",
+        order: 1,
+      },
+      {
+        slug: "batteries-utility",
+        name: { en: "Batteries & Utility", hi: "बैटरी और उपयोगिता" },
+        parentSlug: "household-essentials",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 10,
   },
   {
     slug: "baby-care",
     name: { en: "Baby Care", hi: "बेबी केयर" },
+    description: {
+      en: "Gentle wipes, tear-free body wash, and soft diapers.",
+      hi: "बेबी वाइप्स, बॉडी वॉश और डायपर।",
+    },
     image: {
       src: "/images/demo/categories/baby-care.png",
       alt: { en: "Baby care", hi: "बेबी केयर" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "wipes-wash",
+        name: { en: "Wipes & Bath Wash", hi: "वाइप्स और वॉश" },
+        parentSlug: "baby-care",
+        order: 1,
+      },
+      {
+        slug: "diapers",
+        name: { en: "Baby Diapers", hi: "बेबी डायपर" },
+        parentSlug: "baby-care",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 11,
   },
   {
     slug: "cleaning-supplies",
     name: { en: "Cleaning Supplies", hi: "सफ़ाई उत्पाद" },
+    description: {
+      en: "Dishwash gel, liquid laundry detergent, and floor cleaner.",
+      hi: "डिशवॉश जेल, लॉन्ड्री डिटर्जेंट और फ़्लोर क्लीनर।",
+    },
     image: {
       src: "/images/demo/categories/cleaning-supplies.png",
       alt: { en: "Cleaning supplies", hi: "सफ़ाई उत्पाद" },
       width: 240,
       height: 240,
     },
+    subcategories: [
+      {
+        slug: "dishwash-floor",
+        name: { en: "Dishwash & Floor Cleaners", hi: "डिशवॉश और फ़्लोर क्लीनर" },
+        parentSlug: "cleaning-supplies",
+        order: 1,
+      },
+      {
+        slug: "laundry-care",
+        name: { en: "Laundry Care", hi: "लॉन्ड्री केयर" },
+        parentSlug: "cleaning-supplies",
+        order: 2,
+      },
+    ],
     visible: true,
     order: 12,
   },
@@ -457,14 +711,15 @@ const PRODUCT_SEEDS: SeedProductSpec[] = [
   },
   {
     id: "p-15",
-    slug: "thick-poha-flakes",
-    en: "Thick Poha Rice Flakes",
-    hi: "पोहा",
+    slug: "refined-white-sugar",
+    en: "Refined White Sugar (Chini)",
+    hi: "शुद्ध चीनी",
     brandSlug: "harvest-gold",
     brandName: "Harvest Gold",
     categorySlug: "atta-rice-dal",
-    unit: "500 g",
-    price: 4600,
+    unit: "1 kg",
+    price: 4800,
+    mrp: 5500,
     lowStock: true,
   },
 
@@ -911,7 +1166,213 @@ const PRODUCT_SEEDS: SeedProductSpec[] = [
   },
 ];
 
-export const DEMO_PRODUCTS: Product[] = PRODUCT_SEEDS.map((seed) => {
+const PRODUCT_METADATA: Record<
+  string,
+  { subcategorySlug: string; aliases: string[] }
+> = {
+  "p-01": {
+    subcategorySlug: "fresh-vegetables",
+    aliases: ["tamatar", "टमाटर", "tomato", "tomatoes", "sabzi"],
+  },
+  "p-02": {
+    subcategorySlug: "fresh-vegetables",
+    aliases: ["pyaz", "pyaaz", "प्याज", "प्याज़", "kanda", "onion", "onions"],
+  },
+  "p-03": {
+    subcategorySlug: "fresh-vegetables",
+    aliases: ["aloo", "alu", "आलू", "potato", "potatoes", "batata"],
+  },
+  "p-04": {
+    subcategorySlug: "fresh-fruits",
+    aliases: ["kela", "केला", "केले", "banana", "bananas", "fruit"],
+  },
+  "p-05": {
+    subcategorySlug: "herbs-seasonings",
+    aliases: ["dhania", "dhaniya", "धनिया", "coriander", "cilantro"],
+  },
+  "p-06": {
+    subcategorySlug: "milk-curd",
+    aliases: ["dudh", "doodh", "दूध", "milk", "toned milk", "dairy"],
+  },
+  "p-07": {
+    subcategorySlug: "paneer-butter",
+    aliases: ["paneer", "पनीर", "cottage cheese", "malai paneer"],
+  },
+  "p-08": {
+    subcategorySlug: "paneer-butter",
+    aliases: ["makkhan", "makhan", "मक्खन", "butter"],
+  },
+  "p-09": {
+    subcategorySlug: "milk-curd",
+    aliases: ["dahi", "दही", "curd", "yogurt"],
+  },
+  "p-10": {
+    subcategorySlug: "breakfast-cereals",
+    aliases: ["oats", "ओट्स", "breakfast", "nashta"],
+  },
+  "p-11": {
+    subcategorySlug: "atta-flour",
+    aliases: ["atta", "aata", "आटा", "flour", "wheat flour", "gehun"],
+  },
+  "p-12": {
+    subcategorySlug: "rice-sugar",
+    aliases: ["chawal", "चावल", "rice", "basmati"],
+  },
+  "p-13": {
+    subcategorySlug: "dal-pulses",
+    aliases: ["toor dal", "arhar dal", "दाल", "dal", "lentils"],
+  },
+  "p-14": {
+    subcategorySlug: "dal-pulses",
+    aliases: ["moong dal", "mung dal", "दाल", "dal"],
+  },
+  "p-15": {
+    subcategorySlug: "rice-sugar",
+    aliases: ["sugar", "chini", "cheeni", "चीनी", "shakkar", "शक्कर"],
+  },
+  "p-16": {
+    subcategorySlug: "cooking-oil-ghee",
+    aliases: ["tel", "तेल", "oil", "cooking oil", "sunflower oil"],
+  },
+  "p-17": {
+    subcategorySlug: "cooking-oil-ghee",
+    aliases: ["ghee", "घी", "cow ghee", "shudh ghee"],
+  },
+  "p-18": {
+    subcategorySlug: "spices-salt",
+    aliases: ["haldi", "हल्दी", "turmeric", "masala"],
+  },
+  "p-19": {
+    subcategorySlug: "spices-salt",
+    aliases: ["jeera", "jira", "जीरा", "cumin", "masala"],
+  },
+  "p-20": {
+    subcategorySlug: "spices-salt",
+    aliases: ["namak", "नमक", "salt", "iodized salt"],
+  },
+  "p-21": {
+    subcategorySlug: "chips-namkeen",
+    aliases: ["chips", "चिप्स", "namkeen", "snacks"],
+  },
+  "p-22": {
+    subcategorySlug: "biscuits-crackers",
+    aliases: ["biscuit", "biscuits", "बिस्कुट", "digestive"],
+  },
+  "p-23": {
+    subcategorySlug: "chips-namkeen",
+    aliases: ["bhujia", "भुजिया", "sev", "namkeen"],
+  },
+  "p-24": {
+    subcategorySlug: "chips-namkeen",
+    aliases: ["moongfali", "mungfali", "मूंगफली", "peanuts"],
+  },
+  "p-25": {
+    subcategorySlug: "biscuits-crackers",
+    aliases: ["crackers", "biscuit", "jeera biscuit"],
+  },
+  "p-26": {
+    subcategorySlug: "fruit-juices",
+    aliases: ["juice", "जूस", "fruit juice", "cold drink"],
+  },
+  "p-27": {
+    subcategorySlug: "sodas-refreshers",
+    aliases: ["soda", "nimbu", "lime", "cold drink"],
+  },
+  "p-28": {
+    subcategorySlug: "fruit-juices",
+    aliases: ["nariyal pani", "नारियल पानी", "coconut water"],
+  },
+  "p-29": {
+    subcategorySlug: "fruit-juices",
+    aliases: ["aam ras", "mango juice", "aam", "mango"],
+  },
+  "p-30": {
+    subcategorySlug: "tea-blends",
+    aliases: ["chai", "chay", "चाय", "tea", "chai patti"],
+  },
+  "p-31": {
+    subcategorySlug: "coffee",
+    aliases: ["coffee", "कॉफ़ी", "kafi"],
+  },
+  "p-32": {
+    subcategorySlug: "tea-blends",
+    aliases: ["green tea", "chai", "tulsi"],
+  },
+  "p-33": {
+    subcategorySlug: "tea-blends",
+    aliases: ["masala chai", "chai", "elaichi", "चाय"],
+  },
+  "p-34": {
+    subcategorySlug: "breads-buns",
+    aliases: ["bread", "ब्रेड", "sandwich bread"],
+  },
+  "p-35": {
+    subcategorySlug: "rusk-toast",
+    aliases: ["rusk", "रस्क", "toast", "papa"],
+  },
+  "p-36": {
+    subcategorySlug: "breads-buns",
+    aliases: ["pav", "पाव", "bun", "ladi pav"],
+  },
+  "p-37": {
+    subcategorySlug: "bath-hair",
+    aliases: ["sabun", "साबुन", "soap", "bath soap"],
+  },
+  "p-38": {
+    subcategorySlug: "bath-hair",
+    aliases: ["shampoo", "शैम्पू", "hair wash"],
+  },
+  "p-39": {
+    subcategorySlug: "oral-care",
+    aliases: ["toothpaste", "टूथपेस्ट", "manjan", "paste"],
+  },
+  "p-40": {
+    subcategorySlug: "bath-hair",
+    aliases: ["handwash", "हैंडवॉश", "soap refill"],
+  },
+  "p-41": {
+    subcategorySlug: "kitchen-wraps",
+    aliases: ["garbage bag", "kachra bag", "trash bag"],
+  },
+  "p-42": {
+    subcategorySlug: "kitchen-wraps",
+    aliases: ["tissue", "paper towel", "टिश्यू"],
+  },
+  "p-43": {
+    subcategorySlug: "kitchen-wraps",
+    aliases: ["foil", "aluminium foil", "roti wrap"],
+  },
+  "p-44": {
+    subcategorySlug: "batteries-utility",
+    aliases: ["battery", "cell", "बैटरी", "aa battery"],
+  },
+  "p-45": {
+    subcategorySlug: "wipes-wash",
+    aliases: ["wipes", "baby wipes", "वाइप्स"],
+  },
+  "p-46": {
+    subcategorySlug: "wipes-wash",
+    aliases: ["baby wash", "baby soap"],
+  },
+  "p-47": {
+    subcategorySlug: "diapers",
+    aliases: ["diaper", "diapers", "डायपर"],
+  },
+  "p-48": {
+    subcategorySlug: "dishwash-floor",
+    aliases: ["dishwash", "bartan", "बर्तन", "vim"],
+  },
+  "p-49": {
+    subcategorySlug: "laundry-care",
+    aliases: ["detergent", "surf", "kapde", "डिटर्जेंट", "laundry"],
+  },
+  "p-50": {
+    subcategorySlug: "dishwash-floor",
+    aliases: ["floor cleaner", "poncha", "फ़्लोर क्लीनर", "phenyl"],
+  },
+};
+
+export const DEMO_PRODUCTS: Product[] = PRODUCT_SEEDS.map((seed, index) => {
   const inStock = seed.inStock !== false;
   const stockStatus = !inStock
     ? "out_of_stock"
@@ -944,6 +1405,9 @@ export const DEMO_PRODUCTS: Product[] = PRODUCT_SEEDS.map((seed) => {
     });
   }
 
+  const meta = PRODUCT_METADATA[seed.id];
+  const skuNumber = String(index + 1).padStart(3, "0");
+
   return {
     id: seed.id,
     slug: seed.slug,
@@ -951,6 +1415,10 @@ export const DEMO_PRODUCTS: Product[] = PRODUCT_SEEDS.map((seed) => {
     brandSlug: seed.brandSlug,
     brandName: seed.brandName,
     categorySlug: seed.categorySlug,
+    subcategorySlug: meta?.subcategorySlug,
+    sku: `OKM-${skuNumber}`,
+    barcode: `890999000${skuNumber}0`,
+    aliases: meta?.aliases ?? [],
     image: {
       src: `/images/demo/products/${seed.categorySlug}.png`,
       alt: { en: seed.en, hi: seed.hi },

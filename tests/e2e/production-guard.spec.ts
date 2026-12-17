@@ -14,6 +14,24 @@ test.describe("Production preview route protection", () => {
       const preview = await page.goto(`${server.baseUrl}/dev-preview`);
       expect(preview?.status()).toBe(404);
       await expect(page.getByText("Color Tokens")).toHaveCount(0);
+
+      // Production demo catalog gate: /categories and suggestions stay empty without OKMART_ALLOW_DEMO_CATALOG
+      await page.goto(`${server.baseUrl}/categories`);
+      await expect(
+        page.getByText("Storefront Ready for Merchant Configuration"),
+      ).toBeVisible();
+      await expect(page.getByText("Fresh Red Tomatoes")).toHaveCount(0);
+
+      const sugRes = await page.request.get(
+        `${server.baseUrl}/api/catalog/suggestions?q=milk`,
+      );
+      expect(sugRes.status()).toBe(200);
+      const sugJson = (await sugRes.json()) as {
+        isDemoMode: boolean;
+        products: unknown[];
+      };
+      expect(sugJson.isDemoMode).toBe(false);
+      expect(sugJson.products).toHaveLength(0);
     } finally {
       await server.stop();
     }

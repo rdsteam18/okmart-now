@@ -1,12 +1,28 @@
-import type { Brand, Category, Product } from "../catalog/types";
+import {
+  type RawCatalogSearchParams,
+  parseCatalogSearchParams,
+  queryCatalogProducts,
+} from "../catalog/query";
+import { buildSearchSuggestions } from "../catalog/search";
+import type {
+  Brand,
+  CatalogLocale,
+  CatalogQueryResult,
+  Category,
+  Product,
+  SearchSuggestionsResult,
+  Subcategory,
+} from "../catalog/types";
 import {
   DEMO_BRANDS,
   DEMO_CATEGORIES,
   DEMO_COLLECTIONS,
   DEMO_HOMEPAGE_CONFIG,
+  DEMO_POPULAR_SEARCHES,
   DEMO_PRODUCTS,
+  type PopularSearchPreset,
 } from "../data/demo-catalog";
-import type { HomepageConfig } from "../homepage/types";
+import type { HeroBannerConfig, HomepageConfig } from "../homepage/types";
 import { validateHomepageConfig } from "../homepage/validator";
 
 export interface StorefrontHomepageData {
@@ -21,6 +37,53 @@ export interface StorefrontHomepageData {
   productsByCategory: Record<string, Product[]>;
 }
 
+export interface CatalogSnapshot {
+  isDemoMode: boolean;
+  hasDatabaseConnection: boolean;
+  categories: Category[];
+  brands: Brand[];
+  products: Product[];
+  banners: HeroBannerConfig[];
+  popularSearches: PopularSearchPreset[];
+}
+
+export interface CategoryListingData {
+  isDemoMode: boolean;
+  notFound: boolean;
+  category?: Category;
+  activeSubcategory?: Subcategory;
+  allCategories: Category[];
+  allBrands: Brand[];
+  result?: CatalogQueryResult;
+}
+
+export interface BrandListingData {
+  isDemoMode: boolean;
+  notFound: boolean;
+  brand?: Brand;
+  allCategories: Category[];
+  allBrands: Brand[];
+  result?: CatalogQueryResult;
+}
+
+export interface OffersListingData {
+  isDemoMode: boolean;
+  banners: HeroBannerConfig[];
+  allCategories: Category[];
+  allBrands: Brand[];
+  result: CatalogQueryResult;
+}
+
+export interface SearchListingData {
+  isDemoMode: boolean;
+  hasQuery: boolean;
+  query: string;
+  popularSearches: PopularSearchPreset[];
+  allCategories: Category[];
+  allBrands: Brand[];
+  result: CatalogQueryResult;
+}
+
 /**
  * Prevents silently loading demonstration inventory when running a production
  * deployment without a configured merchant database.
@@ -32,7 +95,7 @@ export function isDemoCatalogAllowed(): boolean {
   return process.env.OKMART_ALLOW_DEMO_CATALOG === "true";
 }
 
-export function getStorefrontHomepageData(): StorefrontHomepageData {
+export function getCatalogSnapshot(): CatalogSnapshot {
   const hasDatabaseConnection = Boolean(process.env.DATABASE_URL?.trim());
   const useDemo = !hasDatabaseConnection && isDemoCatalogAllowed();
 
@@ -40,6 +103,34 @@ export function getStorefrontHomepageData(): StorefrontHomepageData {
     return {
       isDemoMode: false,
       hasDatabaseConnection,
+      categories: [],
+      brands: [],
+      products: [],
+      banners: [],
+      popularSearches: [],
+    };
+  }
+
+  return {
+    isDemoMode: true,
+    hasDatabaseConnection: false,
+    categories: DEMO_CATEGORIES.filter((c) => c.visible).sort(
+      (a, b) => a.order - b.order,
+    ),
+    brands: DEMO_BRANDS.filter((b) => b.visible),
+    products: DEMO_PRODUCTS,
+    banners: validateHomepageConfig(DEMO_HOMEPAGE_CONFIG).banners,
+    popularSearches: DEMO_POPULAR_SEARCHES,
+  };
+}
+
+export function getStorefrontHomepageData(): StorefrontHomepageData {
+  const snapshot = getCatalogSnapshot();
+
+  if (!snapshot.isDemoMode) {
+    return {
+      isDemoMode: false,
+      hasDatabaseConnection: snapshot.hasDatabaseConnection,
       hasPurchaseHistory: false,
       config: validateHomepageConfig({
         isDemoConfig: false,
@@ -59,7 +150,7 @@ export function getStorefrontHomepageData(): StorefrontHomepageData {
   const productsById: Record<string, Product> = {};
   const productsByCategory: Record<string, Product[]> = {};
 
-  for (const product of DEMO_PRODUCTS) {
+  for (const product of snapshot.products) {
     productsById[product.id] = product;
     const list = productsByCategory[product.categorySlug] ?? [];
     list.push(product);
@@ -92,12 +183,227 @@ export function getStorefrontHomepageData(): StorefrontHomepageData {
     hasDatabaseConnection: false,
     hasPurchaseHistory: false,
     config: validateHomepageConfig(DEMO_HOMEPAGE_CONFIG),
-    categories: DEMO_CATEGORIES.filter((c) => c.visible).sort(
-      (a, b) => a.order - b.order,
-    ),
-    brands: DEMO_BRANDS.filter((b) => b.visible),
+    categories: snapshot.categories,
+    brands: snapshot.brands,
     productsById,
     collectionsById,
     productsByCategory,
+  };
+}
+
+export function getCategoryListingData(
+  slug: string,
+  rawSearchParams: RawCatalogSearchParams,
+  locale: CatalogLocale,
+): CategoryListingData {
+  const snapshot = getCatalogSnapshot();
+  if (!snapshot.isDemoMode) {
+    return {
+      isDemoMode: false,
+      notFound: false,
+      allCategories: [],
+      allBrands: [],
+    };
+  }
+
+  const normalizedSlug = slug.trim().toLowerCase();
+  let matchedCategory = snapshot.categories.find(
+    (c) => c.slug === normalizedSlug,
+  );
+  let matchedSub: Subcategory | undefined;
+
+  if (!matchedCategory) {
+    for (const cat of snapshot.categories) {
+      const sub = cat.subcategories?.find((s) => s.slug === normalizedSlug);
+      if (sub) {
+        matchedCategory = cat;
+        matchedSub = sub;
+        break;
+      }
+    }
+  }
+
+  if (!matchedCategory) {
+    return {
+      isDemoMode: true,
+      notFound: true,
+      allCategories: snapshot.categories,
+      allBrands: snapshot.brands,
+    };
+  }
+
+  const parsed = parseCatalogSearchParams(rawSearchParams);
+  if (!matchedSub && parsed.subcategorySlug) {
+    matchedSub = matchedCategory.subcategories?.find(
+      (s) => s.slug === parsed.subcategorySlug,
+    );
+  }
+
+  const result = queryCatalogProducts({
+    products: snapshot.products,
+    categories: snapshot.categories,
+    brands: snapshot.brands,
+    query: {
+      ...parsed,
+      categorySlug: matchedCategory.slug,
+      subcategorySlug: matchedSub?.slug,
+    },
+    locale,
+  });
+
+  return {
+    isDemoMode: true,
+    notFound: false,
+    category: matchedCategory,
+    activeSubcategory: matchedSub,
+    allCategories: snapshot.categories,
+    allBrands: snapshot.brands,
+    result,
+  };
+}
+
+export function getBrandListingData(
+  slug: string,
+  rawSearchParams: RawCatalogSearchParams,
+  locale: CatalogLocale,
+): BrandListingData {
+  const snapshot = getCatalogSnapshot();
+  if (!snapshot.isDemoMode) {
+    return {
+      isDemoMode: false,
+      notFound: false,
+      allCategories: [],
+      allBrands: [],
+    };
+  }
+
+  const normalizedSlug = slug.trim().toLowerCase();
+  const brand = snapshot.brands.find((b) => b.slug === normalizedSlug);
+
+  if (!brand) {
+    return {
+      isDemoMode: true,
+      notFound: true,
+      allCategories: snapshot.categories,
+      allBrands: snapshot.brands,
+    };
+  }
+
+  const parsed = parseCatalogSearchParams(rawSearchParams);
+  const result = queryCatalogProducts({
+    products: snapshot.products,
+    categories: snapshot.categories,
+    brands: snapshot.brands,
+    query: {
+      ...parsed,
+      brandSlug: brand.slug,
+    },
+    locale,
+  });
+
+  return {
+    isDemoMode: true,
+    notFound: false,
+    brand,
+    allCategories: snapshot.categories,
+    allBrands: snapshot.brands,
+    result,
+  };
+}
+
+export function getOffersListingData(
+  rawSearchParams: RawCatalogSearchParams,
+  locale: CatalogLocale,
+): OffersListingData {
+  const snapshot = getCatalogSnapshot();
+  const parsed = parseCatalogSearchParams(rawSearchParams, {
+    offersOnly: true,
+    sort: "discount_desc",
+  });
+
+  const result = queryCatalogProducts({
+    products: snapshot.products,
+    categories: snapshot.categories,
+    brands: snapshot.brands,
+    query: {
+      ...parsed,
+      offersOnly: true,
+    },
+    locale,
+  });
+
+  return {
+    isDemoMode: snapshot.isDemoMode,
+    banners: snapshot.banners,
+    allCategories: snapshot.categories,
+    allBrands: snapshot.brands,
+    result,
+  };
+}
+
+export function getSearchListingData(
+  rawSearchParams: RawCatalogSearchParams,
+  locale: CatalogLocale,
+): SearchListingData {
+  const snapshot = getCatalogSnapshot();
+  const parsed = parseCatalogSearchParams(rawSearchParams, {
+    sort: "relevance",
+  });
+  const queryText = parsed.q ?? "";
+  const hasQuery = queryText.trim().length > 0;
+
+  const result = hasQuery
+    ? queryCatalogProducts({
+        products: snapshot.products,
+        categories: snapshot.categories,
+        brands: snapshot.brands,
+        query: parsed,
+        locale,
+      })
+    : queryCatalogProducts({
+        products: [],
+        categories: snapshot.categories,
+        brands: snapshot.brands,
+        query: { ...parsed, q: "" },
+        locale,
+      });
+
+  return {
+    isDemoMode: snapshot.isDemoMode,
+    hasQuery,
+    query: queryText,
+    popularSearches: snapshot.popularSearches,
+    allCategories: snapshot.categories,
+    allBrands: snapshot.brands,
+    result,
+  };
+}
+
+export function getCatalogSuggestionsData(
+  rawQuery: string,
+  locale: CatalogLocale,
+): SearchSuggestionsResult {
+  const snapshot = getCatalogSnapshot();
+  if (!snapshot.isDemoMode) {
+    return {
+      isDemoMode: false,
+      query: "",
+      products: [],
+      categories: [],
+      brands: [],
+    };
+  }
+
+  const built = buildSearchSuggestions({
+    products: snapshot.products,
+    categories: snapshot.categories,
+    brands: snapshot.brands,
+    rawQuery,
+    locale,
+  });
+
+  return {
+    isDemoMode: true,
+    ...built,
   };
 }

@@ -106,6 +106,83 @@ export interface StorefrontDictionary {
     demoNotice: string;
     clearDemoCart: string;
   };
+  catalog: {
+    breadcrumbHome: string;
+    categoriesTitle: string;
+    categoriesSubtitle: string;
+    allSubcategories: string;
+    subcategoriesHeading: string;
+    brandsTitle: string;
+    brandsSubtitle: string;
+    brandSearchLabel: string;
+    brandSearchPlaceholder: string;
+    noBrandsMatch: string;
+    offersTitle: string;
+    offersSubtitle: string;
+    dailyDealsBadge: string;
+    searchTitle: string;
+    searchResultsFor: string;
+    missingQueryTitle: string;
+    missingQueryDescription: string;
+    productsCountSingular: string;
+    productsCountPlural: string;
+    showingRangePrefix: string;
+    ofWord: string;
+    filtersButton: string;
+    filtersHeading: string;
+    filtersMobileDescription: string;
+    categoryLabel: string;
+    allCategoriesOption: string;
+    brandLabel: string;
+    allBrandsOption: string;
+    priceRangeLabel: string;
+    minPricePlaceholder: string;
+    maxPricePlaceholder: string;
+    invalidPriceRange: string;
+    inStockOnlyLabel: string;
+    discountedOnlyLabel: string;
+    applyFilters: string;
+    resetFilters: string;
+    removeFilterPrefix: string;
+    sortLabel: string;
+    sortOptions: {
+      relevance: string;
+      merchandising: string;
+      price_asc: string;
+      price_desc: string;
+      discount_desc: string;
+      name_asc: string;
+      name_desc: string;
+    };
+    loadMore: string;
+    loadingMore: string;
+    endOfResults: string;
+    previousPage: string;
+    nextPage: string;
+    pageLabel: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    emptyOffersTitle: string;
+    emptyOffersDescription: string;
+    noSearchResultsTitle: string;
+    noSearchResultsDescription: string;
+    suggestedSearchesHeading: string;
+    clearQuery: string;
+    matchedCategoriesHeading: string;
+    matchedBrandsHeading: string;
+  };
+  searchPanel: {
+    recentSearchesHeading: string;
+    clearRecentSearches: string;
+    popularSearchesHeading: string;
+    popularPresetNote: string;
+    productsHeading: string;
+    categoriesHeading: string;
+    brandsHeading: string;
+    noSuggestions: string;
+    searchAllFor: string;
+    suggestionsListLabel: string;
+  };
 }
 
 const EN_DICTIONARY: StorefrontDictionary = {
@@ -225,6 +302,91 @@ const EN_DICTIONARY: StorefrontDictionary = {
       "Temporary local selection only — does not reserve stock or calculate checkout totals.",
     clearDemoCart: "Clear demo cart",
   },
+  catalog: {
+    breadcrumbHome: "Home",
+    categoriesTitle: "All Grocery Categories",
+    categoriesSubtitle:
+      "Browse 12 demonstration grocery aisles and their subcategories.",
+    allSubcategories: "All items",
+    subcategoriesHeading: "Subcategories",
+    brandsTitle: "Browse Brands",
+    brandsSubtitle:
+      "Explore demonstration catalog brands. Brand listings do not imply commercial partnerships.",
+    brandSearchLabel: "Filter brands by name",
+    brandSearchPlaceholder: "Search brand names...",
+    noBrandsMatch: "No brands match your filter.",
+    offersTitle: "Offers & Daily Deals",
+    offersSubtitle:
+      "Products with sample MRP comparison savings and configured daily deal picks.",
+    dailyDealsBadge: "Daily Deals",
+    searchTitle: "Search Catalog",
+    searchResultsFor: "Results for",
+    missingQueryTitle: "Search groceries, brands, or staples",
+    missingQueryDescription:
+      "Enter a product name, Hindi or Hinglish term (such as doodh, tamatar, atta), SKU, or barcode.",
+    productsCountSingular: "product",
+    productsCountPlural: "products",
+    showingRangePrefix: "Showing",
+    ofWord: "of",
+    filtersButton: "Filters",
+    filtersHeading: "Filters",
+    filtersMobileDescription:
+      "Refine products by category, brand, price range, and availability.",
+    categoryLabel: "Category",
+    allCategoriesOption: "All categories",
+    brandLabel: "Brand",
+    allBrandsOption: "All brands",
+    priceRangeLabel: "Price range (₹)",
+    minPricePlaceholder: "Min ₹",
+    maxPricePlaceholder: "Max ₹",
+    invalidPriceRange: "Minimum price cannot exceed maximum price.",
+    inStockOnlyLabel: "In stock only",
+    discountedOnlyLabel: "Discounted items only",
+    applyFilters: "Apply filters",
+    resetFilters: "Reset filters",
+    removeFilterPrefix: "Remove filter",
+    sortLabel: "Sort by",
+    sortOptions: {
+      relevance: "Relevance",
+      merchandising: "Featured",
+      price_asc: "Price: Low to High",
+      price_desc: "Price: High to Low",
+      discount_desc: "Discount: High to Low",
+      name_asc: "Name: A–Z",
+      name_desc: "Name: Z–A",
+    },
+    loadMore: "Load more products",
+    loadingMore: "Loading more...",
+    endOfResults: "End of results — all matching products shown.",
+    previousPage: "Prev",
+    nextPage: "Next",
+    pageLabel: "Page",
+    emptyTitle: "No matching products found",
+    emptyDescription:
+      "Try clearing or adjusting your active price, brand, or stock filters.",
+    emptyOffersTitle: "No matching offer items found",
+    emptyOffersDescription:
+      "Adjust active filters or reset to view all demonstration deals.",
+    noSearchResultsTitle: "No products matched your search",
+    noSearchResultsDescription:
+      "Try checking the spelling, searching in Hinglish/Hindi, or picking a configured suggestion below.",
+    suggestedSearchesHeading: "Configured search suggestions",
+    clearQuery: "Clear search query",
+    matchedCategoriesHeading: "Matching categories",
+    matchedBrandsHeading: "Matching brands",
+  },
+  searchPanel: {
+    recentSearchesHeading: "Recent searches",
+    clearRecentSearches: "Clear history",
+    popularSearchesHeading: "Popular starter searches",
+    popularPresetNote: "Configured suggestions",
+    productsHeading: "Products",
+    categoriesHeading: "Categories",
+    brandsHeading: "Brands",
+    noSuggestions: "No instant matches — press Enter to search all items.",
+    searchAllFor: "Search all results for",
+    suggestionsListLabel: "Search suggestions",
+  },
 };
 
 const HI_DICTIONARY: StorefrontDictionary = {
@@ -341,6 +503,87 @@ const HI_DICTIONARY: StorefrontDictionary = {
     demoNotice:
       "केवल अस्थायी स्थानीय चयन — स्टॉक आरक्षित नहीं होता और चेकआउट कुल राशि अभी सक्रिय नहीं है।",
     clearDemoCart: "डेमो कार्ट साफ़ करें",
+  },
+  catalog: {
+    breadcrumbHome: "होम",
+    categoriesTitle: "सभी किराना श्रेणियाँ",
+    categoriesSubtitle: "12 प्रदर्शन किराना श्रेणियाँ और उनकी उप-श्रेणियाँ देखें।",
+    allSubcategories: "सभी उत्पाद",
+    subcategoriesHeading: "उप-श्रेणियाँ",
+    brandsTitle: "ब्रांड देखें",
+    brandsSubtitle:
+      "प्रदर्शन कैटलॉग ब्रांड देखें। ब्रांड सूची व्यावसायिक साझेदारी का संकेत नहीं देती।",
+    brandSearchLabel: "नाम से ब्रांड खोजें",
+    brandSearchPlaceholder: "ब्रांड नाम खोजें...",
+    noBrandsMatch: "कोई ब्रांड मेल नहीं खाया।",
+    offersTitle: "ऑफ़र और दैनिक डील्स",
+    offersSubtitle: "डेमो MRP तुलना बचत और चयनित दैनिक ऑफ़र वाले उत्पाद।",
+    dailyDealsBadge: "दैनिक ऑफ़र",
+    searchTitle: "कैटलॉग खोजें",
+    searchResultsFor: "खोज परिणाम",
+    missingQueryTitle: "किराना, ब्रांड या दैनिक सामान खोजें",
+    missingQueryDescription:
+      "उत्पाद का नाम, हिंदी या हिंग्लिश शब्द (जैसे दूध, टमाटर, आटा), SKU या बारकोड दर्ज करें।",
+    productsCountSingular: "उत्पाद",
+    productsCountPlural: "उत्पाद",
+    showingRangePrefix: "दिखाया जा रहा है",
+    ofWord: "में से",
+    filtersButton: "फ़िल्टर",
+    filtersHeading: "फ़िल्टर",
+    filtersMobileDescription:
+      "श्रेणी, ब्रांड, मूल्य सीमा और स्टॉक उपलब्धता के अनुसार फ़िल्टर करें।",
+    categoryLabel: "श्रेणी",
+    allCategoriesOption: "सभी श्रेणियाँ",
+    brandLabel: "ब्रांड",
+    allBrandsOption: "सभी ब्रांड",
+    priceRangeLabel: "मूल्य सीमा (₹)",
+    minPricePlaceholder: "न्यूनतम ₹",
+    maxPricePlaceholder: "अधिकतम ₹",
+    invalidPriceRange: "न्यूनतम मूल्य अधिकतम मूल्य से अधिक नहीं हो सकता।",
+    inStockOnlyLabel: "केवल स्टॉक में उपलब्ध",
+    discountedOnlyLabel: "केवल छूट वाले उत्पाद",
+    applyFilters: "फ़िल्टर लागू करें",
+    resetFilters: "फ़िल्टर हटाएँ",
+    removeFilterPrefix: "फ़िल्टर हटाएँ",
+    sortLabel: "क्रमबद्ध करें",
+    sortOptions: {
+      relevance: "प्रासंगिकता",
+      merchandising: "प्रमुख",
+      price_asc: "कीमत: कम से ज़्यादा",
+      price_desc: "कीमत: ज़्यादा से कम",
+      discount_desc: "छूट: ज़्यादा से कम",
+      name_asc: "नाम: A–Z",
+      name_desc: "नाम: Z–A",
+    },
+    loadMore: "और उत्पाद लोड करें",
+    loadingMore: "लोड हो रहा है...",
+    endOfResults: "सभी मेल खाने वाले उत्पाद दिखाए जा चुके हैं।",
+    previousPage: "पिछला",
+    nextPage: "अगला",
+    pageLabel: "पृष्ठ",
+    emptyTitle: "कोई मेल खाने वाला उत्पाद नहीं मिला",
+    emptyDescription: "सक्रिय मूल्य, ब्रांड या स्टॉक फ़िल्टर बदलें या रीसेट करें।",
+    emptyOffersTitle: "कोई ऑफ़र उत्पाद नहीं मिला",
+    emptyOffersDescription: "सभी डेमो ऑफ़र देखने के लिए फ़िल्टर रीसेट करें।",
+    noSearchResultsTitle: "आपकी खोज से कोई उत्पाद नहीं मिला",
+    noSearchResultsDescription:
+      "वर्तनी जांचें, हिंदी/हिंग्लिश में खोजें या नीचे दिए सुझाव चुनें।",
+    suggestedSearchesHeading: "सुझाए गए खोज शब्द",
+    clearQuery: "खोज साफ़ करें",
+    matchedCategoriesHeading: "मिलती श्रेणियाँ",
+    matchedBrandsHeading: "मिलते ब्रांड",
+  },
+  searchPanel: {
+    recentSearchesHeading: "हाल की खोजें",
+    clearRecentSearches: "इतिहास साफ़ करें",
+    popularSearchesHeading: "लोकप्रिय प्रारंभिक खोजें",
+    popularPresetNote: "कॉन्फ़िगर किए गए सुझाव",
+    productsHeading: "उत्पाद",
+    categoriesHeading: "श्रेणियाँ",
+    brandsHeading: "ब्रांड",
+    noSuggestions: "तुरंत मिलान नहीं — सभी परिणाम देखने के लिए Enter दबाएँ।",
+    searchAllFor: "सभी परिणाम खोजें",
+    suggestionsListLabel: "खोज सुझाव",
   },
 };
 

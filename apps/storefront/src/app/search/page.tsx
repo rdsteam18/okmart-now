@@ -1,29 +1,41 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/shell/placeholder-page";
+import { CatalogLayout } from "@/components/catalog/catalog-layout";
+import { SearchView } from "@/components/catalog/search-view";
+import { getSearchListingData } from "@/lib/adapters/storefront-data-adapter";
+import type { RawCatalogSearchParams } from "@/lib/catalog/query";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Search — OKmart Now",
+  title: "Search Catalog — OKmart Now",
+  description:
+    "Search demonstration grocery products by name, Hindi/Hinglish alias, brand, category, SKU, or barcode.",
   robots: { index: false, follow: false },
 };
 
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<RawCatalogSearchParams>;
 }) {
-  const { q } = await searchParams;
-  const query = typeof q === "string" ? q.trim() : "";
+  const rawParams = await searchParams;
+  const data = getSearchListingData(rawParams, "en");
 
   return (
-    <PlaceholderPage
-      title="Search"
-      description="Global product search foundation."
-      plannedPhase="Planned in B3.3"
-      extraNote={
-        query
-          ? `Search query received: "${query}". Product search, typo tolerance, and Hinglish matching will be added in B3.3.`
-          : "No search query entered yet. Use the header search bar to test query routing."
-      }
-    />
+    <CatalogLayout
+      title={{ en: "Search Catalog", hi: "कैटलॉग खोजें" }}
+      breadcrumbs={[{ label: { en: "Search", hi: "खोज" } }]}
+      isDemoMode={data.isDemoMode}
+    >
+      <SearchView
+        isDemoMode={data.isDemoMode}
+        hasQuery={data.hasQuery}
+        query={data.query}
+        popularSearches={data.popularSearches}
+        allCategories={data.allCategories}
+        allBrands={data.allBrands}
+        result={data.result}
+      />
+    </CatalogLayout>
   );
 }

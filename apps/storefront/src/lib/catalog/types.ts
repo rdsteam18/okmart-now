@@ -41,6 +41,10 @@ export interface Product {
   brandSlug: string;
   brandName: string;
   categorySlug: string;
+  subcategorySlug?: string;
+  sku?: string;
+  barcode?: string;
+  aliases?: string[];
   image: ProductImage;
   variants: ProductVariant[];
   defaultVariantId: string;
@@ -50,11 +54,20 @@ export interface Product {
   isDemoData: true;
 }
 
+export interface Subcategory {
+  slug: string;
+  name: LocalizedText;
+  parentSlug: string;
+  order: number;
+}
+
 export interface Category {
   slug: string;
   name: LocalizedText;
+  description?: LocalizedText;
   image: ProductImage;
   subcategoryRef?: string;
+  subcategories?: Subcategory[];
   visible: boolean;
   order: number;
 }
@@ -71,6 +84,77 @@ export interface MerchandisingCollection {
   slug: string;
   title: LocalizedText;
   productIds: string[];
+}
+
+export type CatalogSortOption =
+  | "relevance"
+  | "merchandising"
+  | "price_asc"
+  | "price_desc"
+  | "discount_desc"
+  | "name_asc"
+  | "name_desc";
+
+export interface CatalogQueryInput {
+  q?: string;
+  categorySlug?: string;
+  subcategorySlug?: string;
+  brandSlug?: string;
+  minPricePaise?: number;
+  maxPricePaise?: number;
+  inStockOnly?: boolean;
+  discountedOnly?: boolean;
+  offersOnly?: boolean;
+  sort?: CatalogSortOption;
+  page?: number;
+  pageSize?: number;
+  cumulative?: boolean;
+}
+
+export interface ValidatedCatalogQuery {
+  q: string;
+  categorySlug?: string;
+  subcategorySlug?: string;
+  brandSlug?: string;
+  minPricePaise?: number;
+  maxPricePaise?: number;
+  inStockOnly: boolean;
+  discountedOnly: boolean;
+  offersOnly: boolean;
+  sort: CatalogSortOption;
+  page: number;
+  pageSize: number;
+  cumulative: boolean;
+  hasInvalidPriceRange: boolean;
+  wasPageClamped: boolean;
+}
+
+export interface CatalogAvailableFacets {
+  categorySlugs: string[];
+  brandSlugs: string[];
+  minPricePaise: number;
+  maxPricePaise: number;
+}
+
+export interface CatalogQueryResult {
+  items: Product[];
+  totalCount: number;
+  totalPages: number;
+  page: number;
+  pageSize: number;
+  hasMore: boolean;
+  appliedQuery: ValidatedCatalogQuery;
+  matchedCategories: Category[];
+  matchedBrands: Brand[];
+  availableFacets: CatalogAvailableFacets;
+}
+
+export interface SearchSuggestionsResult {
+  isDemoMode: boolean;
+  query: string;
+  products: Product[];
+  categories: Category[];
+  brands: Brand[];
 }
 
 export type CatalogLocale = StorefrontLocale;

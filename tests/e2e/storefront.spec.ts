@@ -167,10 +167,11 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
     await runAxeCheck(page, "storefront-categories-light");
 
     // Empty search handling
-    const searchInput = page.getByRole("searchbox", {
+    const searchInput = page.getByRole("combobox", {
       name: /Search groceries/i,
     });
     await searchInput.focus();
+    await page.keyboard.press("Escape");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/categories$/);
     await expect(page.getByText("Enter a keyword to search.")).toBeVisible();
@@ -183,6 +184,7 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
 
     await page.getByRole("button", { name: "Clear search" }).click();
     await expect(searchInput).toHaveValue("");
+    await page.keyboard.press("Escape");
 
     // Location selector
     await page.getByRole("button", { name: /Deliver to/i }).click();
@@ -341,5 +343,144 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
     expect(hasOverflow).toBe(false);
 
     expect(errors).toEqual([]);
+  });
+
+  test("category directory, sidebar, brands, offers load-more, search suggestions, filters, and cart sync work", async ({
+    page,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // 1. Category directory -> subcategory link -> category listing + sidebar
+    await page.goto(`${server.baseUrl}/categories`);
+    await expect(
+      page.getByRole("heading", { name: "All Grocery Categories" }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "Fresh Vegetables" }).click();
+    await expect(page).toHaveURL(
+      /\/category\/fruits-vegetables\?sub=fresh-vegetables$/,
+    );
+    await expect(
+      page.getByRole("heading", { name: "Fresh Vegetables" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Fresh Red Tomatoes" }).first(),
+    ).toBeVisible();
+    await runAxeCheck(page, "storefront-category-light");
+
+    // Cart interaction from category listing syncs to header cart count
+    await page
+      .getByRole("button", { name: /ADD Fresh Red Tomatoes/i })
+      .first()
+      .click();
+    await expect(
+      page.getByRole("button", {
+        name: /Open cart drawer \(1 items in cart\)/i,
+      }),
+    ).toBeVisible();
+
+    // 2. Brands directory & listing
+    await page.goto(`${server.baseUrl}/brands`);
+    await expect(
+      page.getByRole("heading", { name: "Browse Brands" }),
+    ).toBeVisible();
+    const brandSearch = page.getByLabel("Filter brands by name");
+    await brandSearch.fill("PureDairy");
+    await expect(
+      page.getByRole("link", { name: /PureDairy \(Demo\)/i }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: /PureDairy \(Demo\)/i }).click();
+    await expect(page).toHaveURL(/\/brand\/pure-dairy$/);
+    await expect(
+      page.getByRole("heading", { name: "PureDairy (Demo)" }),
+    ).toBeVisible();
+
+    // 3. Offers page -> Load more pagination + Back navigation
+    await page.goto(`${server.baseUrl}/offers`);
+    await expect(
+      page.getByRole("heading", { name: "Offers & Daily Deals" }),
+    ).toBeVisible();
+    await expect(page.getByText(/Showing 24 of \d+ products/i)).toBeVisible();
+    await page.getByRole("button", { name: "Load more products" }).click();
+    await expect(page).toHaveURL(/\/offers\?.*page=2&more=1/);
+    await expect(
+      page.getByText("End of results — all matching products shown."),
+    ).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/offers$/);
+    await expect(page.getByText(/Showing 24 of \d+ products/i)).toBeVisible();
+
+    // 4. Debounced Hinglish search suggestions & keyboard navigation
+    const desktopCombobox = page.getByRole("combobox", {
+      name: /Search groceries/i,
+    });
+    await desktopCombobox.click();
+    await desktopCombobox.fill("doodh");
+    const suggestionsListbox = page.getByRole("listbox", {
+      name: "Search suggestions",
+    });
+    await expect(
+      suggestionsListbox.getByRole("option", { name: /Toned Fresh Milk/i }),
+    ).toBeVisible({ timeout: 5000 });
+    await page.keyboard.press("Escape");
+    await expect(suggestionsListbox).toBeHidden();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/search\?q=doodh/);
+    await expect(
+      page.getByRole("link", { name: "Toned Fresh Milk" }).first(),
+    ).toBeVisible();
+    // Preserved cart quantity across pages
+    await expect(
+      page.getByRole("button", {
+        name: /Open cart drawer \(1 items in cart\)/i,
+      }),
+    ).toBeVisible();
+
+    // Hindi query + no-results state
+    await page.goto(
+      `${server.baseUrl}/search?q=${encodeURIComponent("टमाटर")}`,
+    );
+    await expect(
+      page.getByRole("link", { name: "Fresh Red Tomatoes" }).first(),
+    ).toBeVisible();
+    await page.goto(`${server.baseUrl}/search?q=nonexistentgroceryxyz`);
+    await expect(
+      page.getByText("No products matched your search"),
+    ).toBeVisible();
+
+    // 5. Mobile category + filter sheet + zero overflow + dark axe scan
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`${server.baseUrl}/category/dairy-breakfast`);
+    await expect(page.locator("html")).toHaveClass(/dark/);
+
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(mobileOverflow).toBe(false);
+
+    await page.getByRole("button", { name: /Filters/i }).click();
+    const filterDialog = page.getByRole("dialog", { name: "Filters" });
+    await expect(filterDialog).toBeVisible();
+    await filterDialog.getByRole("checkbox", { name: "In stock only" }).click();
+    await filterDialog.getByRole("button", { name: "Apply filters" }).click();
+    await expect(page).toHaveURL(/inStock=1/);
+    await runAxeCheck(page, "storefront-category-mobile-dark");
+
+    expect(errors).toEqual([]);
+  });
+
+  test("unknown category and brand slugs return proper 404 not-found responses", async ({
+    page,
+  }) => {
+    const badCat = await page.goto(
+      `${server.baseUrl}/category/does-not-exist-b33`,
+    );
+    expect(badCat?.status()).toBe(404);
+
+    const badBrand = await page.goto(
+      `${server.baseUrl}/brand/does-not-exist-b33`,
+    );
+    expect(badBrand?.status()).toBe(404);
   });
 });

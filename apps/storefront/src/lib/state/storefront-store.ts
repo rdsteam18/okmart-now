@@ -38,6 +38,8 @@ const LOCATION_STORAGE_KEY = "okmart-storefront-location";
 const LANGUAGE_STORAGE_KEY = "okmart-storefront-lang";
 const DEMO_CART_STORAGE_KEY = "okmart-storefront-demo-cart";
 const DEMO_WISHLIST_STORAGE_KEY = "okmart-storefront-demo-wishlist";
+const RECENT_SEARCHES_STORAGE_KEY = "okmart-storefront-recent-searches";
+const MAX_RECENT_SEARCHES = 8;
 const PINCODE_RE = /^[1-9][0-9]{5}$/;
 
 export function isValidIndianPincode(value: string): boolean {
@@ -188,6 +190,37 @@ function readStoredWishlist(): string[] {
   }
 }
 
+export function applyAddRecentSearch(
+  existing: string[],
+  rawQuery: string,
+): string[] {
+  const cleaned = rawQuery.replace(/\s+/g, " ").trim().slice(0, 80);
+  if (cleaned.length < 2) return existing;
+  const lower = cleaned.toLowerCase();
+  const deduped = existing.filter((item) => item.toLowerCase() !== lower);
+  return [cleaned, ...deduped].slice(0, MAX_RECENT_SEARCHES);
+}
+
+function readStoredRecentSearches(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(RECENT_SEARCHES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (item): item is string =>
+          typeof item === "string" &&
+          item.trim().length >= 2 &&
+          item.trim().length <= 80,
+      )
+      .slice(0, MAX_RECENT_SEARCHES);
+  } catch {
+    return [];
+  }
+}
+
 interface StorefrontState {
   hydrated: boolean;
   language: StorefrontLocale;
@@ -196,6 +229,7 @@ interface StorefrontState {
   cartItems: Record<string, DemoCartItem>;
   cartItemCount: number;
   wishlistIds: string[];
+  recentSearches: string[];
   dismissedAnnouncementId: string | null;
   hydrateFromStorage: () => void;
   setLanguage: (language: StorefrontLocale) => void;
@@ -206,6 +240,8 @@ interface StorefrontState {
   decrementCartItem: (key: string) => void;
   clearDemoCart: () => void;
   toggleWishlistItem: (productId: string) => void;
+  addRecentSearch: (query: string) => void;
+  clearRecentSearches: () => void;
   dismissAnnouncement: (id: string) => void;
 }
 
@@ -217,6 +253,7 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   cartItems: {},
   cartItemCount: 0,
   wishlistIds: [],
+  recentSearches: [],
   dismissedAnnouncementId: null,
 
   hydrateFromStorage: () => {
@@ -228,6 +265,7 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
       cartItems,
       cartItemCount: computeCartCount(cartItems),
       wishlistIds: readStoredWishlist(),
+      recentSearches: readStoredRecentSearches(),
     });
   },
 
@@ -298,6 +336,18 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
       writeStorageJson(DEMO_WISHLIST_STORAGE_KEY, next);
       return { wishlistIds: next };
     }),
+
+  addRecentSearch: (query) =>
+    set((state) => {
+      const next = applyAddRecentSearch(state.recentSearches, query);
+      writeStorageJson(RECENT_SEARCHES_STORAGE_KEY, next);
+      return { recentSearches: next };
+    }),
+
+  clearRecentSearches: () => {
+    writeStorageJson(RECENT_SEARCHES_STORAGE_KEY, null);
+    set({ recentSearches: [] });
+  },
 
   dismissAnnouncement: (dismissedAnnouncementId) =>
     set({ dismissedAnnouncementId }),
