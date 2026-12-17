@@ -42,6 +42,10 @@ playwright/.cache/
 # Machine-Local Editor Settings
 .vscode/settings.json
 
+# Private Planning Documents (retain folder placeholder only)
+docs/planning/*
+!docs/planning/.gitkeep
+
 # Logs, Temporary Files & OS Artifacts
 logs/
 *.log

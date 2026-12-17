@@ -4,10 +4,11 @@ White-label quick-commerce platform developed by **DJP TECH**.
 
 ## Overview & Architecture
 
+- **Baseline:** Development Baseline v3.0 ([docs/project-overview.md](./docs/project-overview.md), [docs/architecture.md](./docs/architecture.md))
 - **Type:** Turborepo monorepo (`pnpm` workspace)
-- **Structure:** Two separately deployable applications (**Customer PWA** and **Admin PWA**) with shared packages and independent infrastructure per merchant
-- **Scope Note:** External POS integration is planned for V2; no counter POS system is included
-- **License:** Proprietary — All rights reserved (Copyright © 2026 DJP TECH; public repository visibility does not grant an open-source license)
+- **Structure:** Two separately deployable applications (**Customer PWA** on `okmartnow.com` and **Admin PWA** on `admin.okmartnow.com`) with shared `@okmart/*` packages and independent database/infrastructure per merchant
+- **Scope Note:** Grocery commerce platform only (not a counter POS system); external POS integration is planned for V2
+- **License:** Proprietary — All rights reserved ([LICENSE](./LICENSE); public repository visibility does not grant an open-source license)
 
 ## Approved Technology Stack
 
@@ -53,10 +54,18 @@ packages/              # Shared internal packages (@okmart/*)
   security/
   utils/
 docs/
+  project-overview.md          # Development Baseline v3.0 scope & vision
+  architecture.md              # System architecture & installed vs planned stack
+  development-roadmap.md       # B2–B5 & V1/V2/V3 phases
+  development-workflow.md      # Local setup, commands & low-RAM workflow
+  coding-standards.md          # TypeScript, React & UI/UX baseline
+  security-guidelines.md       # Mandatory security & privacy controls
   design-system.md             # Shared UI & design system guide
   environment-configuration.md # Environment variables & secret boundaries guide
   testing-and-quality.md       # Code quality, testing, accessibility & CI guide
-  planning/
+  decision-log.md              # Approved architectural decisions & statuses
+  project-status.md            # Verified phase status & test evidence
+  planning/                    # Git-ignored private planning folder (.gitkeep only)
   deployment/
 scripts/
   setup/
@@ -137,7 +146,12 @@ pnpm test:e2e          # Sequential Playwright Chromium + axe-core checks
 - **Guide:** See [docs/testing-and-quality.md](./docs/testing-and-quality.md)
 - **CI:** [.github/workflows/ci.yml](./.github/workflows/ci.yml) runs formatting, ESLint, TypeScript, Vitest + V8 coverage, sequential production builds, and Playwright + `axe-core` checks on `main` pushes and PRs.
 
+## Governance & AI Agent Instructions
+
+- **Repository Policies:** [CONTRIBUTING.md](./CONTRIBUTING.md), [SECURITY.md](./SECURITY.md), [CHANGELOG.md](./CHANGELOG.md), [LICENSE](./LICENSE)
+- **AI Agent Rules:** [AGENTS.md](./AGENTS.md), [CLAUDE.md](./CLAUDE.md), and [.agent/rules/](./.agent/rules/)
+
 ## Development Status
 
-- **Current Phase:** B2.8 — Code quality, formatting, Vitest, Playwright, accessibility checks, and GitHub Actions CI configured
-- **Next:** Planning documentation integration and feature implementation in subsequent phases
+- **Current Phase:** B2.9 — Development Baseline v3.0 documentation, root policies, and AI agent rules established (see [docs/project-status.md](./docs/project-status.md))
+- **Next:** Pre-backend readiness review (B2.10) before Phase B3 database & authentication setup

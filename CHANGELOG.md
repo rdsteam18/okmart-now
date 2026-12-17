@@ -1,0 +1,34 @@
+# Changelog
+
+All notable milestone changes to **OKmart Now** are documented in this file.
+
+## [Unreleased] — Phase B2.9
+
+- Established Development Baseline v3.0 public documentation (`docs/project-overview.md`, `docs/architecture.md`, `docs/development-roadmap.md`, `docs/development-workflow.md`, `docs/coding-standards.md`, `docs/security-guidelines.md`, `docs/decision-log.md`, `docs/project-status.md`).
+- Added root repository policies (`LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`) and AI agent instructions (`AGENTS.md`, `CLAUDE.md`, `.agent/rules/`).
+- Protected `docs/planning/` in `.gitignore` while preserving `docs/planning/.gitkeep`.
+
+## Phase B2.8 — Code Quality, Testing & CI (`4633962`, `9327376`)
+
+- Added shared ESLint flat config (`eslint.base.mjs`), Prettier, EditorConfig, Vitest + V8 coverage (`15` unit tests, `99.24%` line coverage on pure theme/config/utility modules), Playwright Chromium + `@axe-core/playwright` (`6` E2E tests, `8` zero-violation axe scans), and GitHub Actions CI (`.github/workflows/ci.yml`).
+- Hardened Linux CI E2E process-group cleanup and focus restoration assertions (`9327376`).
+
+## Phase B2.7 — Typed Environment Configuration & Secret Boundaries (`3a96d3a`)
+
+- Initialized `@okmart/config` with Zod validation, `server-only` import protection, browser-safe `@okmart/config/public`, lazy server service schemas, app `.env.example` templates, and `docs/environment-configuration.md`.
+
+## Phase B2.6 — Shared UI & Design System (`d7df87a`)
+
+- Initialized `@okmart/ui` with Modern Emerald light/dark tokens, locally bundled Inter + Noto Sans Devanagari fonts, validated white-label theme config, accessible Radix/shadcn-style component library, `/dev-preview` routes, and `docs/design-system.md`.
+
+## Phase B2.5 — Next.js Applications Setup (`a5f03b1`)
+
+- Scaffolded `@okmart/storefront` (port `3000`) and `@okmart/admin` (port `3001`) using Next.js `16.5.3` App Router, React `19.3.1`, TypeScript `5.9.3`, and Tailwind CSS `4.3.5`.
+
+## Phase B2.4 — Monorepo Initialization (`c8f94b9`)
+
+- Initialized `pnpm` workspace and Turborepo `2.11.17` structure (`apps/*`, `packages/*`, `docs/`, `scripts/`, `tests/`).
+
+## Phase B2.3 — GitHub Repository Setup (`5b6ba58`)
+
+- Connected dedicated repository (`main`), added `.gitignore`, `.gitattributes`, and initial `README.md`.
