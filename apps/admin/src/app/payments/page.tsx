@@ -1,10 +1,10 @@
-import { AdminModulePlaceholderView } from "@/components/modules/admin-module-views";
+import { PaymentsWorkspace } from "@/components/ops/payments-workspace";
 import { AdminShell } from "@/components/shell/admin-shell";
 
 export default function PaymentsPage() {
   return (
     <AdminShell>
-      <AdminModulePlaceholderView itemId="payments" />
+      <PaymentsWorkspace />
     </AdminShell>
   );
 }

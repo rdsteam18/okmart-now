@@ -1,8 +1,8 @@
 # OKmart Now — Project Status
 
-Last updated for **Phase B3.8**.
+Last updated for **Phase B3.9**.
 
-> **Important Distinction:** Current completed work covers the **monorepo, Next.js application foundations, shared UI design system, environment boundaries, quality tooling, CI pipelines, responsive Storefront (`B3.1`–`B3.7`), and responsive Admin Panel Shell, Dashboard, RBAC Role View Switcher, Notification Center, Operating Status Confirmation, and Admin Sign-In Foundation (`B3.8`)** using explicitly identified synthetic demonstration fixtures. Production Neon/Drizzle schemas, Better Auth, live OTP/email delivery, actual order creation, authoritative checkout quotes, official GST invoicing, live Razorpay/UPI verification, real Khata settlements, and B3.9–B5 admin CRUD workflows & backend integrations are **not implemented yet**.
+> **Important Distinction:** Current completed work covers the **monorepo, Next.js application foundations, shared UI design system, environment boundaries, quality tooling, CI pipelines, responsive Storefront (`B3.1`–`B3.7`), Admin Panel Shell & Dashboard (`B3.8`), and Admin Catalog, Categories, Brands, Bulk CSV, Online Inventory & Immutable Ledger, Order List/Kanban/Picking/Substitutions/Weighted Produce, Cancellations/Returns/Replacements, Payments & Manual UPI UTR Verification, Customers, and Khata Administration (`B3.9`)** using explicitly identified synthetic demonstration fixtures. Production Neon/Drizzle schemas, Better Auth, live OTP/email delivery, actual order creation, authoritative checkout quotes, official GST invoicing, live Razorpay/UPI verification, real Khata settlements, and `B3.10`–`B5` modules & backend integrations are **not implemented yet**.
 
 ## 1. Phase Status Summary
 
@@ -25,18 +25,19 @@ Last updated for **Phase B3.8**.
 | **B3.5**  | Complete `/cart`, sticky bar, coupons, pricing & `/checkout/*` flow             | **Implemented & Tested**                                      | `87356ad`            |
 | **B3.6**  | Unified customer authentication (`/login`, `/register`, `/account/*`)           | **Implemented & Tested**                                      | `362f955`            |
 | **B3.7**  | Orders, tracking, invoice preview, returns, substitutions, wishlist & Khata     | **Implemented & Tested**                                      | `f09a1dc`            |
-| **B3.8**  | Admin application shell, dashboard widgets, role preview & route foundations    | **Implemented & Tested**                                      | Pending approval     |
-| **B3.9+** | Remaining Admin interfaces & integration (`B3.9`–`B3.11`)                       | **Planned**                                                   | —                    |
+| **B3.8**  | Admin application shell, dashboard widgets, role preview & route foundations    | **Implemented & Tested**                                      | `bdd2977`            |
+| **B3.9**  | Admin catalog, bulk CSV, inventory ledger, orders, payments, customers & Khata  | **Implemented & Tested**                                      | Pending approval     |
+| **B3.10** | Remaining Admin settings, marketing, reports & hardening (`B3.10`–`B3.11`)      | **Planned**                                                   | —                    |
 | **B4**    | Core backend (`@okmart/db`, `@okmart/security`), V1 APIs & commerce integration | **Planned**                                                   | —                    |
 | **B5**    | Hardening, strict CSP (`ThemeScript`), PWAs, onboarding & release               | **Planned**                                                   | —                    |
 
-## 2. Recorded Verification Evidence (B2.8 – B3.8)
+## 2. Recorded Verification Evidence (B2.8 – B3.9)
 
-- **Quality gate (`pnpm check` in B3.8):** Formatting check (`prettier --check .`), `4/4` workspace `lint` tasks, `4/4` workspace `typecheck` tasks, and `56` unit tests across `11` Vitest files (adding `tests/unit/admin-dashboard.test.ts` with `6` test cases) passed.
+- **Quality gate (`pnpm check` in B3.9):** Formatting check (`prettier --check .`), `4/4` workspace `lint` tasks, `4/4` workspace `typecheck` tasks, and `62` unit tests across `12` Vitest files (adding `tests/unit/admin-ops.test.ts` with `6` test groups covering catalog validation, duplicate SKUs, CSV formula-injection neutralization, non-negative/reserved stock guards, POS mode lock, order transition machine, refund/return bounds, Khata balance limits, and production demo gates) passed.
 - **Coverage (`pnpm test:coverage` in B2.8):** `99.24%` line coverage (`99.3%` statements, `97.08%` branches, `100%` functions) across the selected B2.8 pure theme, config, and utility modules — **not** full-project coverage of unimplemented packages or React components.
-- **Browser & accessibility tests (B3.8 targeted run):** Under the permanent **Fast Development Mode** policy, targeted Playwright Chromium tests (`4/4` passed in `tests/e2e/admin.spec.ts` and `tests/e2e/production-guard.spec.ts`) verified Admin desktop sidebar, mobile drawer at `375px` (`0px` horizontal overflow), `16` dashboard widgets, date-range switching, widget customization dialog, role permission filtering (`Owner` vs `Order Packer`), notification drawer, bilingual English/Hindi reload persistence (`okmart-admin-lang`), independent dark/light theme (`okmart-admin-theme`), `/login`, `/dev-preview`, unconfigured production blocking (`Admin Panel Ready for Merchant Configuration`), and `axe-core` WCAG 2A/2AA scans with zero console/hydration errors — **not** full storefront regression (reused from B3.7, scheduled again at `B3.11`).
-- **Production builds:** `pnpm build:admin` passed cleanly in B3.8 (`23` App Router routes across `/`, `/login`, `/dev-preview`, `/_not-found`, and `20` admin module foundations); `pnpm build:storefront` passed in B3.7 (`48` routes).
-- **Dependency audit (B2.8):** `pnpm audit` reported `0` known vulnerabilities prior to adding `zustand@5.1.0` in B3.1; zero new dependencies were added in B3.2–B3.8.
+- **Browser & accessibility tests (B3.9 targeted run):** Under Fast Development Mode, targeted Playwright Chromium tests (`2/2` in `tests/e2e/admin-ops.spec.ts` and `2/2` in `tests/e2e/production-guard.spec.ts`) verified `/products` creation, `/inventory` confirmed stock adjustment & immutable ledger row, `/orders` state transition & Kanban view, `/payments` manual UPI UTR confirmation, `/khata` balance parity (`₹2,500` / `₹500` / `₹2,000`), `375px` zero horizontal overflow, unconfigured production blocks on `/products` & `/orders`, `axe-core` WCAG 2A/2AA scans, and zero console/hydration errors. B3.8 `tests/e2e/admin.spec.ts` and full Storefront `tests/e2e/storefront.spec.ts` were not re-run in B3.9 (scheduled together at `B3.11`).
+- **Production builds:** `pnpm build:admin` passed cleanly in B3.9 (`23` App Router routes); `pnpm build:storefront` passed in B3.7 (`48` routes).
+- **Dependency audit (B2.8):** `pnpm audit` reported `0` known vulnerabilities prior to adding `zustand@5.1.0` in B3.1; zero new dependencies were added in B3.2–B3.9.
 
 ## 3. Remote CI Status
 

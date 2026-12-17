@@ -1,10 +1,10 @@
-import { AdminModulePlaceholderView } from "@/components/modules/admin-module-views";
+import { BrandsWorkspace } from "@/components/ops/categories-brands-workspace";
 import { AdminShell } from "@/components/shell/admin-shell";
 
 export default function BrandsPage() {
   return (
     <AdminShell>
-      <AdminModulePlaceholderView itemId="brands" />
+      <BrandsWorkspace />
     </AdminShell>
   );
 }

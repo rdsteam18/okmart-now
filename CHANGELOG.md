@@ -2,7 +2,16 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.8
+## [Unreleased] — Phase B3.9
+
+- Built functional `apps/admin` operational modules backed by unified in-memory `AdminOpsProvider`, `getAdminOpsData()` (`DEMO_ADMIN_OPS_SNAPSHOT` gated strictly off in unflagged production), and pure helpers in `apps/admin/src/lib/admin-ops/helpers.ts`:
+  - **Products & Bulk Catalog (`/products`):** Search (name, SKU, barcode), category/brand/status/availability filters, sorting, pagination, bulk status/archival actions, 7-tab Product Editor, Live Storefront Product Preview, Spreadsheet Bulk Price Editor, and bounded Bulk CSV Import/Export with duplicate SKU detection and spreadsheet formula-injection protection (`.xlsx` native parsing deferred).
+  - **Categories & Brands (`/categories`, `/brands`):** Nested category hierarchy with cycle detection, duplicate slug validation, and archival dependency checks.
+  - **Inventory (`/inventory`):** Variant-level on-hand/reserved/available stock, low-stock & expiry alerts, mobile barcode scanner foundation, Independent (V1) vs read-only External POS (V2 preview) mode switch, confirmed inward/adjustment/write-off/physical-count/recall actions, and immutable movement ledger.
+  - **Orders, Substitutions, Weighted Produce & Returns (`/orders`):** List and Kanban views, valid status transitions (`VALID_ORDER_TRANSITIONS`), manual batch-optional printable packing slips, weighted actual-gram adjustment preview, substitution approval preview, and separated Cancellation/Return/Replacement approval, refund eligibility, and damaged/expired non-restock guards.
+  - **Payments, Customers & Khata (`/payments`, `/customers`, `/khata`):** COD/UPI/Razorpay/Khata monitoring, distinct Submitted UTR vs Verified UPI confirmation dialog, refund caps, masked customer profiles + notes, Khata approvals/limits/repayments, and `6` Vitest unit test groups (`tests/unit/admin-ops.test.ts`, bringing total unit tests to `62`).
+
+## Phase B3.8 — Admin Panel Shell & Dashboard (`bdd2977`)
 
 - Implemented the `apps/admin` Administration Shell & Dashboard (`AdminStateProvider`, `AdminShell`, `AdminDashboardView`, `AdminModulePlaceholderView`, `AdminLoginView`) backed by React Context (zero new dependencies) and `@okmart/ui` icon exports (`BarChart3`, `Boxes`, `ExternalLink`, `FileText`, `Layers`, `Receipt`, `Users`, `Volume2`, `VolumeX`, `Webhook`).
 - Added desktop sidebar, `375px` mobile `Sheet` drawer, global module search jumpbox, operating status selector with confirmation `Dialog`, slide-over Notification Center (`unreadOnly`, mark read, sound alert UI toggle), bilingual English/Hindi reload persistence (`okmart-admin-lang`), independent `okmart-admin-theme` switching, Storefront preview link, and Role View Switcher (`Owner`, `Store Manager`, `Order Packer`, `Custom`).

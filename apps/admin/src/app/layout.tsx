@@ -6,8 +6,10 @@ import {
   ToastProvider,
   TooltipProvider,
 } from "@okmart/ui";
+import { AdminOpsProvider } from "@/components/ops/admin-ops-provider";
 import { AdminStateProvider } from "@/components/shell/admin-state-provider";
 import { getAdminAdapterData } from "@/lib/adapters/admin-adapter";
+import { getAdminOpsData } from "@/lib/adapters/ops-adapter";
 import { getAdminPublicConfig } from "@/lib/env";
 import "./globals.css";
 
@@ -31,6 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const adapterData = getAdminAdapterData();
+  const opsData = getAdminOpsData();
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -50,7 +53,9 @@ export default function RootLayout({
                 roles={adapterData.roles}
                 initialNotifications={adapterData.notifications}
               >
-                {children}
+                <AdminOpsProvider initialSnapshot={opsData.snapshot}>
+                  {children}
+                </AdminOpsProvider>
               </AdminStateProvider>
             </ToastProvider>
           </TooltipProvider>

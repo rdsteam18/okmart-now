@@ -1,10 +1,10 @@
-import { AdminModulePlaceholderView } from "@/components/modules/admin-module-views";
+import { ProductsWorkspace } from "@/components/ops/products-workspace";
 import { AdminShell } from "@/components/shell/admin-shell";
 
 export default function ProductsPage() {
   return (
     <AdminShell>
-      <AdminModulePlaceholderView itemId="products" />
+      <ProductsWorkspace />
     </AdminShell>
   );
 }

@@ -97,6 +97,18 @@ test.describe("Production preview route protection", () => {
       ).toBeVisible();
       await expect(page.getByText("₹18,450")).toHaveCount(0);
 
+      await page.goto(`${server.baseUrl}/products`);
+      await expect(
+        page.getByText("Admin Panel Ready for Merchant Configuration"),
+      ).toBeVisible();
+      await expect(page.getByText("Fresh Red Tomatoes")).toHaveCount(0);
+
+      await page.goto(`${server.baseUrl}/orders`);
+      await expect(
+        page.getByText("Admin Panel Ready for Merchant Configuration"),
+      ).toBeVisible();
+      await expect(page.getByText("OKM-DEMO-1042")).toHaveCount(0);
+
       await page.goto(`${server.baseUrl}/login`);
       await expect(
         page.getByRole("button", {
