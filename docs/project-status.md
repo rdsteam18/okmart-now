@@ -1,6 +1,6 @@
 # OKmart Now — Project Status
 
-Last updated for **Phase B2.10**.
+Last updated for **Phase B3.1**.
 
 > **Important Distinction:** Current completed work covers the **monorepo, Next.js application foundations, shared UI design system, environment boundaries, quality tooling, and CI pipelines**. Business features (database, authentication, catalog, checkout, payments, and admin workflows) are **not implemented yet** and belong to Phases B3–B5.
 
@@ -17,19 +17,19 @@ Last updated for **Phase B2.10**.
 | **B2.7**  | `@okmart/config` typed env validation & secret boundaries                       | **Implemented & Tested**                                      | `3a96d3a`            |
 | **B2.8**  | ESLint, Prettier, Vitest, Playwright + `axe-core`, GitHub Actions CI            | **Implemented & Tested**                                      | `4633962`, `9327376` |
 | **B2.9**  | Development Baseline v3.0 docs, root policies & AI agent rules                  | **Implemented**                                               | `534d6d4`            |
-| **B2.10** | Final development setup verification & Phase B3 readiness sign-off              | **In progress**                                               | Pending approval     |
-| **B3**    | Frontend development (`B3.1`–`B3.11`, typed mock data & adapters)               | **Planned**                                                   | —                    |
+| **B2.10** | Final development setup verification & Phase B3 readiness sign-off              | **Implemented**                                               | `8d66e8a`            |
+| **B3.1**  | Storefront application shell & responsive navigation                            | **Implemented & Tested**                                      | Pending approval     |
+| **B3.2+** | Remaining Storefront & Admin frontend phases (`B3.2`–`B3.11`)                   | **Planned**                                                   | —                    |
 | **B4**    | Core backend (`@okmart/db`, `@okmart/security`), V1 APIs & commerce integration | **Planned**                                                   | —                    |
 | **B5**    | Hardening, strict CSP (`ThemeScript`), PWAs, onboarding & release               | **Planned**                                                   | —                    |
 
-## 2. Recorded B2.8 Verification Evidence
+## 2. Recorded Verification Evidence (B2.8 & B3.1)
 
-- **Unit tests (`pnpm test`):** `15` passed across `3` test files (`theme-config.test.ts`, `env-config.test.ts`, `utils.test.ts`).
-- **Coverage (`pnpm test:coverage`):** `99.24%` line coverage (`99.3%` statements, `97.08%` branches, `100%` functions) across the selected pure theme, config, and utility modules — **not** full-project coverage of unimplemented packages or React components.
-- **Browser tests (`pnpm test:e2e`):** `6` Playwright Chromium tests passed (`admin.spec.ts`, `storefront.spec.ts`, `production-guard.spec.ts`), verifying homepage rendering, light/dark/system themes, reload persistence, independent Storefront/Admin keys, Dialog/Sheet/`Escape`/`Tab` focus, form controls, toast feedback, `375px` mobile layout, and production `/dev-preview` `404` protection.
-- **Accessibility (`@axe-core/playwright`):** `8` automated WCAG 2A/2AA scans passed with `0` violations across light and dark themes — **not** a substitute for full manual WCAG 2.2 AA certification.
-- **Production builds:** Both `pnpm build:storefront` and `pnpm build:admin` passed sequentially without external service credentials.
-- **Dependency audit:** `pnpm audit` reported `0` known vulnerabilities (no guarantee against undisclosed vulnerabilities).
+- **Unit tests (`pnpm test`):** `19` passed across `4` test files (`theme-config.test.ts`, `env-config.test.ts`, `utils.test.ts`, `storefront-shell.test.ts`).
+- **Coverage (`pnpm test:coverage` in B2.8):** `99.24%` line coverage (`99.3%` statements, `97.08%` branches, `100%` functions) across the selected B2.8 pure theme, config, and utility modules — **not** full-project coverage of unimplemented packages or React components.
+- **Browser & accessibility tests (B3.1 targeted run):** `6` Playwright Chromium tests (`storefront.spec.ts` & `production-guard.spec.ts`) passed (`55.9s`), covering desktop/mobile header, active navigation, search routing & empty handling, unverified location selector, empty cart drawer, `EN`/`HI` dictionary toggle, `320px`–`390px` mobile overflow & `>=44px` bottom nav targets, `axe-core` WCAG 2A/2AA scans (light/dark), and production `/dev-preview` `404` protection — **not** a substitute for full manual WCAG 2.2 AA certification.
+- **Production builds:** `pnpm build:storefront` passed (`18` routes) in B3.1; `pnpm build:admin` passed in B2.8 (`apps/admin` unchanged except `<main>` wrapper on `/dev-preview`).
+- **Dependency audit (B2.8):** `pnpm audit` reported `0` known vulnerabilities prior to adding `zustand@5.1.0` in B3.1.
 
 ## 3. Remote CI Status
 

@@ -9,22 +9,19 @@ import {
   CardHeader,
   CardTitle,
   Separator,
-  ThemeToggle,
 } from "@okmart/ui";
 
 export default function StorefrontHomePage() {
   const isDev = process.env.NODE_ENV !== "production";
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
-      <Card className="w-full max-w-lg">
+    <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-10 sm:px-6">
+      <Card>
         <CardHeader className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge>OKmart Now</Badge>
-              <Badge variant="secondary">Customer Storefront</Badge>
-            </div>
-            <ThemeToggle variant="compact" />
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge>OKmart Now</Badge>
+            <Badge variant="secondary">Customer Storefront</Badge>
+            <Badge variant="outline">Phase B3.1 Shell</Badge>
           </div>
           <CardTitle className="text-2xl sm:text-3xl">
             Grocery commerce platform
@@ -33,29 +30,33 @@ export default function StorefrontHomePage() {
         </CardHeader>
 
         <CardContent className="space-y-4">
-          <p className="text-sm text-[var(--okmart-muted-fg)]">
-            Shared Modern Emerald design tokens, bundled typography, and
-            accessible primitives are active from{" "}
-            <code className="rounded bg-[var(--okmart-muted)] px-1.5 py-0.5 text-xs text-[var(--okmart-fg)]">
-              @okmart/ui
-            </code>
-            .
+          <p className="text-sm leading-relaxed text-[var(--okmart-muted-fg)]">
+            Responsive storefront shell, navigation, search entry, unverified
+            location selector, empty cart drawer, and English/Hindi language
+            foundation are active. Dynamic homepage sections and live product
+            catalog will be implemented in B3.2 and B3.3.
           </p>
-          {isDev ? (
-            <div className="pt-1">
-              <Button asChild variant="outline">
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Button asChild variant="primary">
+              <Link href="/categories">Explore Categories</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/offers">View Offers</Link>
+            </Button>
+            {isDev ? (
+              <Button asChild variant="ghost">
                 <Link href="/dev-preview">Open Component Preview (Dev)</Link>
               </Button>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </CardContent>
 
         <Separator />
 
         <CardFooter className="pt-4 text-xs text-[var(--okmart-muted-fg)]">
-          DJP TECH · Port 3000
+          DJP TECH · Storefront Shell
         </CardFooter>
       </Card>
-    </main>
+    </div>
   );
 }

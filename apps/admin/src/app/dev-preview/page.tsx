@@ -6,5 +6,9 @@ export default function AdminDevPreviewPage() {
     notFound();
   }
 
-  return <DesignSystemPreview appLabel="Admin Panel" />;
+  return (
+    <main>
+      <DesignSystemPreview appLabel="Admin Panel" />
+    </main>
+  );
 }

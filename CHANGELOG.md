@@ -2,7 +2,13 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B2.10
+## [Unreleased] — Phase B3.1
+
+- Implemented permanent responsive Storefront shell (`StorefrontShell`, `AnnouncementBar`, `DesktopHeader`, `MobileHeader`, `MobileBottomNav`, `SearchBar`, `LocationSelector`, `CartDrawer`, `LanguageToggle`, `SiteFooter`, `PlaceholderPage`).
+- Added temporary configuration adapter (`getStorefrontShellConfig`), English/Hindi dictionary (`en`/`hi`), and Zustand client state (`zustand@5.1.0`) in `apps/storefront`.
+- Scaffolded non-indexed B3.1 storefront route foundations (`/categories`, `/category/[slug]`, `/brands`, `/brand/[slug]`, `/offers`, `/search`, `/product/[slug]`, `/cart`, `/account`, `/login`, and legal/support routes).
+
+## Phase B2.10 — Final Development Setup Verification (`8d66e8a`)
 
 - Added final foundation summary ([docs/setup-completion.md](./docs/setup-completion.md)) and Phase B3 (`B3.1`–`B3.11`) frontend implementation roadmap ([docs/development-roadmap.md](./docs/development-roadmap.md)).
 - Completed sequential Storefront (`3000`) and Admin (`3001`) dev smoke checks and updated project status.

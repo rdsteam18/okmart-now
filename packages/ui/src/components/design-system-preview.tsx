@@ -133,7 +133,7 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
   const [page, setPage] = React.useState(1);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
       <header className="flex flex-col gap-4 rounded-[var(--okmart-radius)] border border-[var(--okmart-border)] bg-[var(--okmart-surface)] p-5 shadow-[var(--okmart-shadow-sm)] sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -529,6 +529,6 @@ export function DesignSystemPreview({ appLabel }: DesignSystemPreviewProps) {
           </div>
         </CardContent>
       </Card>
-    </main>
+    </div>
   );
 }

@@ -6,6 +6,8 @@ import {
   ToastProvider,
   TooltipProvider,
 } from "@okmart/ui";
+import { StorefrontShell } from "@/components/shell/storefront-shell";
+import { getStorefrontShellConfig } from "@/lib/config/storefront-config";
 import { getStorefrontPublicConfig } from "@/lib/env";
 import "./globals.css";
 
@@ -22,6 +24,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const shellConfig = getStorefrontShellConfig();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -33,7 +37,9 @@ export default function RootLayout({
       <body className="min-h-screen antialiased">
         <ThemeProvider baseConfig={STOREFRONT_THEME_CONFIG}>
           <TooltipProvider>
-            <ToastProvider>{children}</ToastProvider>
+            <ToastProvider>
+              <StorefrontShell config={shellConfig}>{children}</StorefrontShell>
+            </ToastProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>

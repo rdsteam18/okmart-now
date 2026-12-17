@@ -13,25 +13,25 @@
 | **B2.7**  | `@okmart/config` typed public/server env boundaries & `.env.example`      | **Implemented & Tested**                                              |
 | **B2.8**  | ESLint, Prettier, Vitest + V8 coverage, Playwright + `axe-core`, CI       | **Implemented & Tested**                                              |
 | **B2.9**  | Development Baseline v3.0 docs, root policies & AI agent instructions     | **Implemented**                                                       |
-| **B2.10** | Final development setup verification & Phase B3 readiness sign-off        | **In progress**                                                       |
+| **B2.10** | Final development setup verification & Phase B3 readiness sign-off        | **Implemented**                                                       |
 
 ## Phase B3 — Frontend Development _(Planned)_
 
 > **Mock & Adapter Rule:** Where backend database, authentication, or payment services are not yet implemented, Phase B3 uses strictly typed mock data and clearly identified temporary service adapters—never representing mock behavior as production functionality.
 
-| Step      | Scope                                                                       |
-| --------- | --------------------------------------------------------------------------- |
-| **B3.1**  | Storefront application shell and responsive navigation                      |
-| **B3.2**  | Dynamic homepage and merchandising sections                                 |
-| **B3.3**  | Categories, brands, search and product listing                              |
-| **B3.4**  | Product details, variants and quick view                                    |
-| **B3.5**  | Cart and checkout interface                                                 |
-| **B3.6**  | Authentication and customer account interface                               |
-| **B3.7**  | Orders, tracking, wishlist and Khata interfaces                             |
-| **B3.8**  | Admin application shell and dashboard                                       |
-| **B3.9**  | Admin catalog, inventory and order interfaces                               |
-| **B3.10** | Admin settings, marketing, reports and remaining V1 interfaces              |
-| **B3.11** | Frontend integration readiness, responsive testing and accessibility review |
+| Step      | Scope                                                                           |
+| --------- | ------------------------------------------------------------------------------- |
+| **B3.1**  | Storefront application shell and responsive navigation _(Implemented & Tested)_ |
+| **B3.2**  | Dynamic homepage and merchandising sections                                     |
+| **B3.3**  | Categories, brands, search and product listing                                  |
+| **B3.4**  | Product details, variants and quick view                                        |
+| **B3.5**  | Cart and checkout interface                                                     |
+| **B3.6**  | Authentication and customer account interface                                   |
+| **B3.7**  | Orders, tracking, wishlist and Khata interfaces                                 |
+| **B3.8**  | Admin application shell and dashboard                                           |
+| **B3.9**  | Admin catalog, inventory and order interfaces                                   |
+| **B3.10** | Admin settings, marketing, reports and remaining V1 interfaces                  |
+| **B3.11** | Frontend integration readiness, responsive testing and accessibility review     |
 
 ## Phase B4 — Core Backend, Database, Auth & V1 Integration _(Planned)_
 
