@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import type { LocalizedText } from "../catalog/types";
+import type { LocalizedText, Product } from "../catalog/types";
 import type { StorefrontLocale } from "../i18n/dictionary";
 
 export interface SelectedLocation {
@@ -22,6 +22,8 @@ export interface DemoCartItem {
   sellingPricePaise: number;
   imageSrc: string;
   quantity: number;
+  requestedGrams?: number;
+  estimatedTotalPaise?: number;
 }
 
 export interface AddDemoCartInput {
@@ -32,6 +34,8 @@ export interface AddDemoCartInput {
   unitText: string;
   sellingPricePaise: number;
   imageSrc: string;
+  requestedGrams?: number;
+  estimatedTotalPaise?: number;
 }
 
 const LOCATION_STORAGE_KEY = "okmart-storefront-location";
@@ -39,7 +43,9 @@ const LANGUAGE_STORAGE_KEY = "okmart-storefront-lang";
 const DEMO_CART_STORAGE_KEY = "okmart-storefront-demo-cart";
 const DEMO_WISHLIST_STORAGE_KEY = "okmart-storefront-demo-wishlist";
 const RECENT_SEARCHES_STORAGE_KEY = "okmart-storefront-recent-searches";
+const RECENTLY_VIEWED_STORAGE_KEY = "okmart-storefront-recently-viewed";
 const MAX_RECENT_SEARCHES = 8;
+const MAX_RECENTLY_VIEWED = 12;
 const PINCODE_RE = /^[1-9][0-9]{5}$/;
 
 export function isValidIndianPincode(value: string): boolean {
@@ -76,6 +82,8 @@ export function applyAddDemoCartItem(
       sellingPricePaise: input.sellingPricePaise,
       imageSrc: input.imageSrc,
       quantity: nextQty,
+      requestedGrams: input.requestedGrams,
+      estimatedTotalPaise: input.estimatedTotalPaise,
     },
   };
 }
@@ -221,6 +229,34 @@ function readStoredRecentSearches(): string[] {
   }
 }
 
+export function applyRecordRecentlyViewed(
+  existing: string[],
+  productId: string,
+): string[] {
+  const cleanId = productId.trim();
+  if (!cleanId || cleanId.length > 64) return existing;
+  const deduped = existing.filter((id) => id !== cleanId);
+  return [cleanId, ...deduped].slice(0, MAX_RECENTLY_VIEWED);
+}
+
+function readStoredRecentlyViewed(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (id): id is string =>
+          typeof id === "string" && id.trim().length > 0 && id.length <= 64,
+      )
+      .slice(0, MAX_RECENTLY_VIEWED);
+  } catch {
+    return [];
+  }
+}
+
 interface StorefrontState {
   hydrated: boolean;
   language: StorefrontLocale;
@@ -230,18 +266,25 @@ interface StorefrontState {
   cartItemCount: number;
   wishlistIds: string[];
   recentSearches: string[];
+  recentlyViewedIds: string[];
+  quickViewProduct: Product | null;
   dismissedAnnouncementId: string | null;
   hydrateFromStorage: () => void;
   setLanguage: (language: StorefrontLocale) => void;
   setLocation: (location: SelectedLocation | null) => void;
   setCartDrawerOpen: (open: boolean) => void;
+  openQuickView: (product: Product) => void;
+  closeQuickView: () => void;
   addDemoCartItem: (input: AddDemoCartInput) => void;
   incrementCartItem: (key: string) => void;
   decrementCartItem: (key: string) => void;
+  removeCartItem: (key: string) => void;
   clearDemoCart: () => void;
   toggleWishlistItem: (productId: string) => void;
   addRecentSearch: (query: string) => void;
   clearRecentSearches: () => void;
+  recordRecentlyViewed: (productId: string) => void;
+  clearRecentlyViewed: () => void;
   dismissAnnouncement: (id: string) => void;
 }
 
@@ -254,6 +297,8 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   cartItemCount: 0,
   wishlistIds: [],
   recentSearches: [],
+  recentlyViewedIds: [],
+  quickViewProduct: null,
   dismissedAnnouncementId: null,
 
   hydrateFromStorage: () => {
@@ -266,6 +311,7 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
       cartItemCount: computeCartCount(cartItems),
       wishlistIds: readStoredWishlist(),
       recentSearches: readStoredRecentSearches(),
+      recentlyViewedIds: readStoredRecentlyViewed(),
     });
   },
 
@@ -285,7 +331,16 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
     set({ location });
   },
 
-  setCartDrawerOpen: (isCartDrawerOpen) => set({ isCartDrawerOpen }),
+  setCartDrawerOpen: (isCartDrawerOpen) =>
+    set((state) => ({
+      isCartDrawerOpen,
+      quickViewProduct: isCartDrawerOpen ? null : state.quickViewProduct,
+    })),
+
+  openQuickView: (quickViewProduct) =>
+    set({ quickViewProduct, isCartDrawerOpen: false }),
+
+  closeQuickView: () => set({ quickViewProduct: null }),
 
   addDemoCartItem: (input) =>
     set((state) => {
@@ -322,6 +377,18 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
       };
     }),
 
+  removeCartItem: (key) =>
+    set((state) => {
+      if (!state.cartItems[key]) return state;
+      const rest = { ...state.cartItems };
+      delete rest[key];
+      writeStorageJson(DEMO_CART_STORAGE_KEY, rest);
+      return {
+        cartItems: rest,
+        cartItemCount: computeCartCount(rest),
+      };
+    }),
+
   clearDemoCart: () => {
     writeStorageJson(DEMO_CART_STORAGE_KEY, null);
     set({ cartItems: {}, cartItemCount: 0 });
@@ -347,6 +414,21 @@ export const useStorefrontStore = create<StorefrontState>((set) => ({
   clearRecentSearches: () => {
     writeStorageJson(RECENT_SEARCHES_STORAGE_KEY, null);
     set({ recentSearches: [] });
+  },
+
+  recordRecentlyViewed: (productId) =>
+    set((state) => {
+      const next = applyRecordRecentlyViewed(
+        state.recentlyViewedIds,
+        productId,
+      );
+      writeStorageJson(RECENTLY_VIEWED_STORAGE_KEY, next);
+      return { recentlyViewedIds: next };
+    }),
+
+  clearRecentlyViewed: () => {
+    writeStorageJson(RECENTLY_VIEWED_STORAGE_KEY, null);
+    set({ recentlyViewedIds: [] });
   },
 
   dismissAnnouncement: (dismissedAnnouncementId) =>

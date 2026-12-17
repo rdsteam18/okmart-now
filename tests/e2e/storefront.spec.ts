@@ -410,7 +410,22 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
     await expect(page).toHaveURL(/\/offers$/);
     await expect(page.getByText(/Showing 24 of \d+ products/i)).toBeVisible();
 
-    // 4. Debounced Hinglish search suggestions & keyboard navigation
+    expect(errors).toEqual([]);
+  });
+
+  test("debounced search suggestions, Hindi search, mobile filter sheet, and dark axe work", async ({
+    page,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${server.baseUrl}/`);
+
+    await page
+      .getByRole("button", { name: /ADD Fresh Red Tomatoes/i })
+      .first()
+      .click();
+
+    // Debounced Hinglish search suggestions & keyboard navigation
     const desktopCombobox = page.getByRole("combobox", {
       name: /Search groceries/i,
     });
@@ -470,7 +485,159 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
     expect(errors).toEqual([]);
   });
 
-  test("unknown category and brand slugs return proper 404 not-found responses", async ({
+  test("product details, image gallery, variants, weighted estimation, Quick View, wishlist, and share work", async ({
+    page,
+    context,
+  }) => {
+    const errors = attachConsoleAndErrorWatchers(page);
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+
+    // 1. Desktop Quick View from homepage ProductCard
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${server.baseUrl}/`);
+
+    const qvTrigger = page
+      .getByRole("button", {
+        name: /Quick view: Aged Long-Grain Basmati Rice/i,
+      })
+      .first();
+    await qvTrigger.click();
+
+    const qvDialog = page.getByRole("dialog", {
+      name: /Product Quick View: Aged Long-Grain Basmati Rice/i,
+    });
+    await expect(qvDialog).toBeVisible();
+    await expect(qvDialog.getByRole("button", { name: /5 kg/i })).toBeVisible();
+    await qvDialog.getByRole("button", { name: "Add to cart" }).click();
+    await expect(
+      qvDialog.getByRole("group", {
+        name: /Aged Long-Grain Basmati Rice quantity/i,
+      }),
+    ).toBeVisible();
+
+    // Navigate from Quick View into full Product Details page
+    await qvDialog
+      .getByRole("link", { name: /View full product details/i })
+      .click();
+    await expect(page).toHaveURL(
+      /\/product\/aged-basmati-rice\?variant=p-12-v1$/,
+    );
+    await expect(
+      page.getByRole("button", {
+        name: /Open cart drawer \(1 items in cart\)/i,
+      }),
+    ).toBeVisible();
+
+    // 2. Full Product Details: gallery, variants, separate cart lines, wishlist & share
+    await expect(
+      page.getByRole("heading", {
+        name: "Aged Long-Grain Basmati Rice",
+        level: 1,
+      }),
+    ).toBeVisible();
+
+    // Thumbnail gallery + Fullscreen preview dialog & Escape
+    await page.getByRole("button", { name: "View image 2" }).click();
+    const fullscreenBtn = page.getByRole("button", {
+      name: "Open image fullscreen preview",
+    });
+    await fullscreenBtn.click();
+    const zoomDialog = page.getByRole("dialog", {
+      name: "Aged Long-Grain Basmati Rice",
+    });
+    await expect(zoomDialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(zoomDialog).toBeHidden();
+    await expect(fullscreenBtn).toBeFocused();
+
+    // Switching variant keeps separate cart quantity (1 kg already in cart; 5 kg starts at 0)
+    await page.getByRole("button", { name: /5 kg — ₹665/i }).click();
+    await expect(page).toHaveURL(
+      /\/product\/aged-basmati-rice\?variant=p-12-v2$/,
+    );
+    await expect(
+      page.getByRole("button", { name: "Add to cart" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Add to cart" }).click();
+    await expect(
+      page.getByRole("button", {
+        name: /Open cart drawer \(2 items in cart\)/i,
+      }),
+    ).toBeVisible();
+
+    // Wishlist + Share fallback
+    const wishlistBtn = page
+      .getByRole("button", {
+        name: /(Save to|Remove from) local wishlist: Aged Long-Grain Basmati Rice/i,
+      })
+      .first();
+    await wishlistBtn.click();
+    await expect(wishlistBtn).toHaveAttribute("aria-pressed", "true");
+
+    await page.getByRole("button", { name: "Share" }).click();
+    await expect(
+      page.getByText(
+        /Product link copied to clipboard|Sharing is unavailable/i,
+      ),
+    ).toBeVisible();
+
+    await runAxeCheck(page, "storefront-product-detail-light");
+
+    // 3. Disabled unavailable variant on Wheat Atta (10 kg out of stock)
+    await page.goto(`${server.baseUrl}/product/chakki-fresh-wheat-atta`);
+    await expect(
+      page.getByRole("button", { name: /10 kg.*Out of stock/i }),
+    ).toBeDisabled();
+
+    // 4. Weighted produce estimation + Hindi labels + Recently Viewed
+    await page.goto(`${server.baseUrl}/product/fresh-red-tomatoes`);
+    await expect(page.getByText("Weighted produce selection")).toBeVisible();
+    await expect(page.getByText("₹28").first()).toBeVisible();
+    await page.getByRole("button", { name: "Increase weight" }).click();
+    await expect(page.getByText("₹42").first()).toBeVisible();
+
+    // Recently viewed includes Aged Long-Grain Basmati Rice from earlier visit
+    await expect(
+      page.getByRole("heading", { name: "Recently Viewed Products" }),
+    ).toBeVisible();
+
+    // Hindi toggle
+    await page
+      .getByRole("button", { name: "Switch language to Hindi" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "ताज़ा लाल टमाटर", level: 1 }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "भाषा अंग्रेज़ी में बदलें" }).click();
+
+    // 5. Mobile Quick View (Sheet) + Mobile Product Details dark mode & zero overflow
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`${server.baseUrl}/category/fruits-vegetables`);
+    await page
+      .getByRole("button", { name: /Quick view: Fresh Red Tomatoes/i })
+      .first()
+      .click();
+    const mobileQv = page.getByRole("dialog", {
+      name: /Product Quick View: Fresh Red Tomatoes/i,
+    });
+    await expect(mobileQv).toBeVisible();
+    await mobileQv
+      .getByRole("link", { name: /View full product details/i })
+      .click();
+    await expect(page).toHaveURL(/\/product\/fresh-red-tomatoes/);
+    await expect(page.locator("html")).toHaveClass(/dark/);
+
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(mobileOverflow).toBe(false);
+
+    await runAxeCheck(page, "storefront-product-mobile-dark");
+    expect(errors).toEqual([]);
+  });
+
+  test("unknown category, brand, and product slugs return proper 404 not-found responses", async ({
     page,
   }) => {
     const badCat = await page.goto(
@@ -482,5 +649,10 @@ test.describe("Storefront shell, dynamic homepage, and accessibility", () => {
       `${server.baseUrl}/brand/does-not-exist-b33`,
     );
     expect(badBrand?.status()).toBe(404);
+
+    const badProduct = await page.goto(
+      `${server.baseUrl}/product/does-not-exist-b34`,
+    );
+    expect(badProduct?.status()).toBe(404);
   });
 });

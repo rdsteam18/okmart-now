@@ -24,7 +24,7 @@
 | **B3.1**  | Storefront application shell and responsive navigation _(Implemented & Tested)_ |
 | **B3.2**  | Dynamic homepage and merchandising sections _(Implemented & Tested)_            |
 | **B3.3**  | Categories, brands, search and product listing _(Implemented & Tested)_         |
-| **B3.4**  | Product details, variants and quick view                                        |
+| **B3.4**  | Product details, variants and quick view _(Implemented & Tested)_               |
 | **B3.5**  | Cart and checkout interface                                                     |
 | **B3.6**  | Authentication and customer account interface                                   |
 | **B3.7**  | Orders, tracking, wishlist and Khata interfaces                                 |

@@ -183,6 +183,56 @@ export interface StorefrontDictionary {
     searchAllFor: string;
     suggestionsListLabel: string;
   };
+  productDetail: {
+    inStock: string;
+    lowStock: string;
+    outOfStock: string;
+    selectPackSize: string;
+    variantSkuLabel: string;
+    barcodeLabel: string;
+    mrpLabel: string;
+    savePrefix: string;
+    unitPriceLabel: string;
+    addToCart: string;
+    removeFromCart: string;
+    unavailableVariant: string;
+    invalidVariantNotice: string;
+    pricingDemoNote: string;
+    weightedHeading: string;
+    weightedBaseRate: string;
+    weightedEstimatedTotal: string;
+    weightedDecrease: string;
+    weightedIncrease: string;
+    weightedDisclaimer: string;
+    quickViewButton: string;
+    quickViewTitle: string;
+    quickViewDescription: string;
+    viewFullDetails: string;
+    shareButton: string;
+    linkCopied: string;
+    shareUnavailable: string;
+    galleryPrev: string;
+    galleryNext: string;
+    galleryThumbnailPrefix: string;
+    galleryFullscreen: string;
+    galleryZoomTitle: string;
+    infoHeading: string;
+    infoDisclaimer: string;
+    infoLabels: {
+      description: string;
+      ingredients: string;
+      nutritionSummary: string;
+      allergens: string;
+      storageInstructions: string;
+      manufacturer: string;
+      countryOfOrigin: string;
+      shelfLife: string;
+      returnEligibility: string;
+    };
+    relatedHeading: string;
+    recentlyViewedHeading: string;
+    clearRecentlyViewed: string;
+  };
 }
 
 const EN_DICTIONARY: StorefrontDictionary = {
@@ -387,6 +437,62 @@ const EN_DICTIONARY: StorefrontDictionary = {
     searchAllFor: "Search all results for",
     suggestionsListLabel: "Search suggestions",
   },
+  productDetail: {
+    inStock: "In stock (demo)",
+    lowStock: "Low stock (demo)",
+    outOfStock: "Out of stock",
+    selectPackSize: "Select pack size / variant",
+    variantSkuLabel: "SKU",
+    barcodeLabel: "Barcode",
+    mrpLabel: "MRP",
+    savePrefix: "Save",
+    unitPriceLabel: "Unit rate",
+    addToCart: "Add to cart",
+    removeFromCart: "Remove",
+    unavailableVariant: "Selected variant unavailable",
+    invalidVariantNotice:
+      "Requested variant was invalid or unavailable; showing the default variant instead.",
+    pricingDemoNote:
+      "Displayed prices are demonstration fixtures only and are not authoritative checkout prices.",
+    weightedHeading: "Weighted produce selection",
+    weightedBaseRate: "Base rate",
+    weightedEstimatedTotal: "Estimated total",
+    weightedDecrease: "Decrease weight",
+    weightedIncrease: "Increase weight",
+    weightedDisclaimer:
+      "Estimated total shown for demonstration. Actual fulfillment weight and final adjustment are handled when packing is connected in Phase B4.",
+    quickViewButton: "Quick view",
+    quickViewTitle: "Product Quick View",
+    quickViewDescription:
+      "Preview pack options, sample pricing, and availability.",
+    viewFullDetails: "View full product details",
+    shareButton: "Share",
+    linkCopied: "Product link copied to clipboard.",
+    shareUnavailable:
+      "Sharing is unavailable in this browser; copy the URL from the address bar.",
+    galleryPrev: "Previous image",
+    galleryNext: "Next image",
+    galleryThumbnailPrefix: "View image",
+    galleryFullscreen: "Open image fullscreen preview",
+    galleryZoomTitle: "Product Image Preview",
+    infoHeading: "Product Information",
+    infoDisclaimer:
+      "Demonstration product notes only — verify actual packaging labels, ingredients, and expiry dates upon delivery.",
+    infoLabels: {
+      description: "Overview",
+      ingredients: "Ingredients",
+      nutritionSummary: "Nutritional Information",
+      allergens: "Allergen Information",
+      storageInstructions: "Storage & Handling",
+      manufacturer: "Manufacturer Details",
+      countryOfOrigin: "Country of Origin",
+      shelfLife: "Shelf Life",
+      returnEligibility: "Return Eligibility",
+    },
+    relatedHeading: "Related Products",
+    recentlyViewedHeading: "Recently Viewed Products",
+    clearRecentlyViewed: "Clear history",
+  },
 };
 
 const HI_DICTIONARY: StorefrontDictionary = {
@@ -584,6 +690,60 @@ const HI_DICTIONARY: StorefrontDictionary = {
     noSuggestions: "तुरंत मिलान नहीं — सभी परिणाम देखने के लिए Enter दबाएँ।",
     searchAllFor: "सभी परिणाम खोजें",
     suggestionsListLabel: "खोज सुझाव",
+  },
+  productDetail: {
+    inStock: "स्टॉक में उपलब्ध (डेमो)",
+    lowStock: "कम स्टॉक (डेमो)",
+    outOfStock: "स्टॉक समाप्त",
+    selectPackSize: "पैक आकार / विकल्प चुनें",
+    variantSkuLabel: "SKU",
+    barcodeLabel: "बारकोड",
+    mrpLabel: "MRP",
+    savePrefix: "बचत",
+    unitPriceLabel: "इकाई दर",
+    addToCart: "कार्ट में जोड़ें",
+    removeFromCart: "हटाएँ",
+    unavailableVariant: "चयनित विकल्प उपलब्ध नहीं है",
+    invalidVariantNotice:
+      "मांगा गया विकल्प अमान्य था; डिफ़ॉल्ट विकल्प दिखाया जा रहा है।",
+    pricingDemoNote: "दिखाए गए मूल्य केवल प्रदर्शन डेटा हैं, अंतिम चेकआउट मूल्य नहीं।",
+    weightedHeading: "वज़न आधारित चयन",
+    weightedBaseRate: "आधार दर",
+    weightedEstimatedTotal: "अनुमानित कुल",
+    weightedDecrease: "वज़न घटाएँ",
+    weightedIncrease: "वज़न बढ़ाएँ",
+    weightedDisclaimer:
+      "प्रदर्शन के लिए अनुमानित कुल राशि। वास्तविक वज़न और अंतिम समायोजन चरण B4 में पैकिंग के समय लागू होगा।",
+    quickViewButton: "त्वरित झलक",
+    quickViewTitle: "उत्पाद त्वरित झलक",
+    quickViewDescription: "पैक विकल्प, नमूना मूल्य और उपलब्धता देखें।",
+    viewFullDetails: "पूरा उत्पाद विवरण देखें",
+    shareButton: "साझा करें",
+    linkCopied: "उत्पाद लिंक क्लिपबोर्ड पर कॉपी हो गया।",
+    shareUnavailable:
+      "इस ब्राउज़र में साझा करना उपलब्ध नहीं है; एड्रेस बार से लिंक कॉपी करें।",
+    galleryPrev: "पिछली छवि",
+    galleryNext: "अगली छवि",
+    galleryThumbnailPrefix: "छवि देखें",
+    galleryFullscreen: "छवि को बड़े रूप में देखें",
+    galleryZoomTitle: "उत्पाद छवि पूर्वावलोकन",
+    infoHeading: "उत्पाद जानकारी",
+    infoDisclaimer:
+      "केवल प्रदर्शन जानकारी — डिलीवरी के समय पैकेज लेबल, सामग्री और एक्सपायरी तिथि अवश्य जांचें।",
+    infoLabels: {
+      description: "विवरण",
+      ingredients: "सामग्री",
+      nutritionSummary: "पोषण संबंधी जानकारी",
+      allergens: "एलर्जेन जानकारी",
+      storageInstructions: "भंडारण निर्देश",
+      manufacturer: "निर्माता विवरण",
+      countryOfOrigin: "उत्पत्ति देश",
+      shelfLife: "शेल्फ लाइफ़",
+      returnEligibility: "वापसी पात्रता",
+    },
+    relatedHeading: "संबंधित उत्पाद",
+    recentlyViewedHeading: "हाल ही में देखे गए उत्पाद",
+    clearRecentlyViewed: "इतिहास साफ़ करें",
   },
 };
 

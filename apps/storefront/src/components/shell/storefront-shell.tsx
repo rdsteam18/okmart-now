@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ProductQuickView } from "@/components/product/product-quick-view";
 import type { StorefrontShellConfig } from "@/lib/config/storefront-config";
 import { getStorefrontDictionary } from "@/lib/i18n/dictionary";
 import { useStorefrontStore } from "@/lib/state/storefront-store";
@@ -51,6 +52,7 @@ export function StorefrontShell({ config, children }: StorefrontShellProps) {
       <SiteFooter config={config} />
       <MobileBottomNav />
       <CartDrawer />
+      <ProductQuickView />
     </div>
   );
 }

@@ -2,7 +2,14 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.3
+## [Unreleased] — Phase B3.4
+
+- Replaced `/product/[slug]` placeholder with dynamic server-rendered product details (`getProductDetailData`, `ProductDetailView`), canonical/Open Graph metadata foundation (`noindex, nofollow` while demo), HTTP `404` protection for unknown/disabled slugs, desktop 2-column layout, and mobile sticky purchase bar above `MobileBottomNav`.
+- Extended `Product`, `ProductVariant`, `ProductSaleType`, `WeightedProductConfig`, and `ProductDetailsInfo` types plus `format.ts` helpers (`resolveRequestedVariant`, `calculateSavingsPaise`, `calculateUnitPriceDisplay`, `validateWeightedGrams`, `calculateWeightedEstimatedPricePaise`, `buildProductGalleryImages`).
+- Built reusable `ProductImageGallery` (multi-image thumbnails, arrows, swipe, keyboard support, hidden controls on single images, accessible fullscreen zoom `Dialog`), `VariantSelector` (covering `250 g`, `500 g`, `1 kg`, `5 kg`, `200 ml`, `500 ml`, `1 L`, piece counts, multipacks, and disabled out-of-stock variants with `?variant=` URL validation), `WeightedQuantitySelector`, and `ProductInfoAccordions`.
+- Implemented responsive `ProductQuickView` (centered `Dialog` on desktop, bottom `Sheet` on mobile) sharing `ProductPurchaseControls` and `ProductCard` Quick View triggers, plus variant-specific `productId:variantId` cart lines (`removeCartItem` included), wishlist sync, Web Share/clipboard copy fallback, deterministic `getRelatedProducts`, and local bounded `RecentlyViewedSection`.
+
+## Phase B3.3 — Catalog Browsing, Search & Filters (`584a390`)
 
 - Implemented functional catalog routes in `apps/storefront` (`/categories`, `/category/[slug]`, `/brands`, `/brand/[slug]`, `/offers`, `/search`, and `/api/catalog/suggestions`) backed by pure query, filter, sort, and pagination helpers (`queryCatalogProducts`, `parseCatalogSearchParams`, `buildCatalogSearchQueryString`) and `force-dynamic` runtime gating.
 - Extended the `50`-product / `12`-category / `8`-brand demo catalog with nested subcategories, bilingual category descriptions, synthetic SKUs/barcodes, Hindi/Hinglish aliases (`doodh`/`दूध`, `aloo`/`आलू`, `tamatar`/`टमाटर`, `chawal`/`चावल`, `atta`/`आटा`, `chini`/`चीनी`, `pyaz`/`प्याज`), and configured popular starter presets (`DEMO_POPULAR_SEARCHES`).

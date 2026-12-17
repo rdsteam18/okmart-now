@@ -26,12 +26,43 @@ export interface ProductAvailability {
   stockStatus: StockStatus;
 }
 
+export type MeasurementUnit = "g" | "kg" | "ml" | "l" | "pcs" | "pack";
+
 export interface ProductVariant {
   id: string;
   label: LocalizedText;
   unitText: string;
+  sku?: string;
+  barcode?: string;
+  measurementValue?: number;
+  measurementUnit?: MeasurementUnit;
+  image?: ProductImage;
   pricing: ProductPricing;
   availability: ProductAvailability;
+}
+
+export type ProductSaleType = "packaged" | "weighted";
+
+export interface WeightedProductConfig {
+  /** Base weight in grams corresponding to the default variant selling price. */
+  unitGrams: number;
+  unitLabel: string;
+  minGrams: number;
+  maxGrams: number;
+  stepGrams: number;
+  defaultGrams: number;
+}
+
+export interface ProductDetailsInfo {
+  description?: LocalizedText;
+  ingredients?: LocalizedText;
+  nutritionSummary?: LocalizedText;
+  allergens?: LocalizedText;
+  storageInstructions?: LocalizedText;
+  manufacturer?: LocalizedText;
+  countryOfOrigin?: LocalizedText;
+  shelfLife?: LocalizedText;
+  returnEligibility?: LocalizedText;
 }
 
 export interface Product {
@@ -45,12 +76,19 @@ export interface Product {
   sku?: string;
   barcode?: string;
   aliases?: string[];
+  saleType?: ProductSaleType;
+  weightConfig?: WeightedProductConfig;
+  details?: ProductDetailsInfo;
+  attributes?: Array<{ label: LocalizedText; value: LocalizedText }>;
+  relatedProductIds?: string[];
   image: ProductImage;
+  images?: ProductImage[];
   variants: ProductVariant[];
   defaultVariantId: string;
   badge?: LocalizedText;
   isBestSeller?: boolean;
   isDailyDeal?: boolean;
+  visible?: boolean;
   isDemoData: true;
 }
 

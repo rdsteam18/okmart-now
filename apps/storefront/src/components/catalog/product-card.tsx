@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Badge, Button, Card, Heart, Minus, Plus, cn } from "@okmart/ui";
+import { Badge, Button, Card, Eye, Heart, Minus, Plus, cn } from "@okmart/ui";
 import {
   FALLBACK_PRODUCT_IMAGE,
   calculateDiscountPercent,
@@ -39,6 +39,7 @@ export function ProductCard({
   const incrementCartItem = useStorefrontStore((s) => s.incrementCartItem);
   const decrementCartItem = useStorefrontStore((s) => s.decrementCartItem);
   const toggleWishlistItem = useStorefrontStore((s) => s.toggleWishlistItem);
+  const openQuickView = useStorefrontStore((s) => s.openQuickView);
 
   const locale = hydrated ? language : "en";
   const dict = getStorefrontDictionary(locale);
@@ -131,6 +132,15 @@ export function ProductCard({
             className={cn("h-4 w-4", wishlisted && "fill-current")}
             aria-hidden="true"
           />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => openQuickView(product)}
+          aria-label={`${dict.productDetail.quickViewButton}: ${productName}`}
+          className="absolute bottom-1.5 right-1.5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--okmart-border)] bg-[var(--okmart-surface)]/95 text-[var(--okmart-fg)] shadow-[var(--okmart-shadow-sm)] transition-colors hover:border-[var(--okmart-primary)] hover:text-[var(--okmart-primary)] sm:h-9 sm:w-9"
+        >
+          <Eye className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 

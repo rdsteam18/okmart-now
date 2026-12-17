@@ -3,6 +3,7 @@ import {
   parseCatalogSearchParams,
   queryCatalogProducts,
 } from "../catalog/query";
+import { getRelatedProducts } from "../catalog/related";
 import { buildSearchSuggestions } from "../catalog/search";
 import type {
   Brand,
@@ -82,6 +83,17 @@ export interface SearchListingData {
   allCategories: Category[];
   allBrands: Brand[];
   result: CatalogQueryResult;
+}
+
+export interface ProductDetailData {
+  isDemoMode: boolean;
+  notFound: boolean;
+  product?: Product;
+  category?: Category;
+  subcategory?: Subcategory;
+  brand?: Brand;
+  relatedProducts: Product[];
+  allProductsById: Record<string, Product>;
 }
 
 /**
@@ -405,5 +417,55 @@ export function getCatalogSuggestionsData(
   return {
     isDemoMode: true,
     ...built,
+  };
+}
+
+export function getProductDetailData(slug: string): ProductDetailData {
+  const snapshot = getCatalogSnapshot();
+  if (!snapshot.isDemoMode) {
+    return {
+      isDemoMode: false,
+      notFound: false,
+      relatedProducts: [],
+      allProductsById: {},
+    };
+  }
+
+  const normalizedSlug = slug.trim().toLowerCase();
+  const visibleProducts = snapshot.products.filter((p) => p.visible !== false);
+  const product = visibleProducts.find((p) => p.slug === normalizedSlug);
+
+  if (!product) {
+    return {
+      isDemoMode: true,
+      notFound: true,
+      relatedProducts: [],
+      allProductsById: {},
+    };
+  }
+
+  const category = snapshot.categories.find(
+    (c) => c.slug === product.categorySlug,
+  );
+  const subcategory = product.subcategorySlug
+    ? category?.subcategories?.find((s) => s.slug === product.subcategorySlug)
+    : undefined;
+  const brand = snapshot.brands.find((b) => b.slug === product.brandSlug);
+  const relatedProducts = getRelatedProducts(product, visibleProducts, 8);
+
+  const allProductsById: Record<string, Product> = {};
+  for (const p of visibleProducts) {
+    allProductsById[p.id] = p;
+  }
+
+  return {
+    isDemoMode: true,
+    notFound: false,
+    product,
+    category,
+    subcategory,
+    brand,
+    relatedProducts,
+    allProductsById,
   };
 }

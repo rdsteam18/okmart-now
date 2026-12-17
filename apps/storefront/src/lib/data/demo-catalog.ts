@@ -3,6 +3,11 @@ import type {
   Category,
   MerchandisingCollection,
   Product,
+  ProductDetailsInfo,
+  ProductImage,
+  ProductSaleType,
+  ProductVariant,
+  WeightedProductConfig,
 } from "../catalog/types";
 import type { HomepageConfig } from "../homepage/types";
 
@@ -1372,6 +1377,185 @@ const PRODUCT_METADATA: Record<
   },
 };
 
+interface ProductDetailExtras {
+  saleType?: ProductSaleType;
+  weightConfig?: WeightedProductConfig;
+  extraVariants?: Array<{
+    idSuffix: string;
+    unit: string;
+    price: number;
+    mrp?: number;
+    inStock?: boolean;
+    imageSrc?: string;
+  }>;
+  v2OutOfStock?: boolean;
+  extraImages?: ProductImage[];
+  relatedProductIds?: string[];
+  details?: ProductDetailsInfo;
+}
+
+const PRODUCT_EXTRAS: Record<string, ProductDetailExtras> = {
+  "p-01": {
+    saleType: "weighted",
+    weightConfig: {
+      unitGrams: 500,
+      unitLabel: "500 g",
+      minGrams: 250,
+      maxGrams: 5000,
+      stepGrams: 250,
+      defaultGrams: 500,
+    },
+    extraImages: [
+      {
+        src: "/images/demo/categories/fruits-vegetables.png",
+        alt: {
+          en: "Fresh Red Tomatoes category preview",
+          hi: "ताज़ा लाल टमाटर श्रेणी झलक",
+        },
+        width: 320,
+        height: 320,
+      },
+    ],
+    relatedProductIds: ["p-02", "p-03", "p-04"],
+    details: {
+      description: {
+        en: "Demonstration produce fixture representing everyday fresh red tomatoes sold by estimated weight.",
+        hi: "अनुमानित वज़न के अनुसार बेचे जाने वाले ताज़ा लाल टमाटर का प्रदर्शन उदाहरण।",
+      },
+      storageInstructions: {
+        en: "Keep in a cool, ventilated basket or refrigerate for extended freshness (demo guidance).",
+        hi: "ठंडी और हवादार जगह या फ्रिज में रखें (डेमो जानकारी)।",
+      },
+      countryOfOrigin: { en: "India (Demo Sample)", hi: "भारत (डेमो नमूना)" },
+      returnEligibility: {
+        en: "Demonstration fixture only — final return rules are configured by the merchant.",
+        hi: "केवल प्रदर्शन डेटा — अंतिम वापसी नियम मर्चेंट द्वारा तय किए जाते हैं।",
+      },
+    },
+  },
+  "p-02": {
+    saleType: "weighted",
+    weightConfig: {
+      unitGrams: 1000,
+      unitLabel: "1 kg",
+      minGrams: 500,
+      maxGrams: 5000,
+      stepGrams: 500,
+      defaultGrams: 1000,
+    },
+    relatedProductIds: ["p-01", "p-03"],
+    details: {
+      description: {
+        en: "Demonstration weighted vegetable fixture for everyday cooking onions.",
+        hi: "दैनिक रसोई उपयोग के लाल प्याज़ का प्रदर्शन उदाहरण।",
+      },
+      storageInstructions: {
+        en: "Store dry at room temperature away from moisture (demo guidance).",
+        hi: "नमी से दूर सूखे स्थान पर रखें (डेमो जानकारी)।",
+      },
+      countryOfOrigin: { en: "India (Demo Sample)", hi: "भारत (डेमो नमूना)" },
+    },
+  },
+  "p-03": {
+    saleType: "weighted",
+    weightConfig: {
+      unitGrams: 1000,
+      unitLabel: "1 kg",
+      minGrams: 500,
+      maxGrams: 5000,
+      stepGrams: 500,
+      defaultGrams: 1000,
+    },
+    relatedProductIds: ["p-01", "p-02"],
+    details: {
+      description: {
+        en: "Demonstration weighted produce listing with estimated total calculation.",
+        hi: "अनुमानित कुल मूल्य गणना के साथ प्रदर्शन वज़न आधारित उत्पाद।",
+      },
+    },
+  },
+  "p-04": {
+    extraVariants: [{ idSuffix: "v2", unit: "12 pcs", price: 7200, mrp: 8800 }],
+  },
+  "p-06": {
+    extraVariants: [{ idSuffix: "v3", unit: "200 ml", price: 1400 }],
+    relatedProductIds: ["p-07", "p-08", "p-09", "p-34"],
+    details: {
+      description: {
+        en: "Demonstration packaged dairy listing supporting multiple pack volumes with independent cart lines.",
+        hi: "स्वतंत्र कार्ट लाइन के साथ विभिन्न पैक आकार वाला डेमो दूध उत्पाद।",
+      },
+      storageInstructions: {
+        en: "Keep refrigerated (demo sample guidance; verify actual pack instructions).",
+        hi: "फ्रिज में ठंडा रखें (डेमो जानकारी; पैक लेबल अवश्य जांचें)।",
+      },
+      returnEligibility: {
+        en: "Perishable demonstration item placeholder — merchant policy applies.",
+        hi: "खराब होने वाली वस्तु का प्लेसहोल्डर — मर्चेंट नीति लागू होगी।",
+      },
+    },
+  },
+  "p-11": {
+    v2OutOfStock: true,
+    relatedProductIds: ["p-12", "p-13", "p-15"],
+    details: {
+      description: {
+        en: "Demonstration staple atta listing showing pack-size selection including an out-of-stock variant example.",
+        hi: "विभिन्न पैक आकार और स्टॉक स्थिति दर्शाने वाला डेमो आटा उत्पाद।",
+      },
+      storageInstructions: {
+        en: "Store in an airtight dry container (demo guidance).",
+        hi: "एयरटाइट सूखे डिब्बे में रखें (डेमो जानकारी)।",
+      },
+    },
+  },
+  "p-12": {
+    extraVariants: [
+      {
+        idSuffix: "v3",
+        unit: "500 g",
+        price: 7400,
+        mrp: 8500,
+        imageSrc: "/images/demo/categories/atta-rice-dal.png",
+      },
+    ],
+    extraImages: [
+      {
+        src: "/images/demo/categories/atta-rice-dal.png",
+        alt: {
+          en: "Aged Basmati Rice aisle illustration",
+          hi: "बासमती चावल श्रेणी चित्र",
+        },
+        width: 320,
+        height: 320,
+      },
+    ],
+    relatedProductIds: ["p-11", "p-13", "p-14", "p-17"],
+    details: {
+      description: {
+        en: "Demonstration aged basmati rice listing with multiple pack weights and gallery preview.",
+        hi: "विभिन्न पैक वज़न और गैलरी प्रीव्यू के साथ डेमो बासमती चावल।",
+      },
+      countryOfOrigin: { en: "India (Demo Sample)", hi: "भारत (डेमो नमूना)" },
+      returnEligibility: {
+        en: "Unopened package demo policy placeholder — configurable in Admin.",
+        hi: "बिना खुले पैक के लिए डेमो नीति प्लेसहोल्डर।",
+      },
+    },
+  },
+  "p-18": {
+    extraVariants: [{ idSuffix: "v2", unit: "250 g", price: 6600, mrp: 7500 }],
+  },
+  "p-26": {
+    extraVariants: [{ idSuffix: "v2", unit: "200 ml", price: 2400, mrp: 3000 }],
+  },
+  "p-37": {
+    extraVariants: [
+      { idSuffix: "v2", unit: "6 x 100 g", price: 21500, mrp: 25500 },
+    ],
+  },
+};
+
 export const DEMO_PRODUCTS: Product[] = PRODUCT_SEEDS.map((seed, index) => {
   const inStock = seed.inStock !== false;
   const stockStatus = !inStock
@@ -1379,34 +1563,79 @@ export const DEMO_PRODUCTS: Product[] = PRODUCT_SEEDS.map((seed, index) => {
     : seed.lowStock
       ? "low_stock"
       : "in_stock";
+  const extras = PRODUCT_EXTRAS[seed.id];
+  const meta = PRODUCT_METADATA[seed.id];
+  const skuNumber = String(index + 1).padStart(3, "0");
+  const baseSku = `OKM-${skuNumber}`;
+  const baseBarcode = `890999000${skuNumber}0`;
+
   const defaultVariantId = `${seed.id}-v1`;
-  const variants = [
+  const variants: ProductVariant[] = [
     {
       id: defaultVariantId,
       label: { en: seed.unit, hi: seed.unit },
       unitText: seed.unit,
+      sku: `${baseSku}-V1`,
+      barcode: baseBarcode,
       pricing: {
         sellingPricePaise: seed.price,
         mrpPaise: seed.mrp,
       },
-      availability: { inStock, stockStatus } as const,
+      availability: { inStock, stockStatus },
     },
   ];
   if (seed.altUnit) {
+    const v2InStock = extras?.v2OutOfStock ? false : inStock;
     variants.push({
       id: `${seed.id}-v2`,
       label: { en: seed.altUnit.unit, hi: seed.altUnit.unit },
       unitText: seed.altUnit.unit,
+      sku: `${baseSku}-V2`,
+      barcode: `890999000${skuNumber}2`,
       pricing: {
         sellingPricePaise: seed.altUnit.price,
         mrpPaise: seed.altUnit.mrp,
       },
-      availability: { inStock, stockStatus } as const,
+      availability: {
+        inStock: v2InStock,
+        stockStatus: !v2InStock ? "out_of_stock" : stockStatus,
+      },
     });
   }
+  if (extras?.extraVariants) {
+    for (const extra of extras.extraVariants) {
+      const evInStock = extra.inStock ?? inStock;
+      variants.push({
+        id: `${seed.id}-${extra.idSuffix}`,
+        label: { en: extra.unit, hi: extra.unit },
+        unitText: extra.unit,
+        sku: `${baseSku}-${extra.idSuffix.toUpperCase()}`,
+        image: extra.imageSrc
+          ? {
+              src: extra.imageSrc,
+              alt: { en: `${seed.en} (${extra.unit})`, hi: seed.hi },
+              width: 320,
+              height: 320,
+            }
+          : undefined,
+        pricing: {
+          sellingPricePaise: extra.price,
+          mrpPaise: extra.mrp,
+        },
+        availability: {
+          inStock: evInStock,
+          stockStatus: !evInStock ? "out_of_stock" : stockStatus,
+        },
+      });
+    }
+  }
 
-  const meta = PRODUCT_METADATA[seed.id];
-  const skuNumber = String(index + 1).padStart(3, "0");
+  const primaryImage: ProductImage = {
+    src: `/images/demo/products/${seed.categorySlug}.png`,
+    alt: { en: seed.en, hi: seed.hi },
+    width: 320,
+    height: 320,
+  };
 
   return {
     id: seed.id,
@@ -1416,20 +1645,23 @@ export const DEMO_PRODUCTS: Product[] = PRODUCT_SEEDS.map((seed, index) => {
     brandName: seed.brandName,
     categorySlug: seed.categorySlug,
     subcategorySlug: meta?.subcategorySlug,
-    sku: `OKM-${skuNumber}`,
-    barcode: `890999000${skuNumber}0`,
+    sku: baseSku,
+    barcode: baseBarcode,
     aliases: meta?.aliases ?? [],
-    image: {
-      src: `/images/demo/products/${seed.categorySlug}.png`,
-      alt: { en: seed.en, hi: seed.hi },
-      width: 320,
-      height: 320,
-    },
+    saleType: extras?.saleType ?? "packaged",
+    weightConfig: extras?.weightConfig,
+    details: extras?.details,
+    relatedProductIds: extras?.relatedProductIds,
+    image: primaryImage,
+    images: extras?.extraImages
+      ? [primaryImage, ...extras.extraImages]
+      : [primaryImage],
     variants,
     defaultVariantId,
     badge: seed.badgeEn ? { en: seed.badgeEn, hi: seed.badgeHi } : undefined,
     isBestSeller: seed.bestSeller,
     isDailyDeal: seed.dailyDeal,
+    visible: true,
     isDemoData: true,
   };
 });

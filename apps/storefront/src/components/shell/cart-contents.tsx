@@ -11,6 +11,7 @@ import {
   Plus,
   RotateCcw,
   ShoppingCart,
+  Trash2,
 } from "@okmart/ui";
 import {
   FALLBACK_PRODUCT_IMAGE,
@@ -31,6 +32,7 @@ export function CartContents({ emptyAction }: CartContentsProps) {
   const cartItems = useStorefrontStore((s) => s.cartItems);
   const incrementCartItem = useStorefrontStore((s) => s.incrementCartItem);
   const decrementCartItem = useStorefrontStore((s) => s.decrementCartItem);
+  const removeCartItem = useStorefrontStore((s) => s.removeCartItem);
   const clearDemoCart = useStorefrontStore((s) => s.clearDemoCart);
 
   const locale = hydrated ? language : "en";
@@ -112,6 +114,14 @@ export function CartContents({ emptyAction }: CartContentsProps) {
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={() => removeCartItem(item.key)}
+                aria-label={`${dict.productDetail.removeFromCart}: ${itemName}`}
+                className="inline-flex h-11 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--okmart-radius-sm)] text-[var(--okmart-muted-fg)] hover:bg-[var(--okmart-muted)] hover:text-[var(--okmart-error)] sm:h-9 sm:w-9"
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+              </button>
             </li>
           );
         })}

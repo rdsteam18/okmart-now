@@ -32,6 +32,15 @@ test.describe("Production preview route protection", () => {
       };
       expect(sugJson.isDemoMode).toBe(false);
       expect(sugJson.products).toHaveLength(0);
+
+      // Production demo gate on product detail route
+      await page.goto(`${server.baseUrl}/product/aged-basmati-rice`);
+      await expect(
+        page.getByText("Storefront Ready for Merchant Configuration"),
+      ).toBeVisible();
+      await expect(page.getByText("Aged Long-Grain Basmati Rice")).toHaveCount(
+        0,
+      );
     } finally {
       await server.stop();
     }
