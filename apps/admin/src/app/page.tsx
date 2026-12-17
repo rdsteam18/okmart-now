@@ -1,61 +1,15 @@
-import Link from "next/link";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Separator,
-  ThemeToggle,
-} from "@okmart/ui";
+import { AdminDashboardView } from "@/components/dashboard/admin-dashboard-view";
+import { AdminShell } from "@/components/shell/admin-shell";
+import { getAdminAdapterData } from "@/lib/adapters/admin-adapter";
 
-export default function AdminHomePage() {
-  const isDev = process.env.NODE_ENV !== "production";
+export const dynamic = "force-dynamic";
+
+export default function AdminDashboardPage() {
+  const data = getAdminAdapterData();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
-      <Card className="w-full max-w-lg">
-        <CardHeader className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge>OKmart Now</Badge>
-              <Badge variant="secondary">Admin Panel</Badge>
-            </div>
-            <ThemeToggle variant="compact" />
-          </div>
-          <CardTitle className="text-2xl sm:text-3xl">
-            Store management platform
-          </CardTitle>
-          <CardDescription>Development foundation ready</CardDescription>
-        </CardHeader>
-
-        <CardContent className="space-y-4">
-          <p className="text-sm text-[var(--okmart-muted-fg)]">
-            Shared Modern Emerald design tokens, bundled typography, and
-            accessible primitives are active from{" "}
-            <code className="rounded bg-[var(--okmart-muted)] px-1.5 py-0.5 text-xs text-[var(--okmart-fg)]">
-              @okmart/ui
-            </code>
-            .
-          </p>
-          {isDev ? (
-            <div className="pt-1">
-              <Button asChild variant="outline">
-                <Link href="/dev-preview">Open Component Preview (Dev)</Link>
-              </Button>
-            </div>
-          ) : null}
-        </CardContent>
-
-        <Separator />
-
-        <CardFooter className="pt-4 text-xs text-[var(--okmart-muted-fg)]">
-          DJP TECH · Port 3001
-        </CardFooter>
-      </Card>
-    </main>
+    <AdminShell>
+      <AdminDashboardView snapshots={data.snapshots} />
+    </AdminShell>
   );
 }

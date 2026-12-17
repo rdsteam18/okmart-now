@@ -48,7 +48,19 @@ Canonical development rules for all AI coding agents operating in the **OKmart N
 19. Do not deploy without explicit authorization.
 20. Keep development lightweight (8 GB RAM dual-core laptop: `pnpm` exclusively, sequential builds/tests, 1 Playwright worker, no Docker/Storybook, no repetitive environment audits).
 
-## 3. Critical POS Scope Restriction
+## 3. Permanent Fast Development Mode Policy
+
+- **Development speed without compromising security or correctness:**
+  - Prioritize implementation over repeated analysis; read only files relevant to the current task.
+  - Reuse existing `@okmart/*` components, helpers, types, and adapters; implement related features together without unnecessary refactoring or new dependencies.
+  - Do not repeat environment audits, inspect unchanged files unnecessarily, or spend time re-investigating unresolved remote GitHub CI runs without new logs.
+- **Optimized testing rules:**
+  - Run targeted TypeScript, ESLint, and Vitest unit checks during implementation and run only relevant Playwright tests (`workers: 1`, 1 server at a time).
+  - If a browser test fails, fix and rerun that targeted test first; never rerun the entire browser suite merely for selector, assertion, or documentation changes.
+  - Reuse valid test results when relevant inputs remain unchanged; run a final `pnpm check` and one production build for the affected app at phase completion, plus full frontend regression at `B3.11` and major milestones.
+  - Capture only 2–3 representative screenshots per phase and provide concise factual reports distinguishing passed, failed, deferred, and not-run checks.
+
+## 4. Critical POS Scope Restriction
 
 - OKmart Now is a **grocery commerce platform**, NOT a counter POS system.
 - Do **not** implement walk-in counter billing, cash register software, counter POS terminals, thermal counter billing systems, or full accounting software.

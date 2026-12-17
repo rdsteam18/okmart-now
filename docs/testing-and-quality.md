@@ -50,7 +50,7 @@ Lightweight code quality, unit testing, browser E2E, accessibility checks, and C
 - Failure artifacts (`playwright-report/`, `test-results/`) upload for 5 days with no secrets.
 - **Note:** GitHub Actions availability and runner minute limits depend on repository and GitHub account settings.
 
-## 6. Lightweight Local Workflow (8 GB RAM)
+## 6. Lightweight Local Workflow & Fast Development Mode (8 GB RAM)
 
 - Day-to-day checks: run `pnpm check` (fast, no browser or full Next.js build).
-- Run `pnpm build:storefront` and `pnpm build:admin` sequentially when verifying production output, and close unused browser tabs before running `pnpm test:e2e`.
+- During phase work, run only targeted unit/Playwright tests and **one** affected-app production build (`pnpm build:storefront` or `pnpm build:admin`), capturing at most `2–3` representative screenshots outside the repository. Full cross-app frontend regression runs are reserved for `B3.11` and major integration milestones.

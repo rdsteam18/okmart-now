@@ -6,15 +6,23 @@ import {
   ToastProvider,
   TooltipProvider,
 } from "@okmart/ui";
+import { AdminStateProvider } from "@/components/shell/admin-state-provider";
+import { getAdminAdapterData } from "@/lib/adapters/admin-adapter";
 import { getAdminPublicConfig } from "@/lib/env";
 import "./globals.css";
 
 const publicConfig = getAdminPublicConfig();
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   metadataBase: new URL(publicConfig.appUrl),
   title: "OKmart Now — Admin Panel",
   description: "Store management platform by DJP TECH",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({
@@ -22,6 +30,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const adapterData = getAdminAdapterData();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -33,7 +43,16 @@ export default function RootLayout({
       <body className="min-h-screen antialiased">
         <ThemeProvider baseConfig={ADMIN_THEME_CONFIG}>
           <TooltipProvider>
-            <ToastProvider>{children}</ToastProvider>
+            <ToastProvider>
+              <AdminStateProvider
+                isDemoMode={adapterData.isDemoMode}
+                config={adapterData.config}
+                roles={adapterData.roles}
+                initialNotifications={adapterData.notifications}
+              >
+                {children}
+              </AdminStateProvider>
+            </ToastProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>

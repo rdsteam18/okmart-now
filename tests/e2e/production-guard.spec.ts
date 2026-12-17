@@ -82,7 +82,9 @@ test.describe("Production preview route protection", () => {
     }
   });
 
-  test("admin production build hides /dev-preview", async ({ page }) => {
+  test("admin production build hides /dev-preview and demo metrics", async ({
+    page,
+  }) => {
     const server = await startManagedAppServer("admin", 3001, "start");
     try {
       const home = await page.goto(`${server.baseUrl}/`);
@@ -90,6 +92,17 @@ test.describe("Production preview route protection", () => {
       await expect(page.getByText("Open Component Preview (Dev)")).toHaveCount(
         0,
       );
+      await expect(
+        page.getByText("Admin Panel Ready for Merchant Configuration"),
+      ).toBeVisible();
+      await expect(page.getByText("₹18,450")).toHaveCount(0);
+
+      await page.goto(`${server.baseUrl}/login`);
+      await expect(
+        page.getByRole("button", {
+          name: /Preview Admin Dashboard \(Dev Fixture\)/i,
+        }),
+      ).toHaveCount(0);
 
       const preview = await page.goto(`${server.baseUrl}/dev-preview`);
       expect(preview?.status()).toBe(404);

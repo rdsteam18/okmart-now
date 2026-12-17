@@ -2,7 +2,13 @@
 
 All notable milestone changes to **OKmart Now** are documented in this file.
 
-## [Unreleased] — Phase B3.7
+## [Unreleased] — Phase B3.8
+
+- Implemented the `apps/admin` Administration Shell & Dashboard (`AdminStateProvider`, `AdminShell`, `AdminDashboardView`, `AdminModulePlaceholderView`, `AdminLoginView`) backed by React Context (zero new dependencies) and `@okmart/ui` icon exports (`BarChart3`, `Boxes`, `ExternalLink`, `FileText`, `Layers`, `Receipt`, `Users`, `Volume2`, `VolumeX`, `Webhook`).
+- Added desktop sidebar, `375px` mobile `Sheet` drawer, global module search jumpbox, operating status selector with confirmation `Dialog`, slide-over Notification Center (`unreadOnly`, mark read, sound alert UI toggle), bilingual English/Hindi reload persistence (`okmart-admin-lang`), independent `okmart-admin-theme` switching, Storefront preview link, and Role View Switcher (`Owner`, `Store Manager`, `Order Packer`, `Custom`).
+- Built `16` customizable dashboard widgets (KPI cards, lightweight inline `<svg>` Sales Trend bar chart, Recent Orders, Top-Selling Products, Inventory Alerts, and Quick Actions) with `Today` / `Last 7 Days` / `Last 30 Days` snapshots, error/empty state handling, separate `/login` Admin Sign-In foundation, `20` scaffolded `noindex, nofollow` admin module routes (`/orders` through `/integrations`), production demo gating (`getAdminAdapterData`), and `6` Vitest unit tests (`tests/unit/admin-dashboard.test.ts`, bringing total unit tests to `56`).
+
+## Phase B3.7 — Orders, Tracking, Returns, Substitutions, Wishlist & Khata (`f09a1dc`)
 
 - Built full Customer Order History (`/account/orders`), Order Details (`/account/orders/[id]`), Vertical Tracking Timeline (`/track`), Print-friendly Invoice Preview (`/invoice` labeled `DEMO — NOT A TAX INVOICE`), Pre-dispatch Cancellation (`/cancel`), Item-level Return/Replacement (`/return`), and Explicit Substitution Review (`/substitution`).
 - Added typed Order & Khata domain models, B4 API contracts, and pure helpers (`apps/storefront/src/lib/orders/*`, `apps/storefront/src/lib/khata/*`), production-gated server adapters (`orders-khata-adapter.ts`), historical price snapshot fixtures + synthetic Khata ledger (`demo-orders-khata.ts`), `BuyAgainDialog` live catalog reconciliation (`reconcileBuyAgainItems`), and `5` Vitest test groups in `tests/unit/orders-khata.test.ts` (bringing total unit tests to `50`).
