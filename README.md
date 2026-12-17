@@ -21,7 +21,46 @@ White-label quick-commerce platform developed by **DJP TECH**.
 - **Testing & Accessibility:** Vitest, Playwright, `axe-core`
 - **CI/CD & Hosting:** GitHub Actions, Vercel
 
+## Monorepo Structure
+
+```text
+apps/
+  storefront/          # Customer-facing Next.js PWA
+  admin/               # Merchant admin Next.js PWA
+packages/              # Shared internal packages (@okmart/*)
+  ui/
+  domain/
+  db/
+  config/
+  integrations/
+  i18n/
+  security/
+  utils/
+docs/
+  planning/
+  deployment/
+scripts/
+  setup/
+  backup/
+tests/
+  unit/
+  integration/
+  e2e/
+```
+
+## Setup & Commands
+
+```powershell
+pnpm install
+pnpm exec turbo --version
+pnpm dev
+pnpm build
+pnpm lint
+pnpm typecheck
+pnpm test
+```
+
 ## Development Status
 
-- **Current Phase:** B2.3 — GitHub repository initialization (`main` branch setup)
-- **Next:** Application scaffolding, dependency setup, and planning documentation integration in subsequent phases
+- **Current Phase:** B2.4 — pnpm + Turborepo monorepo foundation initialized
+- **Next:** Application scaffolding, shared package setup, and planning documentation integration in subsequent phases
