@@ -8,11 +8,15 @@
     "pnpm": ">=10.0.0"
   },
   "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test"
+    "dev": "turbo run dev --concurrency=2",
+    "dev:storefront": "pnpm --filter @okmart/storefront dev",
+    "dev:admin": "pnpm --filter @okmart/admin dev",
+    "build": "turbo run build --concurrency=1",
+    "build:storefront": "pnpm --filter @okmart/storefront build",
+    "build:admin": "pnpm --filter @okmart/admin build",
+    "lint": "turbo run lint --concurrency=1",
+    "typecheck": "turbo run typecheck --concurrency=1",
+    "test": "turbo run test --concurrency=1"
   },
   "devDependencies": {
     "turbo": "^2.11.17"
