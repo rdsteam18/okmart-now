@@ -1,61 +1,61 @@
+import Link from "next/link";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Separator,
+  ThemeToggle,
+} from "@okmart/ui";
+
 export default function StorefrontHomePage() {
+  const isDev = process.env.NODE_ENV !== "production";
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
-      <section
-        aria-labelledby="storefront-heading"
-        className="w-full max-w-lg rounded-2xl border p-6 shadow-sm sm:p-8"
-        style={{
-          backgroundColor: "var(--okmart-surface)",
-          borderColor: "var(--okmart-border)",
-        }}
-      >
-        <header className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-block rounded-full px-3 py-1 text-xs font-semibold tracking-wide"
-              style={{
-                backgroundColor: "var(--okmart-primary)",
-                color: "#ffffff",
-              }}
-            >
-              OKmart Now
-            </span>
-            <span
-              className="inline-block rounded-full px-3 py-1 text-xs font-semibold"
-              style={{
-                backgroundColor: "var(--okmart-secondary)",
-                color: "var(--okmart-text)",
-              }}
-            >
-              Customer Storefront
-            </span>
+      <Card className="w-full max-w-lg">
+        <CardHeader className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge>OKmart Now</Badge>
+              <Badge variant="secondary">Customer Storefront</Badge>
+            </div>
+            <ThemeToggle variant="compact" />
           </div>
-          <h1
-            id="storefront-heading"
-            className="text-2xl font-bold tracking-tight sm:text-3xl"
-            style={{ color: "var(--okmart-text)" }}
-          >
+          <CardTitle className="text-2xl sm:text-3xl">
             Grocery commerce platform
-          </h1>
-        </header>
+          </CardTitle>
+          <CardDescription>Development foundation ready</CardDescription>
+        </CardHeader>
 
-        <p
-          className="mt-4 text-sm leading-relaxed sm:text-base"
-          style={{ color: "var(--okmart-muted)" }}
-        >
-          Development foundation ready
-        </p>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-[var(--okmart-muted-fg)]">
+            Shared Modern Emerald design tokens, bundled typography, and
+            accessible primitives are active from{" "}
+            <code className="rounded bg-[var(--okmart-muted)] px-1.5 py-0.5 text-xs text-[var(--okmart-fg)]">
+              @okmart/ui
+            </code>
+            .
+          </p>
+          {isDev ? (
+            <div className="pt-1">
+              <Button asChild variant="outline">
+                <Link href="/dev-preview">Open Component Preview (Dev)</Link>
+              </Button>
+            </div>
+          ) : null}
+        </CardContent>
 
-        <footer
-          className="mt-6 border-t pt-4 text-xs"
-          style={{
-            borderColor: "var(--okmart-border)",
-            color: "var(--okmart-muted)",
-          }}
-        >
+        <Separator />
+
+        <CardFooter className="pt-4 text-xs text-[var(--okmart-muted-fg)]">
           DJP TECH · Port 3000
-        </footer>
-      </section>
+        </CardFooter>
+      </Card>
     </main>
   );
 }

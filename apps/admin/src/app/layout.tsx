@@ -1,4 +1,11 @@
 import type { Metadata } from "next";
+import {
+  ADMIN_THEME_CONFIG,
+  ThemeProvider,
+  ThemeScript,
+  ToastProvider,
+  TooltipProvider,
+} from "@okmart/ui";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,8 +19,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen antialiased">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript
+          storageKey={ADMIN_THEME_CONFIG.storageKey}
+          defaultMode={ADMIN_THEME_CONFIG.defaultMode}
+        />
+      </head>
+      <body className="min-h-screen antialiased">
+        <ThemeProvider baseConfig={ADMIN_THEME_CONFIG}>
+          <TooltipProvider>
+            <ToastProvider>{children}</ToastProvider>
+          </TooltipProvider>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

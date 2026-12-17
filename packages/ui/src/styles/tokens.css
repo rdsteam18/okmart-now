@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* OKmart Now — Modern Emerald Design System Tokens */
+:root,
+[data-theme="light"] {
+  --okmart-bg: #f0fdf9;
+  --okmart-fg: #18251f;
+
+  --okmart-surface: #ffffff;
+  --okmart-surface-fg: #18251f;
+
+  --okmart-popover: #ffffff;
+  --okmart-popover-fg: #18251f;
+
+  --okmart-primary: #047857;
+  --okmart-primary-fg: #ffffff;
+
+  --okmart-secondary: #fbbf24;
+  --okmart-secondary-fg: #18251f;
+
+  --okmart-muted: #e2f4ee;
+  --okmart-muted-fg: #41594e;
+
+  --okmart-accent: #d1fae5;
+  --okmart-accent-fg: #064e3b;
+
+  --okmart-border: #cbe5da;
+  --okmart-input: #b6dacb;
+  --okmart-ring: #047857;
+
+  /* Semantic Status Tokens */
+  --okmart-success: #047857;
+  --okmart-success-fg: #ffffff;
+  --okmart-success-soft: #dcfce7;
+  --okmart-success-soft-fg: #065f46;
+  --okmart-success-border: #86efac;
+
+  --okmart-warning: #b45309;
+  --okmart-warning-fg: #ffffff;
+  --okmart-warning-soft: #fef3c7;
+  --okmart-warning-soft-fg: #78350f;
+  --okmart-warning-border: #fcd34d;
+
+  --okmart-error: #b91c1c;
+  --okmart-error-fg: #ffffff;
+  --okmart-error-soft: #fee2e2;
+  --okmart-error-soft-fg: #7f1d1d;
+  --okmart-error-border: #fca5a5;
+
+  --okmart-info: #0369a1;
+  --okmart-info-fg: #ffffff;
+  --okmart-info-soft: #e0f2fe;
+  --okmart-info-soft-fg: #0c4a6e;
+  --okmart-info-border: #7dd3fc;
+
+  /* Disabled State */
+  --okmart-disabled-bg: #e5efea;
+  --okmart-disabled-fg: #6b7f75;
+  --okmart-disabled-border: #d1dfd8;
+
+  /* Radius & Spacing */
+  --okmart-radius: 12px;
+  --okmart-space-unit: 0.25rem;
+
+  /* Typography */
+  --okmart-font-sans:
+    "Inter Variable", "Inter", "Noto Sans Devanagari", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --okmart-font-hindi:
+    "Noto Sans Devanagari", "Inter Variable", "Inter", system-ui, sans-serif;
+  --okmart-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Shadows */
+  --okmart-shadow-sm: 0 1px 2px 0 rgb(24 37 31 / 0.06);
+  --okmart-shadow-md:
+    0 4px 6px -1px rgb(24 37 31 / 0.08), 0 2px 4px -2px rgb(24 37 31 / 0.05);
+  --okmart-shadow-lg:
+    0 10px 15px -3px rgb(24 37 31 / 0.1), 0 4px 6px -4px rgb(24 37 31 / 0.06);
+
+  /* Motion & Layers */
+  --okmart-duration-fast: 120ms;
+  --okmart-duration-normal: 200ms;
+  --okmart-duration-slow: 300ms;
+
+  --okmart-z-base: 0;
+  --okmart-z-sticky: 30;
+  --okmart-z-dropdown: 40;
+  --okmart-z-overlay: 50;
+  --okmart-z-modal: 60;
+  --okmart-z-toast: 70;
+  --okmart-z-tooltip: 80;
+}
+
+.dark,
+[data-theme="dark"] {
+  --okmart-bg: #101816;
+  --okmart-fg: #f1f5f3;
+
+  --okmart-surface: #1c2824;
+  --okmart-surface-fg: #f1f5f3;
+
+  --okmart-popover: #1c2824;
+  --okmart-popover-fg: #f1f5f3;
+
+  --okmart-primary: #6ee7b7;
+  --okmart-primary-fg: #0b1d17;
+
+  --okmart-secondary: #fbbf24;
+  --okmart-secondary-fg: #18251f;
+
+  --okmart-muted: #23332e;
+  --okmart-muted-fg: #a7bcb3;
+
+  --okmart-accent: #233932;
+  --okmart-accent-fg: #6ee7b7;
+
+  --okmart-border: #2e423b;
+  --okmart-input: #395249;
+  --okmart-ring: #6ee7b7;
+
+  /* Semantic Status Tokens (Dark) */
+  --okmart-success: #34d399;
+  --okmart-success-fg: #06281e;
+  --okmart-success-soft: #103227;
+  --okmart-success-soft-fg: #a7f3d0;
+  --okmart-success-border: #1f5c47;
+
+  --okmart-warning: #fbbf24;
+  --okmart-warning-fg: #1f1604;
+  --okmart-warning-soft: #33250b;
+  --okmart-warning-soft-fg: #fde68a;
+  --okmart-warning-border: #664914;
+
+  --okmart-error: #f87171;
+  --okmart-error-fg: #2b0909;
+  --okmart-error-soft: #3a1515;
+  --okmart-error-soft-fg: #fecaca;
+  --okmart-error-border: #7f1d1d;
+
+  --okmart-info: #38bdf8;
+  --okmart-info-fg: #082332;
+  --okmart-info-soft: #0f2d3d;
+  --okmart-info-soft-fg: #bae6fd;
+  --okmart-info-border: #1b4f6b;
+
+  /* Disabled State (Dark) */
+  --okmart-disabled-bg: #1f2d28;
+  --okmart-disabled-fg: #7b9187;
+  --okmart-disabled-border: #2b3d36;
+
+  --okmart-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --okmart-shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.25);
+  --okmart-shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.45), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --okmart-duration-fast: 0ms;
+    --okmart-duration-normal: 0ms;
+    --okmart-duration-slow: 0ms;
+  }
+}
+
+@theme inline {
+  --color-background: var(--okmart-bg);
+  --color-foreground: var(--okmart-fg);
+  --color-card: var(--okmart-surface);
+  --color-card-foreground: var(--okmart-surface-fg);
+  --color-popover: var(--okmart-popover);
+  --color-popover-foreground: var(--okmart-popover-fg);
+  --color-primary: var(--okmart-primary);
+  --color-primary-foreground: var(--okmart-primary-fg);
+  --color-secondary: var(--okmart-secondary);
+  --color-secondary-foreground: var(--okmart-secondary-fg);
+  --color-muted: var(--okmart-muted);
+  --color-muted-foreground: var(--okmart-muted-fg);
+  --color-accent: var(--okmart-accent);
+  --color-accent-foreground: var(--okmart-accent-fg);
+  --color-destructive: var(--okmart-error);
+  --color-destructive-foreground: var(--okmart-error-fg);
+  --color-success: var(--okmart-success);
+  --color-success-foreground: var(--okmart-success-fg);
+  --color-warning: var(--okmart-warning);
+  --color-warning-foreground: var(--okmart-warning-fg);
+  --color-info: var(--okmart-info);
+  --color-info-foreground: var(--okmart-info-fg);
+  --color-border: var(--okmart-border);
+  --color-input: var(--okmart-input);
+  --color-ring: var(--okmart-ring);
+
+  --radius-sm: calc(var(--okmart-radius) - 4px);
+  --radius-md: calc(var(--okmart-radius) - 2px);
+  --radius-lg: var(--okmart-radius);
+  --radius-xl: calc(var(--okmart-radius) + 4px);
+
+  --font-sans: var(--okmart-font-sans);
+  --font-mono: var(--okmart-font-mono);
+
+  --shadow-sm: var(--okmart-shadow-sm);
+  --shadow-md: var(--okmart-shadow-md);
+  --shadow-lg: var(--okmart-shadow-lg);
+}
+
+@layer base {
+  * {
+    border-color: var(--okmart-border);
+  }
+
+  body {
+    background-color: var(--okmart-bg);
+    color: var(--okmart-fg);
+    font-family: var(--okmart-font-sans);
+    line-height: 1.5;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--okmart-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
