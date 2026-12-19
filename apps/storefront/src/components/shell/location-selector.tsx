@@ -126,7 +126,13 @@ export function LocationSelector({
             aria-hidden="true"
           />
           <span className="truncate">
-            {activeLocation ? activeLocation.label : dict.location.selectPrompt}
+            {activeLocation
+              ? activeLocation.label
+              : compact
+                ? language === "hi"
+                  ? "पता"
+                  : "Area"
+                : dict.location.selectPrompt}
           </span>
           <ChevronDown
             className="h-3.5 w-3.5 shrink-0 text-[var(--okmart-muted-fg)]"

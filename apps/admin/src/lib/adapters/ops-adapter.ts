@@ -1,3 +1,4 @@
+import { localStock } from "@okmart/db/server";
 import type { AdminOpsSnapshot } from "../admin-ops/types";
 import {
   DEMO_ADMIN_OPS_SNAPSHOT,
@@ -26,8 +27,27 @@ export function getAdminOpsData(): AdminOpsAdapterResult {
     };
   }
 
+  const stock = localStock();
+  const snapshot = stock
+    ? {
+        ...DEMO_ADMIN_OPS_SNAPSHOT,
+        inventoryMode: "external_pos" as const,
+        posAuthorityLabel: "External POS · " + stock.source,
+        products: DEMO_ADMIN_OPS_SNAPSHOT.products.map((product) => ({
+          ...product,
+          variants: product.variants.map((v) => {
+            const row = stock.match(v.sku, v.barcode);
+            return {
+              ...v,
+              stockOnHand: row?.stock ?? 0,
+              sellingPricePaise: row?.pricePaise ?? v.sellingPricePaise,
+            };
+          }),
+        })),
+      }
+    : DEMO_ADMIN_OPS_SNAPSHOT;
   return {
     isDemoMode: true,
-    snapshot: DEMO_ADMIN_OPS_SNAPSHOT,
+    snapshot,
   };
 }

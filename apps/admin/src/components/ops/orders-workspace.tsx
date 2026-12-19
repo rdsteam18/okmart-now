@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import * as React from "react";
 import {
@@ -82,6 +83,7 @@ const KANBAN_GROUPS: {
 ];
 
 export function OrdersWorkspace() {
+  const flags = useFeatures();
   const { locale } = useAdminState();
   const {
     snapshot,
@@ -625,6 +627,22 @@ export function OrdersWorkspace() {
                   >
                     Printable Packing Slip
                   </Button>
+                  {flags.partners &&
+                    selectedOrder.fulfillmentMethod === "delivery" &&
+                    ["ready", "out_for_delivery"].includes(
+                      selectedOrder.status,
+                    ) && (
+                      <Button asChild variant="outline" size="sm">
+                        <a
+                          href={
+                            "/delivery?order=" +
+                            encodeURIComponent(selectedOrder.reference)
+                          }
+                        >
+                          Assign partner
+                        </a>
+                      </Button>
+                    )}
                 </div>
               </div>
 

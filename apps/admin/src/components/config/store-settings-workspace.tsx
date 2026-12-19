@@ -524,8 +524,11 @@ export function StoreSettingsWorkspace() {
                 {wizardStep === 4 && (
                   <div className="space-y-2">
                     <p className="text-xs text-muted-foreground">
-                      V1 uses Independent Online Inventory. External POS bridge
-                      (GoFrugal / universal) is deferred to V2.
+                      Choose independent inventory or connect your POS from{" "}
+                      <a className="underline font-semibold" href="/operations">
+                        Store operations
+                      </a>
+                      . After connecting, the POS controls stock and prices.
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Button
@@ -550,7 +553,7 @@ export function StoreSettingsWorkspace() {
                         }
                         onClick={() => setInventoryMode("external_pos")}
                       >
-                        External POS Preview (V2)
+                        Preview external inventory lock
                       </Button>
                     </div>
                   </div>

@@ -97,7 +97,7 @@ export function HeroCarousel({ banners, autoplayMs }: HeroCarouselProps) {
             else goPrev();
           }
         }}
-        className="relative aspect-[16/9] w-full sm:aspect-[20/7]"
+        className="relative h-[212px] w-full sm:h-[246px] lg:h-[274px]"
       >
         {/* Desktop banner */}
         <Image
@@ -132,17 +132,17 @@ export function HeroCarousel({ banners, autoplayMs }: HeroCarouselProps) {
         />
 
         {/* Accessible readable overlay card */}
-        <div className="absolute inset-0 flex items-center bg-gradient-to-r from-[#0b1d17]/90 via-[#0b1d17]/75 to-[#0b1d17]/30 p-4 sm:p-8 lg:p-10">
-          <div className="max-w-lg space-y-2.5 text-white sm:space-y-3">
+        <div className="absolute inset-0 flex items-center bg-gradient-to-r from-[#042c22] via-[#053c2c] via-70% to-[#065f46]/50 p-4 sm:p-8 lg:p-10">
+          <div className="max-w-[78%] md:max-w-[51%] space-y-2.5 text-white sm:space-y-3">
             {current.badge ? (
               <Badge variant="secondary">
                 {getLocalizedText(current.badge, locale)}
               </Badge>
             ) : null}
-            <h2 className="text-lg font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
+            <h2 className="text-2xl font-extrabold leading-[1.05] tracking-tight sm:text-3xl lg:text-5xl">
               {getLocalizedText(current.title, locale)}
             </h2>
-            <p className="line-clamp-2 text-xs text-white/90 sm:text-sm">
+            <p className="line-clamp-2 text-xs text-white sm:text-sm">
               {getLocalizedText(current.subtitle, locale)}
             </p>
             {current.ctaHref && current.ctaLabel ? (
@@ -159,7 +159,7 @@ export function HeroCarousel({ banners, autoplayMs }: HeroCarouselProps) {
       </div>
 
       {count > 1 ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--okmart-border)] bg-[var(--okmart-surface)] px-3 py-2 sm:px-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--okmart-border)] bg-[var(--okmart-surface)] px-2 py-0.5 sm:px-4">
           <div className="flex items-center gap-1">
             <button
               type="button"

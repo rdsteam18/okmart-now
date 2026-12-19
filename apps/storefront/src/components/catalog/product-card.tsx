@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import * as React from "react";
 import Image from "next/image";
@@ -31,6 +32,7 @@ export function ProductCard({
   priority = false,
   className,
 }: ProductCardProps) {
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const cartItems = useStorefrontStore((s) => s.cartItems);
@@ -74,13 +76,13 @@ export function ProductCard({
   return (
     <Card
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[var(--okmart-shadow-md)]",
+        "grocery-card group relative flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[var(--okmart-shadow-md)]",
         !available && "opacity-90",
         className,
       )}
     >
       {/* Media area + floating top controls (never nested inside a link) */}
-      <div className="relative aspect-square w-full overflow-hidden bg-[var(--okmart-muted)]">
+      <div className="relative aspect-[6/5] w-full overflow-hidden bg-[var(--okmart-muted)]">
         <Link
           href={`/product/${product.slug}`}
           className="block h-full w-full focus-visible:outline-offset-[-2px]"
@@ -112,27 +114,29 @@ export function ProductCard({
           </Badge>
         ) : null}
 
-        <button
-          type="button"
-          onClick={() => toggleWishlistItem(product.id)}
-          aria-pressed={wishlisted}
-          aria-label={
-            wishlisted
-              ? `${dict.product.wishlistRemove}: ${productName}`
-              : `${dict.product.wishlistAdd}: ${productName}`
-          }
-          className={cn(
-            "absolute right-1.5 top-1.5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--okmart-border)] bg-[var(--okmart-surface)]/95 shadow-[var(--okmart-shadow-sm)] transition-colors hover:bg-[var(--okmart-muted)] sm:h-9 sm:w-9",
-            wishlisted
-              ? "text-[var(--okmart-error)]"
-              : "text-[var(--okmart-muted-fg)]",
-          )}
-        >
-          <Heart
-            className={cn("h-4 w-4", wishlisted && "fill-current")}
-            aria-hidden="true"
-          />
-        </button>
+        {flags.wishlist && (
+          <button
+            type="button"
+            onClick={() => toggleWishlistItem(product.id)}
+            aria-pressed={wishlisted}
+            aria-label={
+              wishlisted
+                ? `${dict.product.wishlistRemove}: ${productName}`
+                : `${dict.product.wishlistAdd}: ${productName}`
+            }
+            className={cn(
+              "absolute right-1.5 top-1.5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--okmart-border)] bg-[var(--okmart-surface)]/95 shadow-[var(--okmart-shadow-sm)] transition-colors hover:bg-[var(--okmart-muted)] sm:h-9 sm:w-9",
+              wishlisted
+                ? "text-[var(--okmart-error)]"
+                : "text-[var(--okmart-muted-fg)]",
+            )}
+          >
+            <Heart
+              className={cn("h-4 w-4", wishlisted && "fill-current")}
+              aria-hidden="true"
+            />
+          </button>
+        )}
 
         <button
           type="button"
@@ -145,7 +149,7 @@ export function ProductCard({
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col justify-between gap-2.5 p-3">
+      <div className="flex flex-1 flex-col justify-between gap-2 p-2.5">
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-1 text-[11px] text-[var(--okmart-muted-fg)]">
             <span className="truncate font-medium">{product.brandName}</span>
@@ -178,11 +182,11 @@ export function ProductCard({
         </div>
 
         {/* Price + Action row */}
-        <div className="flex items-end justify-between gap-2 pt-1">
+        <div className="flex flex-wrap items-end justify-between gap-1 pt-1">
           <div className="min-w-0">
             {variant ? (
               <div className="flex flex-col">
-                <span className="text-sm font-bold text-[var(--okmart-fg)] tabular-nums">
+                <span className="text-base font-extrabold text-[var(--okmart-fg)] tabular-nums">
                   {formatInrFromPaise(variant.pricing.sellingPricePaise)}
                 </span>
                 {discountPct && variant.pricing.mrpPaise ? (
@@ -195,7 +199,7 @@ export function ProductCard({
           </div>
 
           <div className="shrink-0">
-            {!available || !variant ? (
+            {!flags.orders ? null : !available || !variant ? (
               <Button
                 size="sm"
                 variant="outline"

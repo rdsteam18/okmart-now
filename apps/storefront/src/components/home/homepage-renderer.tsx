@@ -1,14 +1,8 @@
 "use client";
-
+import { PublicStock } from "./public-stock";
 import Link from "next/link";
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-  Badge,
-  Button,
-  EmptyState,
-} from "@okmart/ui";
+import { useFeatures } from "@okmart/ui/features";
+import { Badge, EmptyState } from "@okmart/ui";
 import type { StorefrontHomepageData } from "@/lib/adapters/storefront-data-adapter";
 import { getStorefrontDictionary } from "@/lib/i18n/dictionary";
 import { useStorefrontStore } from "@/lib/state/storefront-store";
@@ -27,6 +21,7 @@ interface HomepageRendererProps {
 }
 
 export function HomepageRenderer({ data, isDev }: HomepageRendererProps) {
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const locale = hydrated ? language : "en";
@@ -35,6 +30,7 @@ export function HomepageRenderer({ data, isDev }: HomepageRendererProps) {
   const { config, categories, brands, collectionsById, productsByCategory } =
     data;
 
+  if (flags.pos && flags.catalog && !data.isDemoMode) return <PublicStock />;
   if (!data.isDemoMode && config.sections.length === 0) {
     return (
       <div className="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6">
@@ -50,42 +46,60 @@ export function HomepageRenderer({ data, isDev }: HomepageRendererProps) {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge>OKmart Now</Badge>
-            <Badge variant="secondary">Customer Storefront</Badge>
-            {data.isDemoMode ? (
-              <Badge variant="outline">{dict.home.demoBadge}</Badge>
-            ) : null}
-          </div>
-          <h1 className="text-xl font-bold tracking-tight text-[var(--okmart-fg)] sm:text-2xl">
-            {dict.brandTagline}
-          </h1>
-        </div>
-
-        {isDev ? (
-          <Button asChild variant="outline" size="sm">
-            <Link href="/dev-preview">Component Preview (Dev)</Link>
-          </Button>
-        ) : null}
+    <div className="shop-home mx-auto max-w-7xl space-y-5 px-3 pb-8 pt-2 sm:space-y-7 sm:px-6">
+      <div className="flex items-center gap-3 text-xs">
+        <h1 className="sr-only">{dict.brandTagline}</h1>
+        {data.isDemoMode && (
+          <>
+            <Badge variant="outline">{dict.home.demoBadge}</Badge>
+            <span className="text-[var(--okmart-muted-fg)]">
+              {locale === "hi"
+                ? "सैंपल सामान · कोई असली भुगतान नहीं"
+                : "Sample products · No real payments"}
+            </span>
+          </>
+        )}
+        {isDev && (
+          <Link
+            href="/dev-preview"
+            className="ml-auto hidden md:inline underline"
+          >
+            Component Preview (Dev)
+          </Link>
+        )}
       </div>
-
-      {data.isDemoMode ? (
-        <Alert variant="info">
-          <AlertTitle>{dict.home.demoBadge}</AlertTitle>
-          <AlertDescription>{dict.home.demoNotice}</AlertDescription>
-        </Alert>
-      ) : null}
-
+      {flags.pos && flags.catalog && <PublicStock compact />}
+      {!flags.catalog && (
+        <div className="rounded-xl border bg-[var(--okmart-surface)] p-6">
+          {locale === "hi"
+            ? "कैटलॉग अभी उपलब्ध नहीं है"
+            : "The catalog is currently unavailable."}
+        </div>
+      )}
       {config.sections.map((section) => {
+        if (!flags.catalog) return null;
+        if (
+          !flags.banners &&
+          ["hero_carousel", "promo_banner"].includes(section.type)
+        )
+          return null;
+        if (
+          !flags.deals &&
+          (section.type === "daily_deals" || section.viewAllHref === "/offers")
+        )
+          return null;
+        if (!flags.brands && section.type === "brand_collection") return null;
+        if (!flags.recommendations && section.type === "recommendations")
+          return null;
+        if (!flags.orders && section.type === "buy_again") return null;
         switch (section.type) {
           case "hero_carousel":
             return (
               <HeroCarousel
                 key={section.id}
-                banners={config.banners.slice(0, section.itemLimit)}
+                banners={config.banners
+                  .filter((b) => flags.deals || b.ctaHref !== "/offers")
+                  .slice(0, section.itemLimit)}
                 autoplayMs={config.heroAutoplayMs}
               />
             );

@@ -1,4 +1,5 @@
 "use client";
+import { Operations } from "@/components/control/operations";
 
 import * as React from "react";
 import {
@@ -15,7 +16,6 @@ import {
   Checkbox,
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -27,7 +27,6 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Switch,
   Table,
   TableBody,
   TableCell,
@@ -41,10 +40,7 @@ import {
   useToast,
 } from "@okmart/ui";
 import type { AdminPermission, AdminRoleId } from "@/lib/admin/types";
-import type {
-  AdminFeatureModuleMeta,
-  AdminStaffMemberRecord,
-} from "@/lib/admin-config/types";
+import type { AdminStaffMemberRecord } from "@/lib/admin-config/types";
 import { AdminOpsGuard } from "@/components/ops/admin-ops-guard";
 import { useAdminConfig } from "./admin-config-provider";
 
@@ -68,121 +64,9 @@ const ALL_GRANULAR_PERMS: AdminPermission[] = [
 ];
 
 export function ModulesWorkspace() {
-  const { configSnapshot, toggleFeatureModule } = useAdminConfig();
-  const { toast } = useToast();
-
-  const [pendingToggle, setPendingToggle] = React.useState<{
-    meta: AdminFeatureModuleMeta;
-    nextEnabled: boolean;
-  } | null>(null);
-
-  const handleConfirm = () => {
-    if (!pendingToggle) return;
-    const res = toggleFeatureModule(
-      pendingToggle.meta.key,
-      pendingToggle.nextEnabled,
-    );
-    if (!res.ok) {
-      toast({ variant: "error", title: res.error ?? "Module change blocked" });
-      setPendingToggle(null);
-      return;
-    }
-    toast({
-      variant: "success",
-      title: `${pendingToggle.meta.label} ${pendingToggle.nextEnabled ? "enabled" : "disabled"} (Demo)`,
-    });
-    setPendingToggle(null);
-  };
-
   return (
     <AdminOpsGuard itemId="modules">
-      <div className="space-y-4">
-        <Alert variant="info">
-          <AlertDescription className="text-xs">
-            Security controls (Authentication, RBAC, Validation, Audit Logs) are
-            mandatory and cannot be disabled. V2/V3 capabilities remain locked
-            until their scheduled releases.
-          </AlertDescription>
-        </Alert>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Feature Module Management</CardTitle>
-            <CardDescription>
-              Dependency-aware configuration for V1 commerce features.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2.5 text-xs">
-            {configSnapshot.featureModulesMeta.map((mod) => (
-              <div
-                key={mod.key}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3"
-              >
-                <div className="space-y-0.5">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-sm font-semibold">{mod.label}</span>
-                    <Badge
-                      variant={
-                        mod.releaseVersion === "V1" ? "default" : "outline"
-                      }
-                    >
-                      {mod.releaseVersion}
-                    </Badge>
-                    {mod.lockedMandatory && (
-                      <Badge variant="success">Mandatory</Badge>
-                    )}
-                  </div>
-                  <p className="text-muted-foreground">
-                    {mod.healthLabel} · Permission: {mod.requiredPermission}
-                    {mod.dependsOn.length > 0
-                      ? ` · Requires: ${mod.dependsOn.join(", ")}`
-                      : ""}
-                  </p>
-                </div>
-
-                <Switch
-                  checked={mod.enabled}
-                  disabled={mod.lockedMandatory || mod.releaseVersion !== "V1"}
-                  aria-label={`Toggle ${mod.label}`}
-                  onCheckedChange={(checked) =>
-                    setPendingToggle({ meta: mod, nextEnabled: checked })
-                  }
-                />
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
-
-      <Dialog
-        open={pendingToggle !== null}
-        onOpenChange={(o) => {
-          if (!o) setPendingToggle(null);
-        }}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Confirm Feature Module Change</DialogTitle>
-            <DialogDescription>
-              {pendingToggle?.nextEnabled ? "Enable" : "Disable"} module &ldquo;
-              {pendingToggle?.meta.label}&rdquo;? Historical records remain
-              preserved.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setPendingToggle(null)}
-            >
-              Cancel
-            </Button>
-            <Button type="button" variant="primary" onClick={handleConfirm}>
-              Confirm Change
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <Operations panel="modules" />
     </AdminOpsGuard>
   );
 }
@@ -583,6 +467,7 @@ export function IntegrationsWorkspace() {
 
   return (
     <AdminOpsGuard itemId="integrations">
+      <Operations panel="pos" />
       <div className="space-y-4">
         <Alert variant="info">
           <AlertTitle>Integration Boundary & Secret Protection</AlertTitle>
@@ -595,55 +480,59 @@ export function IntegrationsWorkspace() {
         </Alert>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {configSnapshot.integrations.map((item) => (
-            <Card key={item.id}>
-              <CardHeader className="pb-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle className="text-base">{item.name}</CardTitle>
-                  <div className="flex gap-1.5">
-                    <Badge
-                      variant={
-                        item.releaseScope === "V1" ? "default" : "outline"
-                      }
-                    >
-                      {item.releaseScope}
-                    </Badge>
-                    <Badge
-                      variant={
-                        item.status === "configured_masked"
-                          ? "success"
+          {configSnapshot.integrations
+            .filter(
+              (i) => i.id !== "int-gofrugal" && i.id !== "int-pos-universal",
+            )
+            .map((item) => (
+              <Card key={item.id}>
+                <CardHeader className="pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="text-base">{item.name}</CardTitle>
+                    <div className="flex gap-1.5">
+                      <Badge
+                        variant={
+                          item.releaseScope === "V1" ? "default" : "outline"
+                        }
+                      >
+                        {item.releaseScope}
+                      </Badge>
+                      <Badge
+                        variant={
+                          item.status === "configured_masked"
+                            ? "success"
+                            : item.status === "planned_v2"
+                              ? "outline"
+                              : "warning"
+                        }
+                      >
+                        {item.status === "configured_masked"
+                          ? "Ready (Merchant DB)"
                           : item.status === "planned_v2"
-                            ? "outline"
-                            : "warning"
-                      }
-                    >
-                      {item.status === "configured_masked"
-                        ? "Ready (Merchant DB)"
-                        : item.status === "planned_v2"
-                          ? "Planned V2"
-                          : "Env Pending (B4)"}
-                    </Badge>
+                            ? "Planned V2"
+                            : "Env Pending (B4)"}
+                      </Badge>
+                    </div>
                   </div>
-                </div>
-                <CardDescription>{item.category}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2 text-xs">
-                <p>{item.requirementsSummary}</p>
-                {item.maskedKeyHint && (
-                  <p className="rounded bg-muted px-2 py-1 font-mono text-[11px]">
-                    {item.maskedKeyHint}
-                  </p>
-                )}
-                <div className="flex flex-wrap gap-1">
-                  {item.capabilities.map((cap) => (
-                    <Badge key={cap} variant="secondary">
-                      {cap}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                  <CardDescription>{item.category}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2 text-xs">
+                  <p>{item.requirementsSummary}</p>
+                  {item.maskedKeyHint && (
+                    <p className="rounded bg-muted px-2 py-1 font-mono text-[11px]">
+                      {item.maskedKeyHint}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-1">
+                    {item.capabilities.map((cap) => (
+                      <Badge key={cap} variant="secondary">
+                        {cap}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
         </div>
       </div>
     </AdminOpsGuard>

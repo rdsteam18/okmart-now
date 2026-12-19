@@ -86,10 +86,9 @@ const RAW_DEV_STOREFRONT_CONFIG: StorefrontShellConfig = {
     id: "b3-1-shell-notice",
     enabled: true,
     dismissible: true,
-    message:
-      "Storefront shell active — product catalog, pricing, and delivery checks will connect in upcoming phases.",
-    href: "/about",
-    ctaLabel: "Details",
+    message: "Explore the demo store · Fresh picks and everyday essentials",
+    href: "/categories",
+    ctaLabel: "Browse categories",
   },
   primaryNav: [
     { id: "home", href: "/" },

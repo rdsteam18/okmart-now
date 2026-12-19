@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import Link from "next/link";
 import { Alert, AlertDescription, Button } from "@okmart/ui";
@@ -38,6 +39,7 @@ export function CartPageView({
   allProducts,
   productsById,
 }: CartPageViewProps) {
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const cartItems = useStorefrontStore((s) => s.cartItems);
@@ -79,7 +81,7 @@ export function CartPageView({
 
   const bill = calculateBillSummary({
     lines,
-    couponCatalog: coupons,
+    couponCatalog: flags.coupons ? coupons : [],
     appliedCouponCodes: appliedCoupons,
     config,
     fulfillmentMethod,
@@ -87,7 +89,7 @@ export function CartPageView({
   });
 
   const recommended =
-    config.recommendationsEnabled && isDemoMode
+    flags.recommendations && config.recommendationsEnabled && isDemoMode
       ? getCartRecommendationProducts({
           allProducts,
           excludeProductIds: lines.map((l) => l.productId),
@@ -137,13 +139,15 @@ export function CartPageView({
           </div>
 
           <div className="min-w-0 space-y-4 lg:sticky lg:top-32 lg:col-span-5">
-            <CouponPanel
-              couponCatalog={coupons}
-              appliedCoupons={bill.appliedCoupons}
-              appliedCodes={appliedCoupons}
-              orderableLines={orderableLines}
-              isDemoMode={isDemoMode}
-            />
+            {flags.coupons && (
+              <CouponPanel
+                couponCatalog={coupons}
+                appliedCoupons={bill.appliedCoupons}
+                appliedCodes={appliedCoupons}
+                orderableLines={orderableLines}
+                isDemoMode={isDemoMode}
+              />
+            )}
             <BillSummaryCard bill={bill} config={config} />
 
             <div className="flex flex-col gap-2">

@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import * as React from "react";
 import Link from "next/link";
@@ -54,6 +55,7 @@ export function ProductPurchaseControls({
   canonicalPath,
   headingLevel = "h1",
 }: ProductPurchaseControlsProps) {
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const cartItems = useStorefrontStore((s) => s.cartItems);
@@ -94,7 +96,7 @@ export function ProductPurchaseControls({
   const wishlisted = hydrated ? wishlistIds.includes(product.id) : false;
 
   const handleAdd = () => {
-    if (!selectedVariant || !available) return;
+    if (!flags.orders || !selectedVariant || !available) return;
     const weightedEstimate =
       isWeighted && product.weightConfig
         ? calculateWeightedEstimatedPricePaise(
@@ -266,7 +268,7 @@ export function ProductPurchaseControls({
 
       {/* Purchase & Secondary Actions */}
       <div className="flex flex-wrap items-center gap-2.5">
-        {!available || !selectedVariant ? (
+        {!flags.orders ? null : !available || !selectedVariant ? (
           <Button
             type="button"
             disabled
@@ -329,31 +331,33 @@ export function ProductPurchaseControls({
           </Button>
         )}
 
-        <Button
-          type="button"
-          variant="outline"
-          aria-pressed={wishlisted}
-          onClick={() => toggleWishlistItem(product.id)}
-          aria-label={
-            wishlisted
-              ? `${dict.product.wishlistRemove}: ${productName}`
-              : `${dict.product.wishlistAdd}: ${productName}`
-          }
-          className="min-h-11 gap-1.5"
-        >
-          <Heart
-            className={cn(
-              "h-4 w-4",
-              wishlisted && "fill-current text-[var(--okmart-error)]",
-            )}
-            aria-hidden="true"
-          />
-          <span className="sr-only sm:not-sr-only">
-            {wishlisted
-              ? dict.product.wishlistRemove
-              : dict.product.wishlistAdd}
-          </span>
-        </Button>
+        {flags.wishlist && (
+          <Button
+            type="button"
+            variant="outline"
+            aria-pressed={wishlisted}
+            onClick={() => toggleWishlistItem(product.id)}
+            aria-label={
+              wishlisted
+                ? `${dict.product.wishlistRemove}: ${productName}`
+                : `${dict.product.wishlistAdd}: ${productName}`
+            }
+            className="min-h-11 gap-1.5"
+          >
+            <Heart
+              className={cn(
+                "h-4 w-4",
+                wishlisted && "fill-current text-[var(--okmart-error)]",
+              )}
+              aria-hidden="true"
+            />
+            <span className="sr-only sm:not-sr-only">
+              {wishlisted
+                ? dict.product.wishlistRemove
+                : dict.product.wishlistAdd}
+            </span>
+          </Button>
+        )}
 
         {showShareButton ? (
           <Button

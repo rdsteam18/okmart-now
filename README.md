@@ -1,5 +1,7 @@
 # OKmart Now
 
+[Store operations and setup](docs/merchant-operations.md) · Feature switches, delivery partners, live location and POS stock imports.
+
 White-label quick-commerce platform developed by **DJP TECH**.
 
 ## Overview & Architecture

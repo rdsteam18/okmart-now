@@ -1693,7 +1693,7 @@ export const DEMO_HOMEPAGE_CONFIG: HomepageConfig = {
   banners: [
     {
       id: "hero-1",
-      badge: { en: "Demo Catalog · B3.2", hi: "डेमो कैटलॉग · B3.2" },
+      badge: { en: "Demo Catalog", hi: "डेमो कैटलॉग" },
       title: {
         en: "Fresh Groceries & Daily Staples",
         hi: "ताज़ा किराना और दैनिक आवश्यकताएँ",

@@ -1,3 +1,4 @@
+import { localStock } from "@okmart/db/server";
 import {
   type RawCatalogSearchParams,
   parseCatalogSearchParams,
@@ -123,6 +124,7 @@ export function getCatalogSnapshot(): CatalogSnapshot {
     };
   }
 
+  const pos = localStock();
   return {
     isDemoMode: true,
     hasDatabaseConnection: false,
@@ -130,7 +132,29 @@ export function getCatalogSnapshot(): CatalogSnapshot {
       (a, b) => a.order - b.order,
     ),
     brands: DEMO_BRANDS.filter((b) => b.visible),
-    products: DEMO_PRODUCTS,
+    products: !pos?.publish
+      ? DEMO_PRODUCTS
+      : DEMO_PRODUCTS.map((p) => ({
+          ...p,
+          variants: p.variants.map((v) => {
+            const row = pos.match(v.sku ?? "", v.barcode ?? "");
+            const inStock = Boolean(row && row.stock > 0);
+            return {
+              ...v,
+              pricing: {
+                ...v.pricing,
+                sellingPricePaise:
+                  row?.pricePaise ?? v.pricing.sellingPricePaise,
+              },
+              availability: {
+                inStock,
+                stockStatus: inStock
+                  ? ("in_stock" as const)
+                  : ("out_of_stock" as const),
+              },
+            };
+          }),
+        })),
     banners: validateHomepageConfig(DEMO_HOMEPAGE_CONFIG).banners,
     popularSearches: DEMO_POPULAR_SEARCHES,
   };

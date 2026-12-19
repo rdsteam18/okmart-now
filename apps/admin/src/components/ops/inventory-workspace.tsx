@@ -263,13 +263,13 @@ export function InventoryWorkspace() {
                 variant={isExternalPos ? "primary" : "outline"}
                 onClick={() => setInventoryMode("external_pos")}
               >
-                External POS Mode (V2 Preview)
+                External POS mode
               </Button>
             </div>
           </AlertTitle>
           <AlertDescription className="text-xs">
             {isExternalPos
-              ? "External POS is authoritative in this preview. Direct stock adjustments are locked to prevent split-brain stock conflicts; live GoFrugal sync connects in V2."
+              ? "External inventory is read-only. Manage imports and the active connection under Store operations → POS setup."
               : "Online-only grocery inventory is active. All stock inward, write-offs, recalls, and physical counts append immutable ledger entries."}
           </AlertDescription>
         </Alert>

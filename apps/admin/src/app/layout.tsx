@@ -1,3 +1,5 @@
+import { FeatureProvider } from "@okmart/ui/features";
+import { settings, localMode } from "@okmart/db/server";
 import type { Metadata } from "next";
 import {
   ADMIN_THEME_CONFIG,
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -39,6 +41,7 @@ export default function RootLayout({
   const opsData = getAdminOpsData();
   const cfgData = getAdminConfigData();
 
+  const flags = await settings();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -49,26 +52,37 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased">
         <ThemeProvider baseConfig={ADMIN_THEME_CONFIG}>
-          <TooltipProvider>
-            <ToastProvider>
-              <AdminStateProvider
-                isDemoMode={adapterData.isDemoMode}
-                config={adapterData.config}
-                roles={adapterData.roles}
-                initialNotifications={adapterData.notifications}
-              >
-                <AdminOpsProvider initialSnapshot={opsData.snapshot}>
-                  <AdminConfigProvider
-                    initialConfigSnapshot={cfgData.snapshot}
-                    defaultStorefrontTheme={STOREFRONT_THEME_CONFIG}
-                    defaultAdminTheme={ADMIN_THEME_CONFIG}
-                  >
-                    {children}
-                  </AdminConfigProvider>
-                </AdminOpsProvider>
-              </AdminStateProvider>
-            </ToastProvider>
-          </TooltipProvider>
+          <FeatureProvider initial={flags}>
+            <TooltipProvider>
+              <ToastProvider>
+                <AdminStateProvider
+                  operationsReady={
+                    localMode() ||
+                    Boolean(
+                      process.env.DATABASE_URL &&
+                      process.env.ADMIN_AUTH_DATABASE_URL &&
+                      process.env.OKMART_OWNER_EMAIL &&
+                      process.env.BETTER_AUTH_SECRET,
+                    )
+                  }
+                  isDemoMode={adapterData.isDemoMode}
+                  config={adapterData.config}
+                  roles={adapterData.roles}
+                  initialNotifications={adapterData.notifications}
+                >
+                  <AdminOpsProvider initialSnapshot={opsData.snapshot}>
+                    <AdminConfigProvider
+                      initialConfigSnapshot={cfgData.snapshot}
+                      defaultStorefrontTheme={STOREFRONT_THEME_CONFIG}
+                      defaultAdminTheme={ADMIN_THEME_CONFIG}
+                    >
+                      {children}
+                    </AdminConfigProvider>
+                  </AdminOpsProvider>
+                </AdminStateProvider>
+              </ToastProvider>
+            </TooltipProvider>
+          </FeatureProvider>
         </ThemeProvider>
       </body>
     </html>

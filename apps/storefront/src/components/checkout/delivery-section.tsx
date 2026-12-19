@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import {
   Calendar,
@@ -27,6 +28,7 @@ export function DeliverySection({
   config,
   serviceability,
 }: DeliverySectionProps) {
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const fulfillmentMethod = useStorefrontStore((s) => s.fulfillmentMethod);
@@ -106,33 +108,35 @@ export function DeliverySection({
         aria-label={dict.checkout.fulfillmentLabel}
         className="grid gap-2 sm:grid-cols-3"
       >
-        {methods.map(({ id, label, detail, enabled, Icon }) => {
-          const active = fulfillmentMethod === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              disabled={!enabled}
-              aria-pressed={active}
-              onClick={() => setFulfillmentMethod(id)}
-              className={cn(
-                "flex min-h-16 cursor-pointer flex-col items-start justify-between gap-1 rounded-[var(--okmart-radius)] border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                active
-                  ? "border-[var(--okmart-primary)] bg-[var(--okmart-accent)] text-[var(--okmart-accent-fg)]"
-                  : "border-[var(--okmart-border)] bg-[var(--okmart-bg)] text-[var(--okmart-fg)] hover:border-[var(--okmart-primary)]",
-              )}
-            >
-              <span className="flex items-center gap-1.5 text-xs font-bold">
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{label}</span>
-              </span>
-              <span className="text-[11px] opacity-85">{detail}</span>
-            </button>
-          );
-        })}
+        {methods
+          .filter((m) => flags[m.id])
+          .map(({ id, label, detail, enabled, Icon }) => {
+            const active = fulfillmentMethod === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                disabled={!enabled}
+                aria-pressed={active}
+                onClick={() => setFulfillmentMethod(id)}
+                className={cn(
+                  "flex min-h-16 cursor-pointer flex-col items-start justify-between gap-1 rounded-[var(--okmart-radius)] border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                  active
+                    ? "border-[var(--okmart-primary)] bg-[var(--okmart-accent)] text-[var(--okmart-accent-fg)]"
+                    : "border-[var(--okmart-border)] bg-[var(--okmart-bg)] text-[var(--okmart-fg)] hover:border-[var(--okmart-primary)]",
+                )}
+              >
+                <span className="flex items-center gap-1.5 text-xs font-bold">
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{label}</span>
+                </span>
+                <span className="text-[11px] opacity-85">{detail}</span>
+              </button>
+            );
+          })}
       </div>
 
-      {fulfillmentMethod === "scheduled" ? (
+      {flags.scheduled && fulfillmentMethod === "scheduled" ? (
         <div className="space-y-2">
           <p className="text-xs font-semibold text-[var(--okmart-fg)]">
             {dict.checkout.chooseSlotLabel}
@@ -170,7 +174,7 @@ export function DeliverySection({
         </div>
       ) : null}
 
-      {fulfillmentMethod === "pickup" ? (
+      {flags.pickup && fulfillmentMethod === "pickup" ? (
         <p className="rounded-[var(--okmart-radius-sm)] bg-[var(--okmart-bg)] p-3 text-xs text-[var(--okmart-muted-fg)]">
           {getLocalizedText(
             config.fulfillmentOptions.pickup.instructions,

@@ -11,7 +11,8 @@
     "./icons": "./src/components/icons.tsx",
     "./preview": "./src/components/design-system-preview.tsx",
     "./styles/tokens.css": "./src/styles/tokens.css",
-    "./styles/fonts.css": "./src/styles/fonts.css"
+    "./styles/fonts.css": "./src/styles/fonts.css",
+    "./features": "./src/features.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -24,7 +25,8 @@
     "clsx": "2.1.1",
     "lucide-react": "1.94.0",
     "radix-ui": "1.9.0",
-    "tailwind-merge": "3.7.3"
+    "tailwind-merge": "3.7.3",
+    "@okmart/domain": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",

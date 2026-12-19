@@ -142,9 +142,11 @@ export function AdminOpsProvider({
 }: AdminOpsProviderProps) {
   const { isDemoMode, isAuthenticated, roleId, roles, modules } =
     useAdminState();
-  const [snapshot, setSnapshot] =
+  const [baseSnapshot, setSnapshot] =
     React.useState<AdminOpsSnapshot>(initialSnapshot);
 
+  const remote = initialSnapshot.inventoryMode === "external_pos";
+  const snapshot = remote ? initialSnapshot : baseSnapshot;
   const currentRole = roles.find((r) => r.id === roleId) ?? roles[0];
 
   const canAccessModule = React.useCallback(
@@ -181,6 +183,11 @@ export function AdminOpsProvider({
       if (!isAuthenticated) {
         return { ok: false, error: "Admin sign-in is required." };
       }
+      if (remote && (itemId === "inventory" || itemId === "products"))
+        return {
+          ok: false,
+          error: "Disconnect the POS first. POS controls stock and prices.",
+        };
       if (!canAccessModule(itemId)) {
         return {
           ok: false,
@@ -189,7 +196,7 @@ export function AdminOpsProvider({
       }
       return null;
     },
-    [isDemoMode, isAuthenticated, canAccessModule],
+    [isDemoMode, isAuthenticated, canAccessModule, remote],
   );
 
   const saveProduct = React.useCallback(
@@ -520,7 +527,7 @@ export function AdminOpsProvider({
         inventoryMode: mode,
         posAuthorityLabel:
           mode === "external_pos"
-            ? "External POS Authoritative Mode (Read-Only Demo Preview — V2 Bridge)"
+            ? "External POS · read-only preview"
             : "Independent Online Inventory (Authoritative in V1)",
       }));
       return { ok: true };

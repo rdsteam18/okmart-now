@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import * as React from "react";
 import Link from "next/link";
@@ -43,6 +44,7 @@ export function AccountShell({
   children,
 }: AccountShellProps) {
   const pathname = usePathname();
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const sessionStatus = useStorefrontStore((s) => s.sessionStatus);
@@ -78,7 +80,7 @@ export function AccountShell({
       href: "/account/wishlist",
       label: dict.account.navItems.wishlist,
       icon: Heart,
-      visible: true,
+      visible: flags.wishlist,
     },
     {
       href: "/account/addresses",
@@ -90,7 +92,7 @@ export function AccountShell({
       href: "/account/khata",
       label: dict.account.navItems.khata,
       icon: Wallet,
-      visible: authConfig.khataEnabled,
+      visible: flags.khata && authConfig.khataEnabled,
     },
     {
       href: "/account/profile",

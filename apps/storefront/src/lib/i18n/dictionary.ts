@@ -786,7 +786,7 @@ const EN_DICTIONARY: StorefrontDictionary = {
     languageLabel: "Language",
     switchToHindi: "Switch language to Hindi",
     switchToEnglish: "Switch language to English",
-    storeStatusPlaceholder: "Storefront shell active",
+    storeStatusPlaceholder: "Explore the catalog",
   },
   footer: {
     aboutHeading: "About",
@@ -1640,7 +1640,7 @@ const HI_DICTIONARY: StorefrontDictionary = {
     languageLabel: "भाषा",
     switchToHindi: "भाषा हिंदी में बदलें",
     switchToEnglish: "भाषा अंग्रेज़ी में बदलें",
-    storeStatusPlaceholder: "स्टोरफ्रंट शेल सक्रिय",
+    storeStatusPlaceholder: "सामान देखें",
   },
   footer: {
     aboutHeading: "हमारे बारे में",

@@ -52,7 +52,7 @@ export function CategoryGrid({ section, categories }: CategoryGridProps) {
         ) : null}
       </div>
 
-      <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 md:grid-cols-6">
+      <div className="grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-6 sm:gap-3 lg:grid-cols-8 xl:grid-cols-12">
         {visibleCategories.map((category) => (
           <CategoryCard key={category.slug} category={category} />
         ))}

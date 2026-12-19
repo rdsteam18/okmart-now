@@ -9,3 +9,85 @@
     display: none !important;
   }
 }
+
+.market-header {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--okmart-primary) 12%, var(--okmart-surface)),
+    var(--okmart-surface) 85%
+  );
+}
+.market-header input[type="search"],
+header [role="search"] input {
+  background: var(--okmart-surface);
+  border-radius: 12px;
+  min-height: 46px;
+  box-shadow: 0 2px 5px #132b2210;
+}
+.shop-home section h2 {
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.aisle > div {
+  background: color-mix(
+    in srgb,
+    var(--okmart-primary) 10%,
+    var(--okmart-surface)
+  );
+  transition: transform 0.16s ease;
+}
+.aisle:nth-child(3n + 2) > div {
+  background: color-mix(
+    in srgb,
+    var(--okmart-secondary) 18%,
+    var(--okmart-surface)
+  );
+}
+.aisle:nth-child(3n) > div {
+  background: color-mix(in srgb, #c4b5fd 19%, var(--okmart-surface));
+}
+.aisle:hover > div {
+  transform: translateY(-3px);
+}
+.aisle:focus-visible {
+  outline: 3px solid var(--okmart-primary);
+  outline-offset: 2px;
+}
+.grocery-card {
+  border-radius: 14px;
+  min-width: 0;
+  box-shadow: 0 2px 8px #0b312008;
+}
+.grocery-card button:not(:disabled):not(.absolute):not([role="group"] button) {
+  min-height: 40px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: color-mix(
+    in srgb,
+    var(--okmart-primary) 6%,
+    var(--okmart-surface)
+  );
+  color: var(--okmart-primary);
+  border: 1px solid var(--okmart-primary);
+}
+@media (max-width: 639px) {
+  .grocery-card button:not(.absolute):not([role="group"] button) {
+    min-height: 44px;
+  }
+  .grocery-card [role="group"] {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .grocery-card button:disabled {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aisle > div {
+    transition: none;
+  }
+  .aisle:hover > div {
+    transform: none;
+  }
+}

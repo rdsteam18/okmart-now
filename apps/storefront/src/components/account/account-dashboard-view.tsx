@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import Link from "next/link";
 import {
@@ -40,6 +41,7 @@ export function AccountDashboardView({
   activeTrackOrder,
   khataAvailableCreditPaise,
 }: AccountDashboardViewProps) {
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const sessionStatus = useStorefrontStore((s) => s.sessionStatus);
@@ -77,7 +79,7 @@ export function AccountDashboardView({
           ? `${displayWishlistCount} ${dict.orders.itemsWord} · ${dict.account.cards.wishlistDesc}`
           : dict.account.cards.wishlistDesc,
       icon: Heart,
-      visible: true,
+      visible: flags.wishlist,
     },
     {
       href: "/account/addresses",
@@ -94,7 +96,7 @@ export function AccountDashboardView({
           ? `${dict.khata.availableLabel}: ${formatInrFromPaise(khataAvailableCreditPaise)}`
           : dict.account.cards.khataDesc,
       icon: Wallet,
-      visible: authConfig.khataEnabled,
+      visible: flags.khata && authConfig.khataEnabled,
     },
     {
       href: "/account/profile",

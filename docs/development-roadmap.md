@@ -33,6 +33,10 @@
 | **B3.10** | Admin settings, marketing, reports and remaining V1 interfaces _(Implemented & Tested)_              |
 | **B3.11** | Frontend integration readiness, responsive testing and accessibility review _(Implemented & Tested)_ |
 
+## Owner-requested work across releases
+
+[Merchant operations](merchant-operations.md) brings selected capabilities from V2 and V3 forward. It adds optional stock ingestion and publication, a delivery partner register, foreground GPS sharing and dependency-aware settings. Remaining POS and rider work includes online order push, scheduled reconciliation, third-party delivery bookings and background rider functionality. V1 order and checkout integration remains a prerequisite for end-to-end live sales.
+
 ## Phase B4 — Core Backend, Database, Auth & V1 Integration _(Planned)_
 
 - Catalog, categories, brands, variants, barcodes, FTS + `pg_trgm` + Hinglish search.

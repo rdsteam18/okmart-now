@@ -1,4 +1,5 @@
 "use client";
+import { Operations } from "@/components/control/operations";
 
 import * as React from "react";
 import {
@@ -394,6 +395,7 @@ export function DeliveryWorkspace() {
 
   return (
     <AdminOpsGuard itemId="delivery">
+      <Operations panel="delivery" />
       <Tabs defaultValue="zones">
         <TabsList>
           <TabsTrigger value="zones">

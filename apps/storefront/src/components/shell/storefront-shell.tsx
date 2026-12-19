@@ -1,5 +1,9 @@
 "use client";
+import Link from "next/link";
 
+import { useFeatures } from "@okmart/ui/features";
+import { featureForPath } from "@okmart/domain";
+import { usePathname } from "next/navigation";
 import * as React from "react";
 import { StickyCartBar } from "@/components/cart/sticky-cart-bar";
 import { ProductQuickView } from "@/components/product/product-quick-view";
@@ -36,6 +40,39 @@ export function StorefrontShell({
     hydrateFromStorage();
   }, [hydrateFromStorage]);
 
+  const flags = useFeatures();
+  const path = usePathname();
+  const required = featureForPath(path);
+  const blocked = required && !flags[required];
+  config = {
+    ...config,
+    features: {
+      ...config.features,
+      search: flags.catalog && config.features.search,
+      languageSwitcher: flags.hindi && config.features.languageSwitcher,
+      announcementBar: flags.banners && config.features.announcementBar,
+      locationSelector: flags.delivery && config.features.locationSelector,
+    },
+    primaryNav: config.primaryNav.filter((n) => {
+      const f = featureForPath(n.href);
+      return !f || flags[f];
+    }),
+  };
+  React.useEffect(() => {
+    if (!hydrated) return;
+    const state = useStorefrontStore.getState();
+    if (!flags.hindi && state.language === "hi") state.setLanguage("en");
+    if (!flags.orders) state.setCartDrawerOpen(false);
+    if (!flags.coupons) state.appliedCoupons.forEach(state.removeCoupon);
+    if (state.selectedPaymentMethod && !flags[state.selectedPaymentMethod])
+      state.setSelectedPaymentMethod(undefined);
+    if (!flags[state.fulfillmentMethod]) {
+      const alt = (["instant", "scheduled", "pickup"] as const).find(
+        (k) => flags[k],
+      );
+      if (alt) state.setFulfillmentMethod(alt);
+    }
+  }, [flags, hydrated, path]);
   const activeLang = hydrated ? language : config.defaultLanguage;
   const dict = getStorefrontDictionary(activeLang);
 
@@ -57,14 +94,29 @@ export function StorefrontShell({
 
       <main id="main-content" className="flex-1">
         <StorefrontPwaManager locale={activeLang} />
-        {children}
+        {blocked ? (
+          <section className="mx-auto p-8 max-w-lg">
+            <h1 className="font-bold text-xl">
+              {activeLang === "hi"
+                ? "यह सुविधा अभी उपलब्ध नहीं है"
+                : "Currently unavailable"}
+            </h1>
+            <Link className="underline" href="/">
+              {dict.nav.home}
+            </Link>
+          </section>
+        ) : (
+          children
+        )}
       </main>
 
       <SiteFooter config={config} />
-      <StickyCartBar />
+      {flags.orders && <StickyCartBar />}
       <MobileBottomNav />
-      <CartDrawer isDemoMode={isDemoMode} checkoutConfig={checkoutConfig} />
-      <ProductQuickView />
+      {flags.orders && (
+        <CartDrawer isDemoMode={isDemoMode} checkoutConfig={checkoutConfig} />
+      )}
+      {flags.catalog && <ProductQuickView />}
     </div>
   );
 }

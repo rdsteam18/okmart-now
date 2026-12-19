@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,6 +17,7 @@ interface DesktopHeaderProps {
 
 export function DesktopHeader({ config }: DesktopHeaderProps) {
   const pathname = usePathname();
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const cartItemCount = useStorefrontStore((s) => s.cartItemCount);
@@ -26,7 +28,7 @@ export function DesktopHeader({ config }: DesktopHeaderProps) {
 
   return (
     <header className="sticky top-0 z-[var(--okmart-z-sticky)] hidden border-b border-[var(--okmart-border)] bg-[var(--okmart-surface)] md:block">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 lg:gap-4 lg:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3.5 lg:gap-4 lg:px-6">
         <div className="flex items-center gap-2 shrink-0 lg:gap-3">
           <Link
             href="/"
@@ -75,21 +77,23 @@ export function DesktopHeader({ config }: DesktopHeaderProps) {
             <span className="hidden lg:inline">{dict.nav.account}</span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setCartDrawerOpen(true)}
-            aria-label={`${dict.cart.openDrawer} (${displayCount} ${dict.cart.itemsLabel})`}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[var(--okmart-radius)] bg-[var(--okmart-primary)] px-3 text-sm font-semibold text-[var(--okmart-primary-fg)] shadow-[var(--okmart-shadow-sm)] transition-opacity hover:opacity-90 lg:gap-2 lg:px-3.5"
-          >
-            <ShoppingCart className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{dict.nav.cart}</span>
-            <Badge
-              variant="secondary"
-              className="min-w-6 justify-center tabular-nums"
+          {flags.orders && (
+            <button
+              type="button"
+              onClick={() => setCartDrawerOpen(true)}
+              aria-label={`${dict.cart.openDrawer} (${displayCount} ${dict.cart.itemsLabel})`}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[var(--okmart-radius)] bg-[var(--okmart-primary)] px-3 text-sm font-semibold text-[var(--okmart-primary-fg)] shadow-[var(--okmart-shadow-sm)] transition-opacity hover:opacity-90 lg:gap-2 lg:px-3.5"
             >
-              {displayCount}
-            </Badge>
-          </button>
+              <ShoppingCart className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{dict.nav.cart}</span>
+              <Badge
+                variant="secondary"
+                className="min-w-6 justify-center tabular-nums"
+              >
+                {displayCount}
+              </Badge>
+            </button>
+          )}
         </div>
       </div>
 

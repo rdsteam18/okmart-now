@@ -1,3 +1,5 @@
+import { FeatureProvider } from "@okmart/ui/features";
+import { settings } from "@okmart/db/server";
 import type { Metadata } from "next";
 import {
   STOREFRONT_THEME_CONFIG,
@@ -14,13 +16,14 @@ import "./globals.css";
 
 const publicConfig = getStorefrontPublicConfig();
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(publicConfig.appUrl),
   title: "OKmart Now — Customer Storefront",
   description: "Grocery commerce platform by DJP TECH",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -28,6 +31,7 @@ export default function RootLayout({
   const shellConfig = getStorefrontShellConfig();
   const checkoutData = getCheckoutAdapterData();
 
+  const flags = await settings();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -38,17 +42,19 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased">
         <ThemeProvider baseConfig={STOREFRONT_THEME_CONFIG}>
-          <TooltipProvider>
-            <ToastProvider>
-              <StorefrontShell
-                config={shellConfig}
-                isDemoMode={checkoutData.isDemoMode}
-                checkoutConfig={checkoutData.config}
-              >
-                {children}
-              </StorefrontShell>
-            </ToastProvider>
-          </TooltipProvider>
+          <FeatureProvider initial={flags}>
+            <TooltipProvider>
+              <ToastProvider>
+                <StorefrontShell
+                  config={shellConfig}
+                  isDemoMode={checkoutData.isDemoMode}
+                  checkoutConfig={checkoutData.config}
+                >
+                  {children}
+                </StorefrontShell>
+              </ToastProvider>
+            </TooltipProvider>
+          </FeatureProvider>
         </ThemeProvider>
       </body>
     </html>

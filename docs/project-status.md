@@ -1,6 +1,12 @@
 # OKmart Now — Project Status
 
-Last updated for **Phase B3.11 (Phase B3 Complete — Pending Commit Approval)**.
+## Current work · Merchant operations
+
+B3.11 was pushed as `46ac30c`. The [corresponding CI run](https://github.com/rdsteam18/okmart-now/actions/runs/50143919491) passed. The earlier failure list below is historical. New work is local and uncommitted. The owner requested early integration of optional POS and delivery capabilities alongside adaptive storefront controls.
+
+See [merchant operations](merchant-operations.md) for local setup, owner access, dispatch, stock publication, tests and limitations. The local preview and isolated server integrations do not implement the entire B4/B5 commerce backend. Real Neon, owner MFA, vendor connection and mobile GPS verification on staging remain pending.
+
+### Historical B3.11 snapshot
 
 > **Important Distinction:** All V1 **frontend applications (`apps/storefront`, `apps/admin`), shared design system (`@okmart/ui`), typed env boundaries (`@okmart/config`), shared domain contracts (`@okmart/domain`), Customer & Admin PWA manifests/service workers (`B3.11`), and consolidated frontend quality/regression checks** are implemented and locally verified against synthetic demonstration fixtures. Production Neon/Drizzle schemas, Better Auth Customer & Admin MFA, live OTP/email delivery, official GST invoicing, native `.xlsx` workbook parsing/exports, live Razorpay/UPI verification, Cloudinary signed uploads, and `B4`–`B5` backend hardening remain **not implemented yet**.
 

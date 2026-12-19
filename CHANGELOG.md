@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Merchant operations
+
+- Added store-wide feature controls, a compact shopping layout, a delivery partner register, private rider and viewer links, and opt-in location sharing.
+- Added owner-only operations with Better Auth and TOTP, a Neon/Drizzle migration and a permission-limited, searchable stock feed.
+- Added CSV and XLSX column mapping, full replacement inventory uploads, a GoFrugal preview and a versioned ingestion endpoint.
+- See [setup and rollout limitations](docs/merchant-operations.md). No production credentials or vendor activation are included.
+
 All notable milestone changes to **OKmart Now** are documented in this file.
 
 ## [Unreleased] — Phase B3.11

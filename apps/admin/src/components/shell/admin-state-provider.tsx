@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import * as React from "react";
 import { moveWidgetOrder, toggleWidgetVisibility } from "@/lib/admin/helpers";
@@ -44,6 +45,7 @@ interface AdminStateContextValue {
   locale: AdminLocale;
   setLocale: (lang: AdminLocale) => void;
   isDemoMode: boolean;
+  operationsReady: boolean;
   config: AdminMerchantConfig;
   roles: AdminRoleDefinition[];
   roleId: AdminRoleId;
@@ -53,7 +55,6 @@ interface AdminStateContextValue {
   operatingStatus: StoreOperatingStatus;
   setOperatingStatus: (status: StoreOperatingStatus) => void;
   modules: AdminModuleFlags;
-  setModuleEnabled: (key: keyof AdminModuleFlags, enabled: boolean) => void;
   notifications: AdminNotificationItem[];
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
@@ -70,6 +71,7 @@ const AdminStateContext = React.createContext<AdminStateContextValue | null>(
 
 interface AdminStateProviderProps {
   isDemoMode: boolean;
+  operationsReady: boolean;
   config: AdminMerchantConfig;
   roles: AdminRoleDefinition[];
   initialNotifications: AdminNotificationItem[];
@@ -77,6 +79,7 @@ interface AdminStateProviderProps {
 }
 
 export function AdminStateProvider({
+  operationsReady,
   isDemoMode,
   config,
   roles,
@@ -98,14 +101,10 @@ export function AdminStateProvider({
   const [isAuthenticated, setAuthenticated] = React.useState(isDemoMode);
   const [operatingStatus, setOperatingStatus] =
     React.useState<StoreOperatingStatus>(config.operatingStatus);
-  const [modules, setModules] = React.useState<AdminModuleFlags>(
-    config.modules,
-  );
-  const setModuleEnabled = React.useCallback(
-    (key: keyof AdminModuleFlags, enabled: boolean) => {
-      setModules((prev) => ({ ...prev, [key]: enabled }));
-    },
-    [],
+  const enabled = useFeatures();
+  const modules = React.useMemo(
+    () => ({ ...config.modules, ...enabled }),
+    [config.modules, enabled],
   );
   const [notifications, setNotifications] =
     React.useState<AdminNotificationItem[]>(initialNotifications);
@@ -150,6 +149,7 @@ export function AdminStateProvider({
       locale,
       setLocale,
       isDemoMode,
+      operationsReady,
       config,
       roles,
       roleId,
@@ -159,7 +159,6 @@ export function AdminStateProvider({
       operatingStatus,
       setOperatingStatus,
       modules,
-      setModuleEnabled,
       notifications,
       markNotificationRead,
       markAllNotificationsRead,
@@ -174,13 +173,13 @@ export function AdminStateProvider({
       locale,
       setLocale,
       isDemoMode,
+      operationsReady,
       config,
       roles,
       roleId,
       isAuthenticated,
       operatingStatus,
       modules,
-      setModuleEnabled,
       notifications,
       markNotificationRead,
       markAllNotificationsRead,

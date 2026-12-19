@@ -1,4 +1,5 @@
 "use client";
+import { useFeatures } from "@okmart/ui/features";
 
 import Link from "next/link";
 import {
@@ -28,6 +29,7 @@ import { DeliverySection } from "./delivery-section";
 import { PaymentSection } from "./payment-section";
 
 export function useCheckoutComputedState(data: CheckoutAdapterData) {
+  const flags = useFeatures();
   const hydrated = useStorefrontStore((s) => s.hydrated);
   const language = useStorefrontStore((s) => s.language);
   const cartItems = useStorefrontStore((s) => s.cartItems);
@@ -73,7 +75,7 @@ export function useCheckoutComputedState(data: CheckoutAdapterData) {
 
   const bill = calculateBillSummary({
     lines,
-    couponCatalog: data.coupons,
+    couponCatalog: flags.coupons ? data.coupons : [],
     appliedCouponCodes: appliedCoupons,
     config: data.config,
     fulfillmentMethod,
@@ -83,10 +85,10 @@ export function useCheckoutComputedState(data: CheckoutAdapterData) {
   const paymentEligibilities = evaluatePaymentMethods({
     config: data.config,
     estimatedPayablePaise: bill.estimatedPayablePaise,
-  });
+  }).filter((m) => flags[m.id]);
 
   const prereqs = validateCheckoutStepPrerequisites({
-    isDemoMode: data.isDemoMode,
+    isDemoMode: data.isDemoMode && flags.orders && flags[fulfillmentMethod],
     hasOrderableItems: orderableLines.length > 0,
     hasUnresolvedAck,
     isDemoAuthenticated,

@@ -3,11 +3,10 @@
 import * as React from "react";
 import type { ThemeConfigInput } from "@okmart/ui";
 import { hasAdminPermission } from "@/lib/admin/helpers";
-import type { AdminModuleFlags, AdminNavItemId } from "@/lib/admin/types";
+import type { AdminNavItemId } from "@/lib/admin/types";
 import { ADMIN_NAV_ITEMS } from "@/lib/data/demo-admin";
 import {
   canRemoveOrDemoteStaff,
-  canToggleFeatureModule,
   isDuplicatePurchaseInward,
   reorderHomepageSections,
   reorderHomepageSectionsByDrop,
@@ -28,7 +27,6 @@ import type {
   AdminDeliverySlotRecord,
   AdminDeliveryZoneRecord,
   AdminExpenseRecord,
-  AdminFeatureModuleMeta,
   AdminHomepageSectionConfig,
   AdminPurchaseEntryRecord,
   AdminStaffMemberRecord,
@@ -77,10 +75,6 @@ interface AdminConfigContextValue {
     alsoInwardStock: boolean,
   ) => ActionResult;
   saveExpense: (expense: AdminExpenseRecord) => ActionResult;
-  toggleFeatureModule: (
-    key: AdminFeatureModuleMeta["key"],
-    nextEnabled: boolean,
-  ) => ActionResult;
   saveStaffMember: (member: AdminStaffMemberRecord) => ActionResult;
   removeStaffMember: (memberId: string) => ActionResult;
   revokeAdminSession: (sessionId: string) => ActionResult;
@@ -110,7 +104,6 @@ export function AdminConfigProvider({
     roleId,
     roles,
     modules,
-    setModuleEnabled,
     setOperatingStatus,
   } = useAdminState();
   const { mutateInventory } = useAdminOps();
@@ -630,57 +623,6 @@ export function AdminConfigProvider({
     [guardAction],
   );
 
-  const toggleFeatureModule = React.useCallback(
-    (
-      key: AdminFeatureModuleMeta["key"],
-      nextEnabled: boolean,
-    ): ActionResult => {
-      const blocked = guardAction("modules");
-      if (blocked) return blocked;
-
-      const meta = configSnapshot.featureModulesMeta.find((m) => m.key === key);
-      if (!meta) return { ok: false, error: "Module not found." };
-
-      const check = canToggleFeatureModule(
-        meta,
-        nextEnabled,
-        configSnapshot.featureModulesMeta,
-        modules,
-      );
-      if (!check.allowed) return { ok: false, error: check.reason };
-
-      setModuleEnabled(key as keyof AdminModuleFlags, nextEnabled);
-      setConfigSnapshot((prev) => ({
-        ...prev,
-        featureModulesMeta: prev.featureModulesMeta.map((m) =>
-          m.key === key
-            ? {
-                ...m,
-                enabled: nextEnabled,
-                lastUpdated: new Date().toISOString().slice(0, 10),
-              }
-            : m,
-        ),
-        auditLogs: [
-          makeAuditLog(
-            `${nextEnabled ? "Enabled" : "Disabled"} module "${meta.label}"`,
-            String(key),
-            "warning",
-          ),
-          ...prev.auditLogs,
-        ],
-      }));
-      return { ok: true };
-    },
-    [
-      guardAction,
-      configSnapshot.featureModulesMeta,
-      modules,
-      setModuleEnabled,
-      makeAuditLog,
-    ],
-  );
-
   const saveStaffMember = React.useCallback(
     (member: AdminStaffMemberRecord): ActionResult => {
       const blocked = guardAction("staff");
@@ -808,7 +750,6 @@ export function AdminConfigProvider({
       saveSupplier,
       recordPurchase,
       saveExpense,
-      toggleFeatureModule,
       saveStaffMember,
       removeStaffMember,
       revokeAdminSession,
@@ -836,7 +777,6 @@ export function AdminConfigProvider({
       saveSupplier,
       recordPurchase,
       saveExpense,
-      toggleFeatureModule,
       saveStaffMember,
       removeStaffMember,
       revokeAdminSession,

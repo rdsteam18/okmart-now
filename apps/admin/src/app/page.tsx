@@ -9,6 +9,12 @@ export default function AdminDashboardPage() {
 
   return (
     <AdminShell>
+      <a
+        className="inline-block font-semibold text-primary underline mb-4"
+        href="/operations"
+      >
+        Store features · Delivery partners · POS setup
+      </a>
       <AdminDashboardView snapshots={data.snapshots} />
     </AdminShell>
   );

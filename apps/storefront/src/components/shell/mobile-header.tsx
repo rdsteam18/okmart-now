@@ -13,7 +13,7 @@ interface MobileHeaderProps {
 
 export function MobileHeader({ config }: MobileHeaderProps) {
   return (
-    <header className="sticky top-0 z-[var(--okmart-z-sticky)] border-b border-[var(--okmart-border)] bg-[var(--okmart-surface)] pt-[env(safe-area-inset-top)] md:hidden">
+    <header className="market-header sticky top-0 z-[var(--okmart-z-sticky)] border-b border-[var(--okmart-border)] bg-[var(--okmart-surface)] pt-[env(safe-area-inset-top)] md:hidden">
       <div className="space-y-2 px-3 py-2.5">
         <div className="flex items-center justify-between gap-2">
           <Link

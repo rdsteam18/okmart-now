@@ -121,7 +121,7 @@ export function ProductCollectionSection({
           {items.map((product) => (
             <div
               key={product.id}
-              className="w-[162px] shrink-0 snap-start sm:w-[196px] md:w-[214px]"
+              className="w-[46%] min-w-[140px] max-w-[182px] shrink-0 snap-start sm:w-[182px] lg:w-[16%]"
             >
               <ProductCard product={product} />
             </div>
